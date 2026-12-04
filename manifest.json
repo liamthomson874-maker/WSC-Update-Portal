@@ -1,8 +1,8 @@
 {
-  "version": 29,
-  "file": "index-29.html",
-  "sha256": "d3d839027935c5dd0326a604e69e7167c9cfa76257c7bfbb26fbab624b83f1d5",
+  "version": 30,
+  "file": "index-30.html",
+  "sha256": "78aac4f50cc727dd57e77ffafa98a48025232d04acc7dab7b939b54dcf993263",
   "minShellApi": 1,
-  "publishedAt": "2026-12-03T02:29:35.500Z",
-  "commit": "32b89ffac214e3c194092c7d40b5b1551a720229"
+  "publishedAt": "2026-12-04T01:50:37.701Z",
+  "commit": "3723cf7c3e26147056295b8a539c0864b81fee17"
 }
