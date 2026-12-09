@@ -1129,204 +1129,194 @@ button:focus-visible, .nav-item:focus-visible { outline: 2px solid var(--accent-
 .mail-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ═══════════════════════════════════════════════════════════════
-   DESIGN LAYER v3 — WorkShopConnect brand record (Brightscope build standards).
-   Dark, neutral grey and flat: dense desktop software. Sections are a bold heading on the page
-   background; lines only between rows of data; status is a coloured word; 2px corners on controls,
-   square everything else. Layout (grids, columns, positions) is unchanged from v2 — only the finish.
+   DESIGN LAYER v2 — cards, pills and breathing room.
+   Loaded last so it refines the earlier flat styles without touching layout code.
    ═══════════════════════════════════════════════════════════════ */
 :root{
-  --bg:#1b1c1e; --sidebar:#141516; --surface:#232427; --surface2:#2a2c2f; --surface3:#36383c;
-  --field:#131415; --line:#303236; --border:#46494e; --border2:#5a5d63;
-  --text:#ececec; --text2:#b9bcc2; --text3:#94979e;
-  --accent:#2f6fb7; --accent-h:#285f9e; --accent-soft:rgba(47,111,183,0.16); --accent-text:#8cbcec;
-  --ok:#74c48b; --warn:#dfae50; --bad:#ef8079;
-  --weekend:rgba(255,255,255,0.015); --nav-active:#ffffff;
-  --radius:0; --radius-sm:2px; --card-shadow:none; --pop-shadow:none; --shadow:none; --shadow-lg:none;
-  --focus:2px solid var(--accent-text);
+  --bg:#141518; --sidebar:#101113; --surface:#1d1f23; --surface2:#25282d; --surface3:#30343a;
+  --field:#16181b; --line:#2b2e33; --border:#3a3e44;
+  --radius:12px; --radius-sm:8px;
+  --card-shadow:0 1px 0 rgba(255,255,255,0.03) inset, 0 1px 2px rgba(0,0,0,0.25);
+  --pop-shadow:0 18px 50px rgba(0,0,0,0.45);
+  --accent:#3b7ddd; --accent-h:#326cc2; --accent-soft:rgba(59,125,221,0.16); --accent-text:#93c0f5;
 }
 :root[data-theme="light"]{
-  --bg:#ffffff; --sidebar:#f3f4f6; --surface:#f4f5f7; --surface2:#eceef1; --surface3:#dde0e5;
-  --field:#ffffff; --line:#e5e7eb; --border:#c8ccd2; --border2:#9ea3ab;
-  --text:#1b1d20; --text2:#4b5058; --text3:#676c75;
-  --accent:#2f6fb7; --accent-h:#285f9e; --accent-text:#245d9c; --accent-soft:rgba(47,111,183,0.12);
-  --blue-bg:rgba(47,111,183,0.12); --red-bg:rgba(192,57,43,0.10);
-  --ok:#2b7a43; --warn:#8f6200; --bad:#b8332a;
-  --weekend:#fafafb; --nav-active:var(--text);
+  --bg:#f3f5f8; --sidebar:#ffffff; --surface:#ffffff; --surface2:#f4f6f9; --surface3:#e8ebf0;
+  --field:#ffffff; --line:#e4e7ec; --border:#cfd4db;
+  --card-shadow:0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.04);
+  --pop-shadow:0 18px 50px rgba(16,24,40,0.18);
+  --accent:#2f6fd0; --accent-h:#285fb3; --accent-soft:rgba(47,111,208,0.10); --accent-text:#245ab0;
 }
-:root[data-theme="light"] .modal-overlay, :root[data-theme="light"] .wsc-dlg-ov{ background:rgba(20,22,26,0.35); }
-html{ font-size:16px; }
-body{ background:var(--bg); font-size:13px; line-height:1.4; font-variant-numeric:tabular-nums; -webkit-font-smoothing:auto; }
-:focus-visible{ outline:var(--focus); outline-offset:-2px; }
-::-webkit-scrollbar{ width:12px; height:12px; }
-::-webkit-scrollbar-track{ background:var(--bg); }
-::-webkit-scrollbar-thumb{ background:var(--surface3); border:3px solid var(--bg); border-radius:0; }
-::-webkit-scrollbar-thumb:hover{ background:var(--border2); }
+body{ background:var(--bg); -webkit-font-smoothing:antialiased; }
 
 /* ── chrome ── */
-.topbar{ background:var(--sidebar); border-bottom:none; }
-.dealer-name{ font-weight:400; color:var(--text2); }
-.topbar-user{ border-radius:2px; background:transparent; border:1px solid transparent; padding:4px 8px; font-size:0.8125rem; color:var(--text2); }
-.topbar-user:hover{ background:var(--surface); }
-.user-avatar{ display:none; }
-.sidebar{ background:var(--sidebar); border-right:none; }
-.sidebar-label{ font-size:0.75rem; font-weight:400; letter-spacing:0; text-transform:none; color:var(--text3); padding:0 16px 6px; }
-.nav-item{ margin:0; padding:7px 16px; border-radius:0; border-left:none; color:var(--text2); transition:none; }
-.nav-item .nav-text{ color:var(--text2); font-size:0.8125rem; }
-.nav-item .nav-icon{ color:var(--text3); }
-.nav-item:hover{ background:var(--surface); }
-.nav-item.active{ background:var(--surface3); }
-.nav-item.active .nav-icon, .nav-item.active .nav-text{ color:var(--nav-active); font-weight:600; }
+.topbar{ background:var(--sidebar); border-bottom:1px solid var(--line); }
+.dealer-name{ font-weight:600; color:var(--text); }
+.topbar-user{ border-radius:999px; background:var(--surface2); border:1px solid var(--line); padding:4px 12px 4px 4px; }
+.user-avatar{ border-radius:999px; }
+.sidebar{ background:var(--sidebar); border-right:1px solid var(--line); }
+.sidebar-label{ font-size:0.6875rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text3); padding:0 18px 6px; }
+.nav-item{ margin:1px 8px; padding:7px 10px; border-radius:var(--radius-sm); color:var(--text2); }
+.nav-item .nav-text{ color:var(--text2); }
+.nav-item:hover{ background:var(--surface2); }
+.nav-item.active{ background:var(--accent-soft); }
+.nav-item.active .nav-icon, .nav-item.active .nav-text{ color:var(--accent-text); font-weight:600; }
 
 /* ── page frame ── */
-.page-header{ padding:20px 28px 10px; align-items:center; border-bottom:none; background:none; }
-.page-title{ font-size:1.25rem; font-weight:600; letter-spacing:0; color:var(--text); line-height:1.3; }
-.page-sub{ font-size:0.8125rem; color:var(--text3); margin-top:2px; }
+.page-header{ padding:22px 28px 10px; align-items:center; }
+.page-title{ font-size:1.375rem; font-weight:650; letter-spacing:-0.01em; color:var(--text); }
+.page-sub{ font-size:0.8125rem; color:var(--text3); margin-top:3px; }
 .page-body{ padding:10px 28px 32px; }
 .page-actions{ display:flex; gap:8px; align-items:center; }
 
-/* ── buttons & fields: 2px corners, no shadows ── */
-.btn{ height:32px; padding:0 14px; border-radius:2px; font-size:0.8125rem; font-weight:600; background:var(--surface); border:1px solid var(--border); color:var(--text); display:inline-flex; align-items:center; gap:6px; box-shadow:none; transition:none; }
+/* ── buttons & fields ── */
+.btn{ height:34px; padding:0 14px; border-radius:var(--radius-sm); font-size:0.8125rem; font-weight:600; background:var(--surface); border:1px solid var(--border); color:var(--text); display:inline-flex; align-items:center; gap:6px; }
 .btn:hover{ background:var(--surface2); }
-.btn.primary, .m-save{ background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:none; }
-.btn.primary:hover, .m-save:hover{ background:var(--accent-h); border-color:var(--accent-h); }
-.co-btn{ height:28px; padding:0 10px; border-radius:2px; background:var(--surface); border:1px solid var(--border); color:var(--text); font-weight:500; box-shadow:none; }
+.btn.primary, .m-save{ box-shadow:0 1px 2px rgba(0,0,0,0.2); }
+.co-btn{ height:28px; padding:0 10px; border-radius:7px; background:var(--surface); border:1px solid var(--border); font-weight:500; }
 .co-btn:hover{ background:var(--surface2); }
-.co-btn-close{ background:transparent; border-color:var(--accent); color:var(--accent-text); }
-.co-btn-close:hover{ background:var(--accent); border-color:var(--accent); color:#fff; }
-.m-input, .m-select, .m-textarea, input.m-input, textarea.m-input{ border-radius:2px; border:1px solid var(--border); background:var(--field); color:var(--text); min-height:34px; padding:6px 9px; box-shadow:none; transition:none; }
-.m-input:focus, .m-select:focus, .m-textarea:focus{ outline:none; border-color:var(--accent); background:var(--field); box-shadow:none; }
-.m-label, .bk-field label{ font-size:0.75rem; font-weight:400; color:var(--text2); margin-bottom:4px; letter-spacing:0; text-transform:none; }
-.m-save, .m-cancel{ height:34px; border-radius:2px; padding:0 16px; font-size:0.8125rem; font-weight:600; }
-.m-cancel{ background:var(--surface); border:1px solid var(--border); color:var(--text); }
-.m-cancel:hover{ background:var(--surface2); }
+.co-btn-close{ background:var(--accent-soft); border-color:transparent; color:var(--accent-text); }
+.co-btn-close:hover{ background:var(--accent); color:#fff; }
+.m-input, .m-select, input.m-input, textarea.m-input{ border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--field); min-height:36px; padding:7px 10px; transition:border-color .12s, box-shadow .12s; }
+.m-input:focus, .m-select:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.m-label{ font-size:0.75rem; font-weight:600; color:var(--text2); margin-bottom:5px; }
+.m-save, .m-cancel{ height:36px; border-radius:var(--radius-sm); padding:0 16px; }
 
-/* ── figures: a label over a value, in a plain row ── */
-.stat-strip, .kpi-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px 32px; margin-bottom:24px; background:none; border:none; border-radius:0; overflow:visible; }
-.stat-cell, .kpi-tile{ position:relative; background:none; border:none; border-radius:0; padding:2px 0 0; box-shadow:none; overflow:visible; }
-.stat-cell::before, .kpi-tile::before{ display:none; content:none; }
-.stat-cell-lbl, .kpi-label{ font-size:0.75rem; font-weight:400; color:var(--text3); margin-bottom:4px; letter-spacing:0; text-transform:none; }
-.stat-cell-val, .kpi-value{ font-size:1.5rem; font-weight:600; letter-spacing:0; color:var(--text); line-height:1.2; }
-.kpi-delta{ display:block; font-size:0.75rem; margin-top:4px; color:var(--text3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.kpi-tile{ display:block; color:var(--text); text-decoration:none; }
-a.kpi-tile:hover .kpi-label, .kpi-tile[data-go]:hover .kpi-label, .kpi-tile[data-day]:hover .kpi-label, button.kpi-tile:hover .kpi-label{ color:var(--accent-text); }
-.kpi-delta .up{ color:var(--ok); font-weight:600; } .kpi-delta .dn{ color:var(--bad); font-weight:600; }
+/* ── stat tiles ── */
+.stat-strip, .kpi-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:20px; }
+.stat-cell, .kpi-tile{ position:relative; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px 15px; box-shadow:var(--card-shadow); overflow:hidden; }
+.stat-cell::before, .kpi-tile::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent); opacity:.85; }
+.stat-cell:nth-child(2)::before, .kpi-tile.green::before{ background:var(--ok); }
+.stat-cell:nth-child(3)::before, .kpi-tile.orange::before{ background:var(--warn); }
+.stat-cell:nth-child(4)::before, .kpi-tile.red::before{ background:var(--bad); }
+.stat-cell-lbl, .kpi-label{ font-size:0.75rem; font-weight:500; color:var(--text3); margin-bottom:6px; }
+.stat-cell-val, .kpi-value{ font-size:1.625rem; font-weight:650; letter-spacing:-0.01em; color:var(--text); line-height:1.15; }
+.kpi-delta{ display:block; font-size:0.75rem; margin-top:6px; color:var(--text3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.kpi-tile{ display:block; color:var(--text); }
+.stat-cell::before, .kpi-tile::before{ display:block; right:auto; height:auto; }
 
-/* ── tables: hairline rows, no outer box ── */
-.data-table, .perf-sheet, .inv-tbl{ border-collapse:collapse; border-spacing:0; background:none; border:none; border-radius:0; box-shadow:none; overflow:visible; font-size:0.8125rem; width:100%; }
-.data-table th, .perf-sheet thead th, .inv-tbl th{ background:none; color:var(--text3); font-size:0.75rem; font-weight:600; letter-spacing:0; text-transform:none; padding:8px 12px; border-bottom:1px solid var(--border); white-space:nowrap; font-family:var(--sans); }
-.data-table td, .perf-sheet td, .inv-tbl td{ padding:9px 12px; border-bottom:1px solid var(--line); color:var(--text); vertical-align:middle; }
-.data-table tbody tr, .owo-row{ transition:none; }
-.data-table tbody tr:hover td, .owo-row:hover td{ background:var(--surface); }
+/* ── tables as cards ── */
+.data-table, .perf-sheet, .inv-tbl{ border-collapse:separate; border-spacing:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--card-shadow); overflow:hidden; font-size:0.8125rem; }
+.data-table th, .perf-sheet thead th, .inv-tbl th{ background:var(--surface2); color:var(--text3); font-size:0.6875rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.data-table td, .perf-sheet td, .inv-tbl td{ padding:11px 14px; border-bottom:1px solid var(--line); color:var(--text); vertical-align:middle; }
+.data-table tbody tr:last-child td, .perf-sheet tbody tr:last-child td, .inv-tbl tbody tr:last-child td{ border-bottom:none; }
+.data-table tbody tr, .owo-row{ transition:background .1s; }
+.data-table tbody tr:hover td, .owo-row:hover td{ background:var(--surface2); }
 .data-table td:first-child{ font-weight:600; }
-.data-table td[colspan]{ text-align:left !important; padding:18px 12px !important; color:var(--text3); font-weight:400; }
+.data-table td[colspan]{ text-align:center !important; padding:34px 14px !important; color:var(--text3); font-weight:400; }
 .td-primary{ font-weight:600; color:var(--text); }
-.td-mono{ font-family:var(--sans); }
-.table-wrap, .perf-sheet-wrap{ border:none; overflow-x:auto; border-radius:0; }
+.table-wrap, .perf-sheet-wrap{ border:none; overflow-x:auto; border-radius:var(--radius); }
 
-/* ── status: a coloured word, no background ── */
-.status-pill, .stock-pill, .xero-chip, .day-car-st{ display:inline; padding:0; border:none; border-radius:0; background:none !important; font-size:0.8125rem; font-weight:600; line-height:inherit; white-space:nowrap; }
-.status-pill::before, .stock-pill::before{ display:none; content:none; }
-.sp-open{ color:var(--accent-text); } .sp-wip{ color:var(--warn); } .sp-done{ color:var(--ok); } .sp-hold{ color:var(--bad); } .sp-closed, .inv-draft{ color:var(--text3); }
-.xero-chip{ color:var(--text2); margin-left:6px; font-weight:500; }
+/* ── status pills ── */
+.status-pill, .stock-pill, .xero-chip, .day-car-st{ display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border-radius:999px; font-size:0.75rem; font-weight:600; line-height:1.5; border:none; white-space:nowrap; background:color-mix(in srgb, currentColor 14%, transparent); }
+.status-pill::before, .stock-pill::before{ content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.xero-chip{ color:var(--text2); margin-left:4px; }
 .xero-ok{ color:var(--ok); } .xero-bad{ color:var(--bad); }
-.exp-est{ border:none; border-radius:0; padding:0; margin-left:6px; font-size:0.75rem; color:var(--text3); }
+.sp-closed, .inv-draft{ color:var(--text3); }
+.exp-est{ border-radius:999px; padding:0 7px; }
 
-/* ── sections: a bold heading on the page background (were cards) ── */
-.panel, .settings-card, .wod-card, .bk-card, .clock-terminal, .perf-gross{ background:none; border:none; border-radius:0; box-shadow:none; padding:0 0 8px; }
-.wod-card, .settings-card, .bk-card{ margin-bottom:28px; }
-.panel{ overflow:visible; display:flex; flex-direction:column; }
-.panel-head{ padding:0 0 8px; border-bottom:none; align-items:baseline; background:none; }
-.panel-body{ padding:0; flex:1; }
-.panel-title, .settings-card-title, .wod-card-title, .bk-card-title{ font-size:1rem; font-weight:650; color:var(--text); margin:0; letter-spacing:0; text-transform:none; }
-.settings-card-title, .wod-card-title, .bk-card-title{ margin-bottom:12px; padding-bottom:0; border-bottom:none; }
-.panel-link{ font-size:0.8125rem; font-weight:500; color:var(--accent-text); }
-.panel-link:hover{ text-decoration:underline; }
+/* ── cards: panels, settings, detail boxes ── */
+.panel, .settings-card, .wod-card, .bk-card, .clock-terminal, .perf-gross{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px; box-shadow:var(--card-shadow); }
+.panel{ padding:0; overflow:hidden; display:flex; flex-direction:column; }
+.panel-head{ padding:14px 16px 12px; border-bottom:1px solid var(--line); align-items:center; }
+.panel-body{ padding:6px 0; flex:1; }
+.panel-title, .settings-card-title, .wod-card-title, .bk-card-title{ font-size:0.9375rem; font-weight:650; color:var(--text); margin:0; }
+.settings-card-title, .wod-card-title, .bk-card-title{ margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.panel-link{ font-size:0.8125rem; font-weight:600; color:var(--accent-text); }
 .settings-row-sub{ color:var(--text3); line-height:1.5; }
-.dash-grid{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); gap:20px 40px; align-items:start; }
+.dash-grid{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
 @media (max-width:1250px){ .dash-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .dash-grid > :first-child{ grid-column:1 / -1; } }
-.settings-grid{ gap:8px 40px; }
 
-/* ── modals & menus: flat panels ── */
-.modal{ border-radius:0; border:1px solid var(--border2); box-shadow:none; background:var(--surface); }
-.modal-header{ padding:16px 20px 8px; border-bottom:none; }
-.modal-title{ font-size:1rem; font-weight:650; }
-.modal-sub{ color:var(--text3); }
-.modal-body{ padding:8px 20px 16px; }
+/* ── modals & menus ── */
+.modal{ border-radius:16px; border:1px solid var(--line); box-shadow:var(--pop-shadow); }
+.modal-header{ padding:18px 20px 14px; border-bottom:1px solid var(--line); }
+.modal-title{ font-size:1.0625rem; font-weight:650; }
+.modal-body{ padding:16px 20px; }
 .modal-footer{ padding:12px 20px 16px; border-top:1px solid var(--line); gap:8px; }
-.role-menu{ border-radius:0; box-shadow:none; border:1px solid var(--border2); background:var(--surface); overflow:hidden; }
+.role-menu{ border-radius:10px; box-shadow:var(--pop-shadow); border:1px solid var(--line); overflow:hidden; }
 
-/* ── dashboard lists ── */
-.dash-row{ display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; padding:9px 0; cursor:pointer; border-bottom:1px solid var(--line); }
-.dash-row:hover{ background:var(--surface); }
+/* ── dashboard widgets ── */
+.dash-row{ display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:10px 16px; cursor:pointer; border-bottom:1px solid var(--line); }
+.dash-row:last-child{ border-bottom:none; }
+.dash-row:hover{ background:var(--surface2); }
 .dash-row-closed .dash-cust, .dash-row-closed .dash-meta{ opacity:.7; }
-.dash-time{ font-size:0.8125rem; font-weight:600; color:var(--text2); background:none; border-radius:0; padding:0; min-width:44px; text-align:left; }
+.dash-time{ font-size:0.75rem; font-weight:600; color:var(--text2); background:var(--surface2); border-radius:6px; padding:4px 7px; min-width:52px; text-align:center; }
 .dash-main{ min-width:0; }
 .dash-cust{ font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.dash-meta{ font-size:0.75rem; color:var(--text3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px; }
-.dash-tech{ padding:10px 0; border-bottom:1px solid var(--line); }
+.dash-meta{ font-size:0.75rem; color:var(--text3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+.dash-tech{ padding:11px 16px; border-bottom:1px solid var(--line); }
+.dash-tech:last-child{ border-bottom:none; }
 .dash-tech-top{ display:flex; justify-content:space-between; font-size:0.8125rem; margin-bottom:7px; }
 .dash-tech-name{ font-weight:600; color:var(--text); }
-.dash-tech-hrs{ color:var(--text3); }
-.dash-bar, .bar-track{ height:4px; border-radius:0; background:var(--surface3); overflow:hidden; }
-.dash-bar > i, .bar-fill{ display:block; height:100%; border-radius:0; background:var(--accent); }
+.dash-tech-hrs{ color:var(--text3); font-variant-numeric:tabular-nums; }
+.dash-bar{ height:6px; border-radius:999px; background:var(--surface3); overflow:hidden; }
+.dash-bar > i{ display:block; height:100%; border-radius:999px; background:var(--accent); }
 .dash-bar > i.warn{ background:var(--warn); } .dash-bar > i.bad{ background:var(--bad); }
-.dash-act{ display:block; padding:9px 0; border-bottom:1px solid var(--line); font-size:0.8125rem; }
-.dash-dot{ display:none; }
+.dash-act{ display:grid; grid-template-columns:8px 1fr; gap:10px; padding:10px 16px; border-bottom:1px solid var(--line); font-size:0.8125rem; }
+.dash-act:last-child{ border-bottom:none; }
+.dash-dot{ width:8px; height:8px; border-radius:50%; margin-top:5px; background:var(--accent); }
+.dash-dot.ok{ background:var(--ok); } .dash-dot.warn{ background:var(--warn); } .dash-dot.bad{ background:var(--bad); }
 .dash-act-t{ color:var(--text); } .dash-act-w{ font-size:0.75rem; color:var(--text3); margin-top:1px; }
 .empty-state{ color:var(--text3); }
-.panel-body .empty-state{ padding:14px 0 !important; text-align:left !important; }
-.nav-sub-item{ padding-left:40px; margin-left:0; }
+.panel-body .empty-state{ padding:30px 16px !important; text-align:center !important; }
+.nav-sub-item{ padding-left:36px; margin-left:8px; }
 .nav-sub-item .nav-text{ color:var(--text3); }
-.nav-sub-item.active .nav-text{ color:var(--nav-active); }
-
-/* technicians: same grid, flat — one block per person, no avatar */
-.tech-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:8px 40px; }
-.tech-card{ display:block; background:none; border:none; border-top:1px solid var(--line); border-radius:0; padding:14px 0 12px; box-shadow:none; }
-.tech-card-head{ display:flex; align-items:center; gap:12px; margin-bottom:10px; padding-bottom:0; border-bottom:none; }
-.tech-avatar{ display:none; }
-.tech-card-name{ font-size:1rem; font-weight:650; }
+.nav-sub-item.active .nav-text{ color:var(--accent-text); }
+/* technicians: one card per person */
+.tech-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.tech-card{ display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--card-shadow); }
+.tech-card-head{ display:flex; align-items:center; gap:12px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.tech-avatar{ display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--accent-soft); color:var(--accent-text); font-weight:700; font-size:0.8125rem; flex-shrink:0; }
+.tech-card-name{ font-size:0.9375rem; font-weight:650; }
 .tech-card-role{ color:var(--text3); }
-.tech-card-row{ flex-direction:row; justify-content:space-between; align-items:center; padding:4px 0; color:var(--text3); }
+.tech-card-row{ flex-direction:row; justify-content:space-between; align-items:center; padding:5px 0; color:var(--text3); }
 .tech-card-row span:last-child{ color:var(--text); font-weight:600; }
-.tech-card-job{ margin-top:10px; padding:0; background:none; border-radius:0; border-left:none; color:var(--text2); }
-.panel-body .trend-row{ padding:8px 0; }
+.tech-card-job{ margin-top:12px; padding:9px 11px; background:var(--surface2); border-radius:var(--radius-sm); border-left:3px solid var(--accent); }
+/* charts in panels */
+.panel-body .trend-row{ padding:9px 16px; }
 .trend-lbl{ color:var(--text2); }
-.trend-val{ color:var(--text); font-weight:600; }
+.trend-val{ color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
+.bar-track{ height:8px; border-radius:999px; background:var(--surface3); }
+.bar-fill{ display:block; height:100%; border-radius:999px; }
+.kpi-delta .up{ color:var(--ok); font-weight:600; } .kpi-delta .dn{ color:var(--bad); font-weight:600; }
+.settings-grid{ gap:16px; }
 
-/* ── parts on work orders ── */
+/* ── hand-added parts on work orders ── */
 .pe-tbl{ width:100%; border-collapse:collapse; font-size:0.8125rem; }
-.pe-tbl th{ text-align:left; font-size:0.75rem; text-transform:none; letter-spacing:0; color:var(--text3); font-weight:600; padding:4px 6px; border-bottom:1px solid var(--line); }
+.pe-tbl th{ text-align:left; font-size:0.6875rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text3); font-weight:600; padding:4px 6px; border-bottom:1px solid var(--line); }
 .pe-tbl td{ padding:4px 6px; border-bottom:1px solid var(--line); }
-.pe-tbl .m-input{ min-height:30px; padding:4px 8px; width:100%; }
+.pe-tbl .m-input{ min-height:32px; padding:5px 8px; width:100%; }
 .pe-tbl tbody:empty + tfoot, .pe-tbl tbody:empty{ display:none; }
-.pe-amt{ text-align:right; font-weight:600; white-space:nowrap; }
+.pe-amt{ text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .pe-foot{ display:flex; align-items:center; gap:12px; margin-top:8px; flex-wrap:wrap; }
 .pe-hint{ font-size:0.75rem; color:var(--text3); flex:1; min-width:180px; }
-.pe-tot{ font-weight:650; }
+.pe-tot{ font-weight:650; font-variant-numeric:tabular-nums; }
 .pe-ro .pe-add, .pe-ro .pe-del, .pe-ro .pe-hint{ display:none; }
 .wod-saved{ float:right; font-size:0.75rem; font-weight:600; color:var(--ok); }
 .pe{ container-type:inline-size; }
-.inv-story-prev{ background:none; border-radius:0; padding:0; margin:10px 0 14px; font-size:0.8125rem; line-height:1.5; white-space:pre-wrap; color:var(--text); }
+.inv-story-prev{ background:var(--surface2); border-radius:8px; padding:10px 12px; margin:10px 0 12px; font-size:0.8125rem; line-height:1.5; white-space:pre-wrap; }
 .inv-story-none{ color:var(--text3); }
 
 .day-side{ display:flex; flex-direction:column; gap:14px; }
 .day-tech{ padding:9px 0; border-bottom:1px solid var(--line); }
+.day-tech:last-child{ border-bottom:none; }
 .day-tech-top{ display:flex; justify-content:space-between; font-size:0.8125rem; margin-bottom:6px; }
 .day-tech-top span:first-child{ font-weight:600; color:var(--text); }
-.day-tech-top span:last-child{ color:var(--text3); }
+.day-tech-top span:last-child{ color:var(--text3); font-variant-numeric:tabular-nums; }
 .day-tech-sub{ font-size:0.75rem; color:var(--text3); margin-top:5px; }
 
 .wod-job-h{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .wod-job-del{ margin-left:auto; height:26px; font-size:0.75rem; color:var(--text3); }
 .wod-job-del:hover{ color:var(--bad); border-color:var(--bad); }
 .wod-addjob{ padding:12px 0; border-bottom:1px solid var(--line); }
-.wod-addjob-form{ background:none; border:none; border-radius:0; padding:4px 0 0; }
+.wod-addjob-form{ background:var(--surface2); border-radius:10px; padding:12px 14px; }
 .wod-addjob-grid{ display:grid; grid-template-columns:1fr 100px; gap:10px; margin-bottom:10px; }
 .wod-addjob-acts{ display:flex; gap:8px; }
 .theme-switch:disabled{ cursor:not-allowed; }
 
+/* our cost + markup (internal) */
 .pe-amt-v{ display:block; }
-.pe-mu{ display:block; font-size:0.75rem; font-weight:600; color:var(--ok); }
+.pe-mu{ display:block; font-size:0.6875rem; font-weight:600; color:var(--ok); }
 .pe-mu-bad{ color:var(--bad); }
 .pe-nocost .pe-c-cost, .pe-nocost .pe-h-cost, .pe-nocost .pe-mu{ display:none !important; }
 
@@ -1337,11 +1327,12 @@ a.kpi-tile:hover .kpi-label, .kpi-tile[data-go]:hover .kpi-label, .kpi-tile[data
 .wod-job-other .wod-job-h{ color:var(--text2); }
 .wod-job-checks{ margin-top:8px; font-size:0.8125rem; color:var(--text2); }
 .wod-job-checks summary{ cursor:pointer; font-weight:600; color:var(--text3); }
-.pe-spec{ font-size:0.75rem; color:var(--text3); margin:3px 2px 0; }
-.wod-parts-total{ display:flex; align-items:baseline; gap:10px; padding-top:12px; border-top:1px solid var(--line); margin-top:4px; flex-wrap:wrap; }
+.pe-spec{ font-size:0.6875rem; color:var(--text3); margin:3px 2px 0; }
+.wod-parts-total{ display:flex; align-items:baseline; gap:10px; padding-top:12px; border-top:1px solid var(--line); margin-top:4px; }
 .wod-parts-total:empty{ display:none; }
-.wod-parts-total b{ font-size:1rem; }
+.wod-parts-total b{ font-size:1.0625rem; font-variant-numeric:tabular-nums; }
 .wod-pt-note{ font-size:0.75rem; color:var(--text3); margin-left:auto; }
+.wod-parts-total{ flex-wrap:wrap; }
 .wod-pt-cost{ flex-basis:100%; font-size:0.75rem; color:var(--text2); }
 @container (max-width: 600px){
   .pe-tbl thead{ display:none; }
@@ -1353,141 +1344,139 @@ a.kpi-tile:hover .kpi-label, .kpi-tile[data-go]:hover .kpi-label, .kpi-tile[data
   .pe-amt{ grid-column:4; grid-row:2; align-self:end; text-align:right; padding-bottom:4px !important; }
   .pe-c-del{ grid-column:5; grid-row:2; align-self:end; padding-bottom:2px !important; }
   .pe-nocost .pe-row .pe-c-price{ grid-column:2 / 4; }
-  .pe-c-qty::before, .pe-c-price::before, .pe-c-cost::before, .pe-c-no::before, .pe-c-name::before{ display:block; font-size:0.75rem; color:var(--text3); margin:0 0 3px 2px; }
+  .pe-c-qty::before, .pe-c-price::before, .pe-c-cost::before, .pe-c-no::before, .pe-c-name::before{ display:block; font-size:0.6875rem; color:var(--text3); margin:0 0 3px 2px; }
   .pe-c-no::before{ content:'Part no.'; } .pe-c-name::before{ content:'Description'; }
   .pe-c-qty::before{ content:'Qty'; } .pe-c-cost::before{ content:'Our cost'; } .pe-c-price::before{ content:'Charge each'; }
   .pe-hint{ display:none; }
 }
 
-/* ── website enquiries: same grid, flat items ── */
-.enq-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:8px 40px; max-width:1400px; }
-.enq-card{ background:none; border:none; border-top:1px solid var(--line); border-radius:0; padding:14px 0 12px; box-shadow:none; display:flex; flex-direction:column; gap:8px; }
-.enq-card.enq-new{ border-left:none; }
+/* ── website enquiries ── */
+.enq-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:14px; max-width:1400px; }
+.enq-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--card-shadow); display:flex; flex-direction:column; gap:8px; }
+.enq-card.enq-new{ border-left:3px solid var(--accent); }
 .enq-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
-.enq-type{ font-size:0.75rem; font-weight:600; letter-spacing:0; text-transform:none; color:var(--accent-text); margin-right:8px; }
+.enq-type{ font-size:0.75rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--accent-text); margin-right:8px; }
 .enq-when{ font-size:0.75rem; color:var(--text3); white-space:nowrap; }
-.enq-name{ font-size:1rem; font-weight:650; color:var(--text); }
+.enq-name{ font-size:1.0625rem; font-weight:650; color:var(--text); }
 .enq-facts{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:0.8125rem; color:var(--text2); }
 .enq-facts a{ color:var(--accent-text); text-decoration:none; } .enq-facts a:hover{ text-decoration:underline; }
-.enq-msg{ font-size:0.8125rem; line-height:1.5; color:var(--text); background:none; border-radius:0; padding:0; white-space:pre-wrap; max-height:160px; overflow:auto; }
+.enq-msg{ font-size:0.875rem; line-height:1.5; color:var(--text); background:var(--surface2); border-radius:8px; padding:10px 12px; white-space:pre-wrap; max-height:160px; overflow:auto; }
 .enq-match{ font-size:0.75rem; color:var(--text2); }
 .enq-acts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; align-items:center; }
 .enq-acts .co-btn{ margin-left:auto; }
-.enq-empty{ grid-column:1/-1; padding:18px 0; text-align:left; color:var(--text3); background:none; border:none; border-top:1px solid var(--line); border-radius:0; }
-.cwo-chip span:not(:empty){ margin-left:5px; font-size:0.75rem; color:var(--text3); }
-.nav-badge{ margin-left:auto; min-width:18px; height:18px; padding:0 5px; border-radius:2px; background:var(--accent); color:#fff; font-size:0.75rem; font-weight:600; display:inline-flex; align-items:center; justify-content:center; }
+.enq-empty{ grid-column:1/-1; padding:40px; text-align:center; color:var(--text3); background:var(--surface); border:1px dashed var(--line); border-radius:var(--radius); }
+.cwo-chip span:not(:empty){ margin-left:5px; font-size:0.75rem; opacity:.75; }
+.nav-badge{ margin-left:auto; min-width:18px; height:18px; padding:0 6px; border-radius:999px; background:var(--accent); color:#fff; font-size:0.6875rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
 .enq-code{ display:flex; gap:8px; align-items:center; }
-.enq-code code{ flex:1; font-family:var(--sans); font-size:0.75rem; background:var(--field); border:1px solid var(--border); border-radius:2px; padding:7px 9px; word-break:break-all; user-select:all; }
+.enq-code code{ flex:1; font-size:0.75rem; background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:8px 10px; word-break:break-all; user-select:all; }
 .enq-state{ display:flex; align-items:center; gap:8px; font-size:0.8125rem; color:var(--text2); }
 
-/* ── purchase orders, quotes, dialogs ── */
+/* ── purchase orders ── */
 textarea.m-input{ min-height:72px; line-height:1.45; resize:vertical; }
 textarea.m-input.mail-text{ min-height:150px; }
 #po-notes, #po-notes-def{ min-height:72px !important; }
 .po-modal{ width:min(860px,94vw); max-width:none; }
 .bk-ch-hint{ display:none; font-size:0.75rem; color:var(--warn); margin-top:4px; }
-.modal-overlay:not(.open){ visibility:hidden; }   /* closed forms can't take keyboard focus */
-.wsc-dlg-ov{ position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:16px; }
-.wsc-dlg{ background:var(--surface); color:var(--text); border:1px solid var(--border2); border-radius:0; box-shadow:none; width:100%; max-width:440px; padding:20px; }
-.wsc-dlg-msg{ white-space:pre-wrap; line-height:1.5; font-size:0.875rem; }
+.wsc-save-banner{ position:fixed; left:0; right:0; top:0; z-index:20000; padding:10px 16px; font-size:0.875rem; line-height:1.45; font-weight:600; display:flex; gap:12px; align-items:center; justify-content:center; text-align:center; }
+.wsc-save-banner.error{ background:#b8332a; color:#fff; }
+.wsc-save-banner.warn{ background:#8f6200; color:#fff; }
+.sec-rec{ max-height:340px; overflow:auto; border:1px solid var(--border); border-radius:4px; margin-top:6px; }
+.sec-rec-row{ display:grid; grid-template-columns:150px 130px 1fr; gap:10px; padding:7px 10px; border-bottom:1px solid var(--border); font-size:0.8125rem; line-height:1.45; }
+.sec-rec-row:last-child{ border-bottom:0; }
+.sec-rec-when{ color:var(--text2); font-variant-numeric:tabular-nums; }
+.sec-rec-who{ color:var(--text2); }
+.sec-rec-bad{ background:rgba(184,51,42,.08); }
+.wod-purge{ color:var(--bad, #b8332a); }
+.wod-purge:hover{ border-color:var(--bad, #b8332a); }
+.tech-no{ font-size:0.75rem; font-weight:400; color:var(--text2); font-variant-numeric:tabular-nums; margin-top:1px; white-space:nowrap; }
+.wsc-save-banner button{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.7); border-radius:2px; padding:3px 10px; font:inherit; font-weight:600; cursor:pointer; }
+.list-more td, div.list-more{ color:var(--text3); padding:12px 10px !important; text-align:left !important; }
+div.list-more{ grid-column:1/-1; }
+.list-more .co-btn{ margin-left:8px; }
+.wsc-dlg-ov{ position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; padding:16px; }
+.wsc-dlg{ background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.35); width:100%; max-width:440px; padding:20px; }
+.wsc-dlg-msg{ white-space:pre-wrap; line-height:1.5; font-size:0.9375rem; }
 .wsc-dlg-inp{ margin-top:14px; width:100%; }
 .wsc-dlg-act{ display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
 .wsc-dlg-danger{ background:var(--bad) !important; border-color:var(--bad) !important; color:#fff !important; }
-:root:not([data-theme="light"]) .wsc-dlg-danger{ color:#1b1c1e !important; }
 .wod-adj{ margin-top:10px; }
-.wod-adj-int{ font-weight:400; font-size:0.75rem; color:var(--text3); margin-left:6px; text-transform:none; letter-spacing:0; }
-.wod-adj-form{ border:none; border-top:1px solid var(--line); border-radius:0; padding:12px 0 0; background:none; margin-top:8px; }
+.wod-adj-int{ font-weight:500; font-size:0.6875rem; color:var(--text3); margin-left:6px; text-transform:none; letter-spacing:0; }
+.wod-adj-form{ border:1px solid var(--line); border-radius:10px; padding:12px; background:var(--surface2); margin-top:8px; }
 .wod-adj-grid{ display:grid; grid-template-columns:1.6fr 1.2fr 0.8fr 1.2fr; gap:8px; margin-bottom:8px; }
 @media (max-width:900px){ .wod-adj-grid{ grid-template-columns:1fr 1fr; } }
-.wod-adj-tag{ display:inline; font-size:0.75rem; font-weight:600; padding:0; border-radius:0; background:none; color:var(--ok); margin-left:6px; }
-.wod-adj-tag.neg{ background:none; color:var(--bad); }
+.wod-adj-tag{ display:inline-block; font-size:0.6875rem; font-weight:700; padding:1px 6px; border-radius:999px; background:rgba(22,163,74,0.14); color:var(--ok); margin-left:4px; }
+.wod-adj-tag.neg{ background:rgba(220,38,38,0.12); color:var(--bad); }
 .wod-adj-why{ display:block; font-size:0.75rem; color:var(--text3); margin-top:1px; }
-.wod-adj-del{ border:0; background:transparent; color:var(--text3); cursor:pointer; font-size:1rem; line-height:1; padding:0 4px; }
+.wod-adj-del{ border:0; background:transparent; color:var(--text3); cursor:pointer; font-size:1rem; line-height:1; padding:0 2px; }
 .wod-adj-del:hover{ color:var(--bad); }
 .wod-clk-sum{ float:right; font-weight:600; font-size:0.75rem; color:var(--text2); text-transform:none; letter-spacing:0; }
-.wod-clk-row{ display:flex; align-items:center; gap:12px; padding:8px 0; border:none; border-bottom:1px solid var(--line); border-radius:0; margin-bottom:8px; background:none; }
-.wod-clk-dot{ display:none; }
+.wod-clk-row{ display:flex; align-items:center; gap:10px; padding:9px 10px; border:1px solid var(--line); border-radius:9px; margin-bottom:8px; background:var(--surface2); }
+.wod-clk-dot{ width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px rgba(22,163,74,0.18); flex:none; }
 .wod-clk-who{ flex:1; min-width:0; }
 .wod-clk-since{ font-size:0.75rem; color:var(--text3); margin-top:1px; }
-.wod-clk-time{ font-weight:600; font-size:1rem; color:var(--ok); }
+.wod-clk-time{ font-variant-numeric:tabular-nums; font-weight:700; font-size:1rem; }
 .wod-clk-on{ display:flex; gap:8px; margin-top:4px; }
 .wod-clk-on .m-input{ max-width:180px; }
 .wod-clk-msg{ font-size:0.8125rem; color:var(--ok); min-height:1.1em; margin:6px 0 2px; }
 .wod-clk-msg.bad{ color:var(--bad); }
-.wod-clk-h{ font-size:0.75rem; font-weight:600; text-transform:none; letter-spacing:0; color:var(--text3); margin:10px 0 4px; }
-.wod-clk-ses{ display:grid; grid-template-columns:1fr auto 52px; gap:10px; font-size:0.8125rem; padding:6px 0; border-bottom:1px solid var(--line); color:var(--text2); }
-.wod-clk-ses b{ text-align:right; color:var(--text); }
+.wod-clk-h{ font-size:0.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text3); margin:8px 0 4px; }
+.wod-clk-ses{ display:grid; grid-template-columns:1fr auto 52px; gap:10px; font-size:0.8125rem; padding:5px 0; border-bottom:1px solid var(--line); color:var(--text2); }
+.wod-clk-ses b{ text-align:right; color:var(--text); font-variant-numeric:tabular-nums; }
 .wod-clk-more{ font-size:0.75rem; color:var(--text3); padding-top:5px; }
 .q-row-4{ display:grid; grid-template-columns:2fr 1fr 1.4fr 1fr; gap:12px; margin-bottom:14px; }
-.q-sec{ font-size:0.875rem; font-weight:650; text-transform:none; letter-spacing:0; color:var(--text); margin:10px 0 6px; }
-.q-job{ border:none; border-top:1px solid var(--line); border-radius:0; padding:12px 0; margin-bottom:0; background:none; }
+.q-sec{ font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text2); margin:6px 0 8px; }
+.q-job{ border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; background:var(--surface2); }
 .q-job-h{ display:grid; grid-template-columns:1fr 100px auto; gap:8px; margin-bottom:8px; }
 .q-job .q-sub{ margin-bottom:8px; }
 @media (max-width:700px){ .q-row-4{ grid-template-columns:1fr 1fr; } .q-job-h{ grid-template-columns:1fr 80px; } .q-job-h .q-del-job{ grid-column:1/-1; } }
 .po-row-3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:14px; }
 .po-lines-tbl{ width:100%; border-collapse:collapse; font-size:0.8125rem; }
-.po-lines-tbl th{ text-align:left; font-size:0.75rem; text-transform:none; letter-spacing:0; color:var(--text3); font-weight:600; padding:6px 6px; border-bottom:1px solid var(--line); }
+.po-lines-tbl th{ text-align:left; font-size:0.6875rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text3); font-weight:600; padding:6px 6px; border-bottom:1px solid var(--line); }
 .po-lines-tbl td{ padding:5px 6px; border-bottom:1px solid var(--line); }
-.po-lines-tbl td.n{ text-align:right; }
-.po-lines-tbl .m-input{ min-height:30px; padding:4px 8px; width:100%; }
-.po-amt{ text-align:right; font-weight:600; white-space:nowrap; }
+.po-lines-tbl td.n{ text-align:right; font-variant-numeric:tabular-nums; }
+.po-lines-tbl .m-input{ min-height:32px; padding:5px 8px; width:100%; }
+.po-amt{ text-align:right; font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
 .po-foot{ display:grid; grid-template-columns:1fr 240px; gap:24px; margin-top:14px; align-items:start; }
-.po-tot div{ display:flex; justify-content:space-between; padding:4px 0; color:var(--text2); }
-.po-tot .big{ font-weight:650; color:var(--text); border-top:1px solid var(--border); padding-top:8px; margin-top:4px; font-size:0.9375rem; }
+.po-tot div{ display:flex; justify-content:space-between; padding:4px 0; font-variant-numeric:tabular-nums; color:var(--text2); }
+.po-tot .big{ font-weight:700; color:var(--text); border-top:1px solid var(--line); padding-top:8px; margin-top:4px; font-size:0.9375rem; }
 .po-acts{ white-space:nowrap; }
 .po-sup-list{ margin:8px 0 10px; }
 .po-sup{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
 .po-sup-name{ font-weight:600; } .po-sup-name .muted{ color:var(--text3); font-weight:400; }
 .po-sup-meta{ font-size:0.75rem; color:var(--text3); margin-top:2px; }
 .po-quick{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
-.po-sup-form{ margin:12px 0; padding:12px 0 0; background:none; border-top:1px solid var(--line); border-radius:0; }
+.po-sup-form{ margin:12px 0; padding:14px; background:var(--surface2); border-radius:10px; }
 
-/* ── section hubs (Pentana-style) ── */
+/* ── section hubs ── */
 .legacy-nav{ display:none !important; }
-.hub-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; max-width:1200px; }
-.hub-tile{ display:grid; grid-template-columns:48px 1fr; grid-template-rows:auto auto; column-gap:14px; row-gap:12px; align-items:center; align-content:start; min-height:132px; text-align:left; padding:18px; background:transparent; border:1px solid var(--line); border-radius:2px; box-shadow:none; cursor:pointer; font-family:inherit; color:var(--text); transition:none; transform:none; }
-.hub-tile:hover, .hub-tile:focus-visible{ border-color:var(--accent); background:transparent; transform:none; box-shadow:none; }
-.hub-tile:focus-visible{ outline:var(--focus); outline-offset:-2px; }
-.btn:focus-visible, .co-btn:focus-visible, .m-save:focus-visible, .m-cancel:focus-visible, .cwo-chip:focus-visible, .nav-item:focus-visible, .crumb-link:focus-visible, .panel-link:focus-visible, .topbar-user:focus-visible{ outline:var(--focus); outline-offset:-2px; }
-.hub-ic{ width:48px; height:48px; border-radius:2px; background:var(--accent-soft); color:var(--accent-text); display:flex; align-items:center; justify-content:center; }
+.hub-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; max-width:1200px; }
+.hub-tile{ display:grid; grid-template-columns:48px 1fr; grid-template-rows:auto auto; column-gap:14px; row-gap:10px; align-items:center; text-align:left; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--card-shadow); cursor:pointer; font-family:inherit; color:var(--text); transition:border-color .12s, transform .12s, box-shadow .12s; }
+.hub-tile{ min-height:132px; align-content:start; }
+.hub-tile:hover{ border-color:var(--accent); transform:translateY(-1px); box-shadow:0 6px 18px rgba(0,0,0,0.18); }
+.hub-tile:focus-visible{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.hub-ic{ width:48px; height:48px; border-radius:12px; background:var(--accent-soft); color:var(--accent-text); display:flex; align-items:center; justify-content:center; }
 .hub-ic svg{ width:24px; height:24px; }
 .hub-txt{ display:flex; flex-direction:column; gap:3px; min-width:0; }
 .hub-name{ font-size:1rem; font-weight:650; }
 .hub-desc{ font-size:0.8125rem; color:var(--text3); }
-.hub-stat{ grid-column:1 / -1; font-size:0.8125rem; font-weight:500; color:var(--text2); padding-top:10px; border-top:1px solid var(--line); }
+.hub-stat{ grid-column:1 / -1; font-size:0.8125rem; font-weight:600; color:var(--text2); padding-top:10px; border-top:1px solid var(--line); }
 .hub-stat:empty{ display:none; }
 .crumb{ margin-bottom:4px; }
-.crumb-link{ font-size:0.8125rem; font-weight:500; color:var(--accent-text); cursor:pointer; }
+.crumb-link{ font-size:0.8125rem; font-weight:600; color:var(--accent-text); cursor:pointer; }
 .crumb-link:hover{ text-decoration:underline; }
-.sidebar > .sidebar-section{ padding-top:12px; }
-.sidebar > .sidebar-section .nav-item{ padding:9px 16px; margin:0; font-size:0.8125rem; }
-/* date / filter switcher: flat segmented buttons */
-.cwo-range{ display:inline-flex; gap:2px; padding:0; background:none; border:none; border-radius:0; margin-bottom:14px; }
-.cwo-chip{ height:28px; padding:0 12px; border:1px solid transparent; border-radius:2px; background:transparent; color:var(--text2); font-weight:500; font-size:0.8125rem; cursor:pointer; font-family:inherit; }
-.cwo-chip:hover{ color:var(--text); background:var(--surface); }
-.cwo-chip.active{ background:var(--surface3); color:var(--nav-active); font-weight:600; }
-.cwo-chip.active span:not(:empty){ color:var(--nav-active); }
-.cwo-table tr.cwo-group td{ background:none !important; padding:16px 12px 6px !important; text-align:left !important; border-bottom:1px solid var(--border); font-weight:400; color:var(--text); }
+.sidebar > .sidebar-section{ padding-top:14px; }
+.sidebar > .sidebar-section .nav-item{ padding:9px 12px; margin:2px 10px; font-size:0.875rem; }
+.cwo-range{ display:inline-flex; gap:4px; padding:4px; background:var(--surface); border:1px solid var(--line); border-radius:10px; margin-bottom:14px; }
+.cwo-chip{ height:30px; padding:0 14px; border:none; border-radius:7px; background:transparent; color:var(--text2); font-weight:600; font-size:0.8125rem; cursor:pointer; font-family:inherit; }
+.cwo-chip:hover{ color:var(--text); background:var(--surface2); }
+.cwo-chip.active{ background:var(--accent-soft); color:var(--accent-text); }
+.cwo-table tr.cwo-group td{ background:var(--surface2) !important; padding:9px 14px !important; text-align:left !important; border-bottom:1px solid var(--line); font-weight:400; color:var(--text); }
 .cwo-group-d{ font-weight:650; }
-.cwo-group-n{ float:right; color:var(--text3); font-size:0.75rem; }
-.cwo-table tr.cwo-group:hover td{ background:none !important; }
-.cwo{ background:none; border:none; border-radius:0; padding:0; box-shadow:none; max-width:1240px; }
-.cwo-title{ font-size:1rem; font-weight:650; margin:0 0 12px; padding-bottom:0; border-bottom:none; }
-.cal-cell, .cal-day{ transition:none; }
-
-/* ── small round marks squared off (no dots or avatars) ── */
-.cal-cell.today .cal-day-num{ border-radius:2px; }
-.cal-chip-dot, .dealer-dot{ display:none; }
-.bk-sb-dot, .bk-pip, .cal-stat-dot{ border-radius:1px; }
-.notif-badge{ border-radius:0; }
-.mail-toast{ border-radius:2px; }
-.ai-ref{ border-radius:2px; color:var(--accent-text); }
-
-/* ── AI assistant: a plain transcript, no bubbles ── */
-.ai-msg{ max-width:760px; padding:6px 0 10px; border-radius:0; background:none; font-size:0.8125rem; line-height:1.55; }
-.ai-msg-user{ align-self:flex-start; background:none; color:var(--text); font-weight:600; border-radius:0; padding-top:14px; }
-.ai-msg-ai{ align-self:flex-start; background:none; color:var(--text); border-radius:0; border-bottom:1px solid var(--line); }
-.ai-msg-ai strong{ color:var(--text); }
+.cwo-group-n{ float:right; color:var(--text3); font-size:0.75rem; font-variant-numeric:tabular-nums; }
+.cwo-table tr.cwo-group:hover td{ background:var(--surface2) !important; }
+.cwo{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--card-shadow); max-width:1240px; }
+.cwo-title{ font-size:0.9375rem; font-weight:650; margin:0 0 14px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.cal-cell, .cal-day{ transition:background .1s; }
 </style>
 </head>
 <body>
@@ -2644,6 +2633,7 @@ textarea.m-input.mail-text{ min-height:150px; }
         <button class="btn" id="wod-print">Print</button>
         <button class="btn" id="wod-invoice">Invoice</button>
         <button class="btn" id="wod-close">Close job</button>
+        <button class="btn wod-purge" id="wod-purge" hidden>Delete permanently</button>
         <button class="btn primary" id="wod-save">Save</button>
       </div>
     </div>
@@ -2809,6 +2799,10 @@ textarea.m-input.mail-text{ min-height:150px; }
           <div class="settings-card-title">Website enquiries</div>
           <div id="enq-set-body"></div>
         </div>
+        <div class="settings-card" id="sec-set-card">
+          <div class="settings-card-title">Security</div>
+          <div id="sec-set-body"></div>
+        </div>
         <div class="settings-card" id="po-set-card">
           <div class="settings-card-title">Purchase Orders &amp; Suppliers</div>
           <div id="po-set-body"></div>
@@ -2922,6 +2916,70 @@ textarea.m-input.mail-text{ min-height:150px; }
 (function() {
 'use strict';
 
+// -- Where saved data lives. In the desktop app (1.4.0 and later) everything is kept in files on the
+//    computer's disk with no size limit; the first time, existing data is copied across from the
+//    browser storage the older app used. Without the desktop bridge (older launcher, a plain browser)
+//    the browser's own storage is used, with a warning when it is nearly full and a loud one if a save
+//    is refused. Runs before anything reads saved data. --
+(function setupStorage(){
+  var real=null; try{ real=window.localStorage; }catch(e){}
+  var LIMIT=5200000;   // what Chromium lets one app keep in localStorage, in characters
+  function banner(kind, text, canClose){
+    var b=document.getElementById('wsc-save-banner');
+    if(!kind){ if(b) b.remove(); return; }
+    if(!document.body){ document.addEventListener('DOMContentLoaded', function(){ banner(kind, text, canClose); }); return; }
+    if(!b){ b=document.createElement('div'); b.id='wsc-save-banner'; b.setAttribute('role','alert'); document.body.appendChild(b); }
+    b.className='wsc-save-banner '+kind;
+    b.textContent=text;
+    if(canClose){ var x=document.createElement('button'); x.type='button'; x.textContent='Dismiss'; x.addEventListener('click', function(){ b.remove(); }); b.appendChild(x); }
+  }
+  window.__wscSaveBanner=banner;
+  var bridge=(window.wscStore && window.wscStore.shellApi>=4) ? window.wscStore : null;
+  if(bridge){
+    var data=null; try{ data=bridge.loadAll(); }catch(e){ data=null; }
+    if(data && typeof data==='object'){
+      var m=new Map(); Object.keys(data).forEach(function(k){ m.set(k, String(data[k])); });
+      if(!m.has('__wsc_disk_v1') && real){
+        var copy={};
+        try{ for(var i=0;i<real.length;i++){ var k=real.key(i); if(k!=null && !m.has(k)){ var v=real.getItem(k); m.set(k, v); copy[k]=v; } } }catch(e){}
+        var stamp=new Date().toISOString(); m.set('__wsc_disk_v1', stamp); copy['__wsc_disk_v1']=stamp;
+        var ok=false; try{ ok=bridge.setManySync(copy); }catch(e){ ok=false; }
+        if(!ok) banner('error', 'WorkShopConnect couldn’t move your data to this computer’s disk. Nothing has been lost (it is still in the old storage), but please contact support before carrying on.');
+      }
+      var pend={}, timer=null, held=false;
+      var push=function(){ timer=null; var p=pend; pend={}; if(held) return; try{ bridge.setMany(p); }catch(e){ banner('error','WorkShopConnect couldn’t save your latest changes. Don’t close the app — contact support.'); } };
+      var later=function(){ if(!timer) timer=setTimeout(push, 150); };
+      var store={
+        getItem:function(k){ k=String(k); return m.has(k)?m.get(k):null; },
+        setItem:function(k,v){ k=String(k); v=String(v); m.set(k,v); pend[k]=v; later(); if(k==='wsc_theme_v1' && real){ try{ real.setItem(k,v); }catch(e){} } },
+        removeItem:function(k){ k=String(k); if(!m.has(k)) return; m.delete(k); pend[k]=null; later(); },
+        clear:function(){ m.forEach(function(_v,k){ pend[k]=null; }); m.clear(); later(); },
+        key:function(i){ var ks=Array.from(m.keys()); return i>=0 && i<ks.length ? ks[i] : null; },
+        get length(){ return m.size; }
+      };
+      Object.defineProperty(window, 'localStorage', { configurable:true, get:function(){ return store; } });
+      var flushNow=function(){ if(timer){ clearTimeout(timer); timer=null; } var p=pend; pend={}; if(!held && Object.keys(p).length){ try{ bridge.setManySync(p); }catch(e){} } };
+      window.addEventListener('beforeunload', flushNow);
+      // Used while a backup is being restored: save what's waiting, then stop saving so nothing old overwrites the restored data.
+      window.__wscHoldSaves=function(on){ if(on){ flushNow(); held=true; } else held=false; };
+      if(bridge.onStatus) bridge.onStatus(function(st){ if(st.ok) banner(null); else banner('error', 'WorkShopConnect can’t save to this computer’s disk: '+st.message+' Your latest changes are NOT saved yet. Keep the app open — it retries every 10 seconds and this message disappears once saving works again. If it stays, contact support.'); });
+      window.__wscStorage='disk';
+      return;
+    }
+  }
+  window.__wscStorage='browser';
+  if(!real) return;
+  try{
+    var orig=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){
+      try{ return orig.call(this,k,v); }
+      catch(e){ banner('error', 'Saving has stopped: WorkShopConnect’s storage on this computer is full, so changes made now will be lost when the app closes. Install WorkShopConnect 1.4.0 or later to fix this — your existing data moves across automatically.'); throw e; }
+    };
+    var used=0; for(var j=0;j<real.length;j++){ var kk=real.key(j); used+=(kk||'').length+((real.getItem(kk)||'').length); }
+    if(used>LIMIT*0.8) banner('warn', 'WorkShopConnect’s storage on this computer is '+Math.min(99, Math.round(used/LIMIT*100))+'% full. Install WorkShopConnect 1.4.0 or later before it fills up — your existing data moves across automatically.', true);
+  }catch(e){}
+})();
+
 // -- Saved-data health check: runs before any module reads storage. Damaged or wrong-shaped data
 //    (cut-off saves, a list replaced by null, junk entries) is repaired so the app still starts; the
 //    original text is set aside in wsc_recovered_v1 so nothing is silently lost. --
@@ -2995,6 +3053,38 @@ var wscDialog=(function(){
 })();
 function wscAsk(msg, o){ return wscDialog.ask(msg, o); }
 window.alert=function(msg){ wscDialog.notice(msg); };
+// SEC — security record. In the desktop app (1.5.0 and later) the shell keeps a signed, chained record
+// of sensitive changes (clocked-time adjustments, invoice status, deletions, resets, restores) that
+// can't be quietly edited. The keys never come to this page: it only asks the shell to add an entry.
+var SEC=(function(){
+  var V=(window.wscVault && window.wscVault.shellApi>=5)?window.wscVault:null;
+  var NAMES={advisor:'Service Advisor', manager:'Service Manager', controller:'Workshop Controller'};
+  function who(){ var R=window.ROLE; return (R&&R.current&&NAMES[R.current()])||''; }
+  function log(type, detail){ if(!V) return Promise.resolve(null); try{ return V.append(type, who(), String(detail||'')).catch(function(){ return null; }); }catch(e){ return Promise.resolve(null); } }
+  return { available:function(){ return !!V; }, vault:V, log:log, who:who };
+})();
+// VIS — keeps the app fast with years of data.
+//  1. A page redraws only while it is on screen; changes made elsewhere mark it to redraw when opened.
+//  2. Long lists show the newest 100 rows, with "Show 100 more" (totals above them still count everything).
+var VIS=(function(){
+  var dirty={}, lim={}, fns={}, STEP=100;
+  function shown(p){ var el=document.getElementById('page-'+p); return !el || el.classList.contains('active'); }
+  function ready(p, fn){ if(shown(p)){ delete dirty[p]; return true; } dirty[p]=fn; return false; }
+  function onNav(p){ lim[p]=STEP; var f=dirty[p]; if(f){ delete dirty[p]; try{ f(); }catch(e){ try{ console.error(e); }catch(_){} } } }
+  function limit(p, fn){ if(fn) fns[p]=fn; return lim[p]||STEP; }
+  function more(p, shownN, total, cols){
+    if(total<=shownN) return '';
+    var txt='Showing the newest '+shownN.toLocaleString('en-AU')+' of '+total.toLocaleString('en-AU')+' ';
+    var btn='<button type="button" class="co-btn" data-list-more="'+p+'">Show '+Math.min(STEP,total-shownN)+' more</button>';
+    return cols ? '<tr class="list-more"><td colspan="'+cols+'">'+txt+btn+'</td></tr>' : '<div class="list-more">'+txt+btn+'</div>';
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest && e.target.closest('[data-list-more]'); if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var p=b.getAttribute('data-list-more'); lim[p]=(lim[p]||STEP)+STEP; if(fns[p]) fns[p]();
+  }, true);
+  return { shown:shown, ready:ready, onNav:onNav, limit:limit, more:more };
+})();
 // Calendar day in the workshop's own time zone (YYYY-MM-DD). Never use toISOString() for this: that is UTC,
 // which in Queensland is still "yesterday" before 10 am.
 function localYmd(v){ var d=(v instanceof Date)?v:(v==null||v===''?new Date():new Date(v)); if(isNaN(d.getTime())) return ''; return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
@@ -3025,9 +3115,6 @@ setInterval(tick, 1000);
 
 // ── Navigation ──────────────────────────────────────────
 var navItems = document.querySelectorAll('.nav-item[data-page]');
-// Keyboard: sidebar items are reachable with Tab and open with Enter or Space.
-navItems.forEach(function(n){ if(!n.hasAttribute('tabindex')) n.setAttribute('tabindex','0'); if(!n.hasAttribute('role')) n.setAttribute('role','link'); });
-document.addEventListener('keydown', function(e){ var t=e.target; if((e.key==='Enter'||e.key===' ') && t && t.classList && t.classList.contains('nav-item') && t.hasAttribute('data-page')){ e.preventDefault(); t.click(); } });
 var pages    = document.querySelectorAll('.page');
 var calInit  = false;
 
@@ -3035,6 +3122,7 @@ function navTo(pageId) {
   if (typeof ROLE !== 'undefined' && ROLE.canAccess && !ROLE.canAccess(pageId)) pageId = 'dashboard';
   navItems.forEach(function(n) { n.classList.toggle('active', n.dataset.page === pageId); });
   pages.forEach(function(p)   { p.classList.toggle('active', p.id === 'page-' + pageId); });
+  if (typeof VIS !== 'undefined') VIS.onNav(pageId);
   if (pageId === 'bookings' && !calInit) { calInit = true; CAL.init(); }
   if (pageId === 'bookings' && typeof CARRY !== 'undefined') CARRY.render();
   // refresh live pages whenever they're shown
@@ -3316,6 +3404,7 @@ var CAL = (function() {
   function capTag(b,cap){ var p=cap>0?b/cap:(b>0?1:0); return p>=1?{cls:'cap-tag-full',txt:'Full'}:p>=0.875?{cls:'cap-tag-warn',txt:'Busy'}:{cls:'cap-tag-ok',txt:'Open'}; }
 
   function render() {
+    if(typeof VIS!=='undefined' && !VIS.ready('bookings', render)) return;
     var grid=document.getElementById('cal-grid');
     var lbl=document.getElementById('cal-month-label');
     if(!grid||!lbl) return;
@@ -3490,7 +3579,7 @@ var CAL = (function() {
       el.addEventListener('click', function(e){
         var a=e.target.getAttribute&&e.target.getAttribute('data-act');
         if(a==='print'){ printJobCard(id); return; }
-        if(a==='del'){ wscAsk('Delete this booking?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return; WOS=WOS.filter(function(w){ return w.id!==id; }); saveWOs(); fireChange(); render(); renderDay(); }); return; }
+        if(a==='del'){ wscAsk('Delete this booking?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return; logWODelete(id); WOS=WOS.filter(function(w){ return w.id!==id; }); saveWOs(); fireChange(); render(); renderDay(); }); return; }
         if(typeof window.openWO==='function') window.openWO(id);
       });
       el.addEventListener('keydown', function(e){ if(e.key==='Enter'&&e.target===el&&typeof window.openWO==='function') window.openWO(id); });
@@ -3632,10 +3721,13 @@ var CAL = (function() {
     return wo.id;
   }
 
+  function logWODelete(id){ var w=WOS.find(function(x){ return x.id===id; }); if(w) SEC.log('work-order-deleted', (w.num?'WO-'+w.num:'A booking')+' deleted ('+[w.customer,w.rego,w.date].filter(Boolean).join(', ')+').'); }
   function deleteWO(id){
     wscAsk('Delete this booking?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return;
-    WOS=WOS.filter(function(w){return w.id!==id;}); saveWOs(); fireChange(); render(); });
+    logWODelete(id); WOS=WOS.filter(function(w){return w.id!==id;}); saveWOs(); fireChange(); render(); });
   }
+  // Removes a work order with no question asked (the work order page's permanent delete confirms first).
+  function removeWO(id){ var n=WOS.length; WOS=WOS.filter(function(w){ return w.id!==id; }); if(WOS.length===n) return false; saveWOs(); fireChange(); render(); return true; }
   function editWO(id){ openModal(null,id); }
   function getWO(id){ var w=WOS.find(function(x){return x.id===id;}); return w?JSON.parse(JSON.stringify(w)):null; }
   function updateWO(id, patch){ var i=WOS.findIndex(function(x){return x.id===id;}); if(i<0) return false; for(var k in patch){ WOS[i][k]=patch[k]; } saveWOs(); fireChange(); return true; }
@@ -3832,7 +3924,7 @@ var CAL = (function() {
     if(typeof STAFF !== 'undefined' && STAFF.onChange) STAFF.onChange(function(){ render(); });
     render();
   }
-  return {init:init,openModal:openModal,editWO:editWO,deleteWO:deleteWO,printJobCard:printJobCard,setPendingJobs:setPendingJobs,createWO:createWO,openDay:openDay,dayJobs:dayJobs,remainingHrs:remainingHrs,clockedHrs:clockedHrs,hoursOn:hoursOn,continuesAfter:continuesAfter,hoursLabel:hoursLabel,scheduleOf:function(w){ var a=allocAll().byDs, out=[]; Object.keys(a).sort().forEach(function(ds){ a[ds].forEach(function(x){ if(x.w===w||x.w.id===w.id) out.push({ds:ds,h:x.h}); }); }); return out; },dailyLimitFor:dailyLimitFor,getAll:function(){return WOS.slice();},getWO:getWO,updateWO:updateWO,onChange:onWOChange};
+  return {init:init,openModal:openModal,editWO:editWO,deleteWO:deleteWO,removeWO:removeWO,printJobCard:printJobCard,setPendingJobs:setPendingJobs,createWO:createWO,openDay:openDay,dayJobs:dayJobs,remainingHrs:remainingHrs,clockedHrs:clockedHrs,hoursOn:hoursOn,continuesAfter:continuesAfter,hoursLabel:hoursLabel,scheduleOf:function(w){ var a=allocAll().byDs, out=[]; Object.keys(a).sort().forEach(function(ds){ a[ds].forEach(function(x){ if(x.w===w||x.w.id===w.id) out.push({ds:ds,h:x.h}); }); }); return out; },dailyLimitFor:dailyLimitFor,getAll:function(){return WOS.slice();},getWO:getWO,updateWO:updateWO,onChange:onWOChange};
 })();
 window.CAL = CAL;
 
@@ -6352,6 +6444,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
     function setTxt(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
 
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('technicians', render)) return;
       var grid=document.getElementById('tech-grid');
       if(!grid){ updateStats(); return; }
       var list=roster();
@@ -6371,7 +6464,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
         html+='<div class="tech-card">'+
           '<div class="tech-card-head">'+
             '<div class="tech-avatar">'+escH(initials(t.name))+'</div>'+
-            '<div><div class="tech-card-name">'+escH(t.name)+'</div><div class="tech-card-role">'+escH(t.role)+'</div></div>'+
+            '<div><div class="tech-card-name">'+escH(t.name)+'</div>'+(t.techNo?'<div class="tech-no">Tech #'+escH(t.techNo)+'</div>':'')+'<div class="tech-card-role">'+escH(t.role)+'</div></div>'+
             '<div class="tech-card-status">'+
               '<span class="tech-status-lbl" style="color:'+statusColor+'">'+statusLbl+'</span>'+
               '<div class="toggle-switch'+(t.onShift?' on':'')+'" data-id="'+escH(t.id)+'"><div class="toggle-knob"></div></div>'+
@@ -6699,8 +6792,9 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
         wscAsk('This permanently deletes every work order, invoice, quote, purchase order, expense, enquiry, part, staff member, clock record and setting stored on this computer. It cannot be undone. Your Xero and email connections are not affected.\n\nTo confirm, type RESET in capitals.',{ok:'Delete everything',danger:true,typeToConfirm:'RESET'}).then(function(ok){ if(!ok) return;
         var keep = { wsc_theme_v1:1, wsc_role_v1:1 }, keys=[];
         try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && k.indexOf('wsc_')===0 && !keep[k]) keys.push(k); } }catch(e){}
+        SEC.log('data-reset', 'Reset application data: every work order, invoice, quote, purchase order, expense, enquiry, part, staff member, clock record and setting on this computer was deleted.').then(function(){
         keys.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
-        location.reload(); });
+        location.reload(); }); });
       });
       // Work order permissions: only a Service Manager can change who may add/remove jobs
       var ajs = document.getElementById('set-advjobs');
@@ -6800,7 +6894,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
         var p = data[i];
         var off = (p.daysOff||[]).length;
         rows += '<tr>'
-          + '<td class="td-primary">' + escH(p.name) + '</td>'
+          + '<td class="td-primary">' + escH(p.name) + (p.techNo ? '<div class="tech-no">Tech #' + escH(p.techNo) + '</div>' : '') + '</td>'
           + '<td class="td-mono">' + (p.techNo ? '#'+escH(p.techNo) : '<span style="color:var(--text3)">—</span>') + '</td>'
           + '<td><span class="team-role-tag">' + escH(p.role) + '</span></td>'
           + '<td>' + escH(p.spec || '—') + '</td>'
@@ -6855,6 +6949,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
     function removeStaff(id){
       var p = find(id); if(!p) return;
       wscAsk('Remove ' + (p.name || 'this employee') + ' from the team?',{ok:'Remove',danger:true}).then(function(ok){ if(!ok) return;
+      SEC.log('staff-removed', (p.name || 'A team member') + ' was removed from the team.');
       data = data.filter(function(x){ return x.id !== id; });
       persist(); render(); fireChange(); });
     }
@@ -6976,6 +7071,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
     function load(){ try{ var r = localStorage.getItem(KEY); if(r && ROLES[r]) current = r; }catch(e){} }
     function apply(){
       if(window.__wscPermSync) try{ window.__wscPermSync(); }catch(e){}
+      try{ document.dispatchEvent(new CustomEvent('wsc-role', {detail:current})); }catch(e){}
       var r = ROLES[current];
       var av = document.getElementById('role-avatar'); if(av) av.textContent = r.initials;
       var nm = document.getElementById('role-name'); if(nm) nm.textContent = r.name;
@@ -6999,7 +7095,8 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
       if(current==='controller' && ['planner','performance','financials','expenses'].indexOf(pageId)>=0) return false;
       return true;
     }
-    function setRole(r){ if(!ROLES[r]) return; current = r; try{ localStorage.setItem(KEY, r); }catch(e){} apply(); }
+    function setRole(r){ if(!ROLES[r]) return; var was=current; current = r; try{ localStorage.setItem(KEY, r); }catch(e){} apply();
+      if(was!==r && typeof SEC!=='undefined') SEC.log('role-switched', 'Switched from '+ROLES[was].name+' to '+ROLES[r].name+'.'); }
     function init(){
       load();
       var chip = document.getElementById('role-switch');
@@ -7018,6 +7115,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
     }
     return { init: init, isManager: function(){ return current === 'manager'; }, current: function(){ return current; }, canAccess: canAccess };
   })();
+  window.ROLE = ROLE;
 
 
 // ── AI Assistant ─────────────────────────────────────────────────────────
@@ -7322,6 +7420,14 @@ var AI = (function() {
      q:['how do i make a quote','create a quote','send a quote','quote a customer','turn a quote into a work order','convert quote to job','how long is a quote valid','where are quotes'],
      keys:['quote','quotes','quoting','estimate','estimates','price','pricing','accepted','declined','convert','valid'],
      text:'**Quotes** (Accounting \u2192 Quotes)\n\u2022 **+ New Quote**: enter the customer and vehicle, then add each job with its labour hours and any parts (with the price the customer pays). Labour uses your hourly rate and totals include GST.\n\u2022 **Save & send** emails the quote as a PDF from your connected Gmail/Outlook, or opens it to print with an email in your mail app.\n\u2022 Mark a quote **Accepted** or **Declined** when the customer answers. Quotes past their valid-until date show as Expired.\n\u2022 **Make work order** opens New Booking with the customer, vehicle, every job and its parts already filled in \u2014 just pick the date and technician and save. The quote then links to that work order.\n\u2022 How long quotes stay valid, and the note printed on every quote, are set in **Settings \u2192 Quotes**.'},
+    {id:'app-wo-purge', topic:'Permanently deleting a work order and its financials', page:'openwo',
+     q:['delete a work order permanently','remove a test work order','delete work order and invoice','scrub a work order','wipe a job completely'],
+     keys:['delete','permanently','permanent','purge','scrub','remove','wipe','test'],
+     text:'**Delete permanently** (on a work order\u2019s own page, Service Manager only)\n\u2022 Open the work order and click **Delete permanently**. It lists what goes with it: its invoices (any status), the expenses from them, and all clocked time and adjustments on it.\n\u2022 Type DELETE to confirm. Revenue, expenses, performance and clocking no longer include it. Purchase orders, quotes and website enquiries linked to it are kept but unlinked (a converted quote goes back to Accepted).\n\u2022 Invoices already sent to Xero stay in Xero \u2014 void them there if needed.\n\u2022 The deletion is written to the security record (Settings \u2192 Security). It can\u2019t be undone except by restoring a backup.'},
+    {id:'app-security', topic:'Security record, tamper seals and protected backups', page:'settings',
+     q:['security record','who changed the hours','was the data changed','protect my backups','backup recovery code','restore a backup','lost my recovery code','is my data safe','tamper'],
+     keys:['security','record','audit','tamper','seal','sealed','backup','backups','recovery','restore','encrypt','encrypted','protected','changed'],
+     text:'**Security** (Settings \u2192 Security, Service Manager only; needs the desktop app 1.5.0 or newer)\n\u2022 **Security record**: every clocked-time adjustment, invoice status change, deletion, data reset, restore and role switch is written to a record that WorkShopConnect signs with this computer\u2019s own key and links entry to entry. If anyone edits, reorders or removes entries outside the app, the record says so.\n\u2022 **Tamper seals**: every saved item is sealed. If someone changes the data files while WorkShopConnect is closed, it notices on the next start, still loads the data, and writes what changed into the security record.\n\u2022 **Protected backups**: turn on backup protection to get a recovery code. Daily backups are then encrypted to it, and so is **Save a protected copy** for USB or cloud storage. Even this computer can\u2019t open them without the code, so keep it in a password manager or printed somewhere safe, away from the computer. If the code is lost, make a new one: new backups use it, older ones still need the old code.\n\u2022 **Restore from a backup**: choose the backup file, type the recovery code, check the summary, then type RESTORE. Today\u2019s data is backed up first.\n\u2022 **Website enquiries** are signed by the same key, so the website only accepts requests that really come from this computer.'},
     {id:'app-po', topic:'Purchase orders to parts suppliers', page:'purchaseorders',
      q:['how do i order parts','create a purchase order','order from repco','order from burson','reorder low stock','receive a purchase order','add a supplier','where are purchase orders'],
      keys:['purchase','order','orders','po','supplier','suppliers','repco','burson','reorder','receive','received','backorder','stock'],
@@ -8591,6 +8697,7 @@ window.AI = AI;
       (ops||[]).forEach(function(op){
         if(!op||!op.type) return;
         if(!mgr && (op.type==='js' || op.type==='html')) return;   // code and page changes: Service Manager only
+        if(op.type==='js' || op.type==='html') SEC.log('customisation-code', 'A '+(op.type==='js'?'code':'page')+' customisation was added to WorkShopConnect through the assistant.');
         if(op.type==='var' && op.name){ setVar(op.name, op.value); }
         else if(op.type==='css' && op.code){ state.css+='\n'+op.code; applyCss(); }
         else if(op.type==='js' && op.code){ try{ (new Function(op.code))(); }catch(e){ if(window.console) console.warn('WSC op js:',e); } state.js+='\n'+op.code; }
@@ -8864,6 +8971,7 @@ window.AI = AI;
     }
 
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('clock', render)) return;
       var actualToday=0, bookedToday=0, onNow=Object.keys(st.active).length;
       st.sessions.forEach(function(x){ if(isToday(x.start)) actualToday+=x.secs; });
       for(var k in st.active){ if(isToday(st.active[k].start)) actualToday+=(Date.now()-st.active[k].start)/1000; }
@@ -8887,12 +8995,13 @@ window.AI = AI;
         for(var k2 in st.active){ var wid=st.active[k2].woId; if(!seen[wid]){seen[wid]=1;order.push(wid);} }
         if(!order.length){ tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--text3);padding:26px 0">No clocking activity yet.</td></tr>'; }
         else {
+          order.reverse(); var __total=order.length; order=order.slice(0, VIS.limit('clock', render));
           tb.innerHTML=order.map(function(wid){
             var w=woById(wid)||{}; var booked=parseFloat(w.hours)||0; var actual=actualSecsForWo(wid)/3600;
             var e=(booked>0&&actual>0)?Math.round(booked/actual*100):null;
             var ec=e==null?'var(--text3)':(e>=100?'var(--ok)':(e>=80?'var(--warn)':'var(--bad)'));
             return '<tr><td class="td-mono">'+(w.num?('WO-'+w.num):'—')+'</td><td class="td-primary">'+escH(w.customer||'—')+'</td><td>'+escH(w.vehicle||'—')+'</td><td class="td-mono">'+(booked?booked+'h':'—')+'</td><td class="td-mono">'+(Math.round(actual*10)/10)+'h</td><td class="td-mono" style="color:'+ec+'">'+(e==null?'—':e+'%')+'</td></tr>';
-          }).join('');
+          }).join(''); if(order.length<__total) tb.insertAdjacentHTML('beforeend', VIS.more('clock', order.length, __total, 6));
         }
       }
     }
@@ -8932,16 +9041,22 @@ window.AI = AI;
       var d=/^\d{4}-\d{2}-\d{2}$/.test(o.date||'')?new Date(o.date+'T12:00:00'):new Date(); var ts=d.getTime();
       st.sessions.push({id:'adj-'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36), manual:true, techNo:String(o.techNo), techName:t.name, woId:w.id, woNum:w.num, woLabel:woLabel(w), start:ts, end:ts, secs:secs, note:String(o.reason).trim().slice(0,200), by:o.by||'', at:Date.now()});
       save(); notify(); render();
+      SEC.log('time-adjusted', (secs>0?'Added ':'Took off ')+(Math.abs(secs)/3600)+'h '+(secs>0?'to ':'from ')+t.name+'\u2019s clocked time on '+(w.num?'WO-'+w.num:'a job')+' (dated '+localYmd(d)+'). Reason: '+String(o.reason).trim().slice(0,200));
       return {ok:true, msg:(secs>0?'Added ':'Took off ')+(Math.abs(secs)/3600)+'h '+(secs>0?'to ':'from ')+t.name+'\u2019s time on '+(w.num?'WO-'+w.num:'this job')+'.'};
     }
     function removeAdj(id){
       var x=st.sessions.find(function(y){ return y.manual && y.id===id; }); if(!x) return {error:'That adjustment is no longer there.'};
       if(x.secs>0 && techSecsOn(x.techNo, x.woId)-x.secs < -1) return {error:'Removing this would leave '+(x.techName||'this technician')+' with less than no time on the job. Remove the time taken off first.'};
-      st.sessions=st.sessions.filter(function(y){ return y!==x; }); save(); notify(); render(); return {ok:true};
+      st.sessions=st.sessions.filter(function(y){ return y!==x; }); save(); notify(); render();
+      SEC.log('time-adjust-removed', 'Removed a manual adjustment of '+(x.secs>0?'+':'\u2212')+(Math.abs(x.secs)/3600)+'h for '+(x.techName||'a technician')+' on '+(x.woNum?'WO-'+x.woNum:'a job')+(x.note?' (its reason was: '+x.note+')':'')+'.');
+      return {ok:true};
     }
+    // Permanent work order delete: drops every clocked session and adjustment on it, and clocks off anyone on it.
+    function purgeWO(woId){ var n=0, secs=0; st.sessions=st.sessions.filter(function(x){ if(x.woId===woId){ n++; secs+=x.secs||0; return false; } return true; });
+      Object.keys(st.active).forEach(function(k){ if(st.active[k].woId===woId){ delete st.active[k]; n++; } }); if(n){ save(); notify(); render(); } return {sessions:n, hours:Math.round(secs/360)/10}; }
     function on(techNo, woId){ techNo=String(techNo||'').trim(); var m=clockOn(techNo, woId); renderPanel(); render(); return m; }
     function off(techNo){ var m=clockOff(String(techNo)); renderPanel(); render(); return m; }
-    return { init:init, render:render, reassign:reassign, on:on, off:off, adjust:adjust, removeAdj:removeAdj, activeOn:activeOn, activeFor:activeFor, sessionsFor:sessionsFor, secsFor:actualSecsForWo, fmt:fmt, tech:tech, onChange:onChange };
+    return { init:init, render:render, reassign:reassign, on:on, off:off, adjust:adjust, removeAdj:removeAdj, purgeWO:purgeWO, activeOn:activeOn, activeFor:activeFor, sessionsFor:sessionsFor, secsFor:actualSecsForWo, fmt:fmt, tech:tech, onChange:onChange };
   })();
   window.CLOCK = CLOCK;
 
@@ -8955,6 +9070,7 @@ window.AI = AI;
     function sLabel(s){ return {open:'Open',wip:'In progress',done:'Complete',hold:'On hold',closed:'Closed'}[s]||String(s||'').toUpperCase(); }
     function setTxt(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('openwo', render)) return;
       var tbody=document.getElementById('owo-tbody'); if(!tbody) return;
       var today=todayStr();
       var list=wos().filter(function(w){ return w && w.status!=='closed'; });
@@ -8971,7 +9087,7 @@ window.AI = AI;
       setTxt('owo-stat-overdue', String(overdue));
       var sub=document.getElementById('owo-sub'); if(sub) sub.textContent=list.length+' active · '+(Math.round(hrs*10)/10)+'h outstanding labour';
       if(!list.length){ tbody.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--text3);padding:30px 0">No active work orders — everything is closed.</td></tr>'; return; }
-      tbody.innerHTML=list.map(function(w){
+      var __total=list.length; list=list.slice(0, VIS.limit('openwo', render)); tbody.innerHTML=list.map(function(w){
         var past=(w.date && w.date<today);
         return '<tr class="owo-row" data-id="'+escH(w.id)+'" data-date="'+escH(w.date||'')+'" style="cursor:pointer'+(past?'':'')+'">'
           +'<td class="td-mono">'+(w.num?('WO-'+w.num):'—')+'</td>'
@@ -8983,7 +9099,7 @@ window.AI = AI;
           +'<td class="td-mono">'+(w.hours?(w.hours+'h'):'—')+'</td>'
           +'<td><span class="status-pill '+sPill(w.status)+'">'+sLabel(w.status)+'</span></td>'
           +'</tr>';
-      }).join('');
+      }).join(''); if(list.length<__total) tbody.insertAdjacentHTML('beforeend', VIS.more('openwo', list.length, __total, 8));
       tbody.querySelectorAll('.owo-row').forEach(function(r){
         r.addEventListener('click', function(){ var id=r.getAttribute('data-id'); if(id && typeof window.openWO==='function') window.openWO(id); });
       });
@@ -9008,6 +9124,7 @@ window.AI = AI;
     function sLabel(s){ return {open:'Open',wip:'In progress',done:'Complete',hold:'On hold',closed:'Closed'}[s]||String(s||'').toUpperCase(); }
     function overdueDays(ds,today){ var a=new Date(ds+'T00:00:00'), b=new Date(today+'T00:00:00'); return Math.round((b-a)/86400000); }
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('bookings', render)) return;
       var body=document.getElementById('carryover-body'); if(!body) return;
       var today=todayStr();
       var list=wos().filter(function(w){ return w && w.date && w.date<today && w.status!=='closed'; });
@@ -9064,6 +9181,7 @@ window.AI = AI;
       var w=new Date(t); w.setDate(t.getDate()-6); return ds>=ymd(w) && ds<=ymd(t);
     }
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('closedwo', render)) return;
       var tbody=document.getElementById('cwo-tbody'); if(!tbody) return;
       var all=wos().filter(function(w){ return w && w.status==='closed'; });
       var hrsAll=0, monthC=0, ym=ymd(new Date()).slice(0,7);
@@ -9074,6 +9192,7 @@ window.AI = AI;
       list.sort(function(a,b){ return String(b.closedAt||b.date||'').localeCompare(String(a.closedAt||a.date||'')); });
       setTxt('cwo-sub', list.length+' shown'+(range==='all'?'':' · '+({today:'today', week:'last 7 days', month:'this month'}[range])));
       if(!list.length){ tbody.innerHTML='<tr><td colspan="8">'+(all.length?'Nothing closed in this period.':'No closed work orders yet.')+'</td></tr>'; return; }
+      var __total=list.length; list=list.slice(0, VIS.limit('closedwo', render));
       var groups=[], by={};
       list.forEach(function(w){ var k=closedDay(w); if(!by[k]){ by[k]=[]; groups.push(k); } by[k].push(w); });
       tbody.innerHTML=groups.map(function(k){
@@ -9091,7 +9210,7 @@ window.AI = AI;
               +'<td class="td-mono">'+escH(closedTime(w)||'—')+'</td>'
               +'</tr>';
           }).join('');
-      }).join('');
+      }).join(''); if(list.length<__total) tbody.insertAdjacentHTML('beforeend', VIS.more('closedwo', list.length, __total, 8));
       tbody.querySelectorAll('.cwo-row').forEach(function(r){ r.addEventListener('click', function(){ var id=r.getAttribute('data-id'); if(id && typeof window.openWO==='function') window.openWO(id); }); });
     }
     function init(){
@@ -9130,6 +9249,7 @@ window.AI = AI;
     function setTxt(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; }
     function dayCount(o){ var n=0; for(var k in o) n++; return n; }
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('performance', render)) return;
       var tb=document.getElementById('perf-tbody'); if(!tb) return;
       var list=techs(), R=rate(), clk=clockData(), bill=billedByName();
       if(!list.length){ tb.innerHTML='<tr><td colspan="6" class="perf-empty">No technicians yet — add them in Team Management.</td></tr>'; var tf0=document.getElementById('perf-totals'); if(tf0) tf0.innerHTML=''; setTxt('perf-total-gross','$0'); return; }
@@ -9144,7 +9264,7 @@ window.AI = AI;
         var prod=pct(avail,rost), eff=pct(billed,avail);
         tAvail+=avail;tBill+=billed;tRost+=rost;tInc+=income;tProf+=profit;
         html+='<tr>'
-          +'<td class="perf-name">'+escH(t.name||no)+'</td>'
+          +'<td class="perf-name">'+escH(t.name||no)+(no&&t.name?'<div class="tech-no">Tech #'+escH(no)+'</div>':'')+'</td>'
           +'<td>'+r1(avail)+'</td>'
           +'<td>'+r1(billed)+'</td>'
           +'<td class="perf-calc">'+(rost>0?prod+'%':'—')+'</td>'
@@ -9276,20 +9396,21 @@ window.AI = AI;
     }
     function statusPill(s){ var m={draft:'inv-draft',issued:'inv-issued',paid:'inv-paid'}, L={draft:'Draft',issued:'Issued',paid:'Paid'}; return '<span class="status-pill '+(m[s]||'inv-draft')+'">'+(L[s]||String(s||'').toUpperCase())+'</span>'; }
     function isPaid(woId){ return invoices.some(function(iv){ return iv.woId===woId && iv.status==='paid'; }); }
-    function setStatus(id,s,opts){ var iv=invoices.find(function(x){return x.id===id;}); if(!iv) return; iv.status=s; if(s==='issued'&&!iv.issuedAt) iv.issuedAt=new Date().toISOString(); if(s==='paid'){ if(!iv.issuedAt) iv.issuedAt=new Date().toISOString(); iv.paidAt=new Date().toISOString(); if(iv.woId && typeof CAL!=='undefined' && CAL.getWO && CAL.updateWO){ var w0=CAL.getWO(iv.woId); if(w0 && w0.status!=='closed') CAL.updateWO(iv.woId,{status:'closed', closedAt:new Date().toISOString()}); } } save(); render();
+    function setStatus(id,s,opts){ var iv=invoices.find(function(x){return x.id===id;}); if(!iv) return; if(iv.status!==s) SEC.log('invoice-status', 'INV-'+iv.num+(iv.customer?' ('+iv.customer+', $'+Number(iv.total||0).toFixed(2)+')':'')+' changed from '+(iv.status||'draft')+' to '+s+'.'); iv.status=s; if(s==='issued'&&!iv.issuedAt) iv.issuedAt=new Date().toISOString(); if(s==='paid'){ if(!iv.issuedAt) iv.issuedAt=new Date().toISOString(); iv.paidAt=new Date().toISOString(); if(iv.woId && typeof CAL!=='undefined' && CAL.getWO && CAL.updateWO){ var w0=CAL.getWO(iv.woId); if(w0 && w0.status!=='closed') CAL.updateWO(iv.woId,{status:'closed', closedAt:new Date().toISOString()}); } } save(); render();
       if(s==='issued' && typeof EXPENSES!=='undefined') EXPENSES.fromInvoice(iv);
       if(s==='issued' && typeof MAIL!=='undefined') MAIL.onBilled(iv, opts);
       if(typeof FIN!=='undefined' && FIN.render) FIN.render(); if(typeof DASH!=='undefined') DASH.render();
       if(typeof XERO!=='undefined' && XERO.onStatus) XERO.onStatus(id, s, opts); }
-    function del(id){ wscAsk('Delete this draft invoice?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return; invoices=invoices.filter(function(x){return x.id!==id;}); save(); render(); }); }
+    function del(id){ wscAsk('Delete this draft invoice?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return; var iv=invoices.find(function(x){return x.id===id;}); if(iv) SEC.log('invoice-deleted', 'Draft invoice INV-'+iv.num+(iv.customer?' ('+iv.customer+', $'+Number(iv.total||0).toFixed(2)+')':'')+' deleted.'); invoices=invoices.filter(function(x){return x.id!==id;}); save(); render(); }); }
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('invoices', render)) return;
       var tb=document.getElementById('inv-tbody'); if(!tb) return;
       var list=invoices.slice().sort(function(a,b){ return (b.num||0)-(a.num||0); });
       var tInv=0,tOut=0,tPaid=0,draft=0,tHrs=0;
       list.forEach(function(iv){ tHrs+=labourHrs(iv.lines); tInv+=iv.total||0; if(iv.status==='paid') tPaid+=iv.total||0; else { tOut+=iv.total||0; if(iv.status==='draft') draft++; } });
       setTxt('inv-stat-total',money(tInv)); setTxt('inv-stat-out',money(tOut)); setTxt('inv-stat-paid',money(tPaid)); setTxt('inv-stat-draft',String(draft)); setTxt('inv-stat-hours',r2(tHrs)+'h');
       if(!list.length){ tb.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--text3);padding:30px 0">No invoices yet — create one from a work order.</td></tr>'; return; }
-      tb.innerHTML=list.map(function(iv){
+      var __total=list.length; list=list.slice(0, VIS.limit('invoices', render)); tb.innerHTML=list.map(function(iv){
         var act='<button class="co-btn" onclick="INVOICE.view(\''+iv.id+'\')">View</button>';
         act+='<button class="co-btn" onclick="INVOICE.email(\''+iv.id+'\')">Email</button>';
         if(iv.status==='draft'){ act+='<button class="co-btn co-btn-close" onclick="INVOICE.setStatus(\''+iv.id+'\',\'issued\')">Bill customer</button><button class="co-btn" onclick="INVOICE.del(\''+iv.id+'\')">Delete</button>'; }
@@ -9297,7 +9418,7 @@ window.AI = AI;
         if(typeof MAIL!=='undefined' && MAIL.chip) act+=MAIL.chip(iv);
         if(typeof XERO!=='undefined' && XERO.chip) act+=XERO.chip(iv);
         return '<tr><td class="td-mono">INV-'+iv.num+'</td><td class="td-mono">'+escH(iv.date||'—')+'</td><td class="td-mono">'+(iv.woNum!=null?('WO-'+iv.woNum):'—')+'</td><td class="td-primary">'+escH(iv.customer||'—')+'</td><td class="td-mono">'+labourHrs(iv.lines)+'h</td><td class="td-mono">'+money(iv.total)+'</td><td>'+statusPill(iv.status)+'</td><td><div class="co-actions">'+act+'</div></td></tr>';
-      }).join('');
+      }).join(''); if(list.length<__total) tb.insertAdjacentHTML('beforeend', VIS.more('invoices', list.length, __total, 8));
     }
     function view(id){
       var iv=invoices.find(function(x){return x.id===id;}); if(!iv){ alert('Invoice not found.'); return; }
@@ -9385,7 +9506,9 @@ window.AI = AI;
       var nav=document.querySelector('.nav-item[data-page="invoices"]'); if(nav) nav.addEventListener('click', render);
       if(typeof CAL!=='undefined'&&CAL.onChange) CAL.onChange(function(){ syncDrafts(); render(); });
     }
-    return { init:init, render:render, fromWO:fromWO, view:view, docHtml:docHtml, email:email, isPaid:isPaid, setStatus:setStatus, del:del,
+    function forWO(woId){ return invoices.filter(function(x){ return x.woId===woId; }); }
+    function purgeWO(woId){ var gone=forWO(woId); if(gone.length){ invoices=invoices.filter(function(x){ return x.woId!==woId; }); save(); render(); if(typeof FIN!=='undefined' && FIN.render) FIN.render(); } return gone; }
+    return { init:init, render:render, fromWO:fromWO, view:view, docHtml:docHtml, email:email, isPaid:isPaid, setStatus:setStatus, del:del, forWO:forWO, purgeWO:purgeWO,
       list:function(){ return invoices; }, get:function(id){ return invoices.find(function(x){ return x.id===id; })||null; }, saveAll:save };
   })();
   window.INVOICE = INVOICE;
@@ -9453,15 +9576,17 @@ window.AI = AI;
       var e=list.find(function(x){ return x.id===id; }); if(!e) return;
       if(e.xero&&e.xero.billId){ alert('This expense is already in Xero as a bill — void or delete it in Xero instead.'); return; }
       wscAsk('Delete expense EXP-'+e.num+'?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return;
+      SEC.log('expense-deleted', 'Expense EXP-'+e.num+(e.supplier?' ('+e.supplier+')':'')+' deleted.');
       list=list.filter(function(x){ return x.id!==id; }); save(); render(); });
     }
 
     // ── page ──
     function inMonth(d){ var n=new Date(); return String(d||'').slice(0,7)===n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2); }
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('expenses', render)) return;
       var tb=document.getElementById('exp-tbody'); if(!tb) return;
       var rows=list.slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date))||(b.num-a.num); });
-      tb.innerHTML=rows.length?rows.map(function(e){
+      var __total=rows.length; rows=rows.slice(0, VIS.limit('expenses', render)); tb.innerHTML=rows.length?rows.map(function(e){
         var margin=e.auto&&e.sell?(e.sell-e.subtotal):null, pct=margin!=null&&e.sell>0?Math.round(margin/e.sell*100):null;
         var ref=(e.invNum?'INV-'+e.invNum:'')+(e.woNum!=null?(e.invNum?' · ':'')+'WO-'+e.woNum:'');
         var act=(typeof XERO!=='undefined'&&XERO.billChip?XERO.billChip(e):'')+(!(e.xero&&e.xero.billId)?' <button class="co-btn" onclick="EXPENSES.del(\''+e.id+'\')">Delete</button>':'');
@@ -9470,7 +9595,7 @@ window.AI = AI;
           '<td>'+escH(e.cat)+'</td><td class="td-mono">'+escH(ref||'—')+'</td>'+
           '<td class="td-mono">'+money(e.subtotal)+'</td><td class="td-mono">'+money(e.gst)+'</td><td class="td-mono">'+money(e.total)+'</td>'+
           '<td class="td-mono">'+(margin!=null?money(margin)+(pct!=null?' ('+pct+'%)':''):'—')+'</td><td class="exp-actions">'+act+'</td></tr>';
-      }).join(''):'<tr><td colspan="11" style="text-align:center;color:var(--text3);padding:26px 0">No expenses yet. Parts costs are added automatically when you bill an invoice; use + Add Expense for anything else.</td></tr>';
+      }).join(''):'<tr><td colspan="11" style="text-align:center;color:var(--text3);padding:26px 0">No expenses yet. Parts costs are added automatically when you bill an invoice; use + Add Expense for anything else.</td></tr>'; if(rows.length<__total) tb.insertAdjacentHTML('beforeend', VIS.more('expenses', rows.length, __total, 11));
       var m=list.filter(function(e){ return inMonth(e.date); }), cost=m.reduce(function(a,e){ return a+e.subtotal; },0);
       var parts=m.filter(function(e){ return e.auto; }), pc=parts.reduce(function(a,e){ return a+e.subtotal; },0), ps=parts.reduce(function(a,e){ return a+(e.sell||0); },0);
       var set=function(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; };
@@ -9502,7 +9627,9 @@ window.AI = AI;
       var nav=document.querySelector('.nav-item[data-page="expenses"]'); if(nav) nav.addEventListener('click', render);
       render();
     }
-    return { init:init, render:render, fromInvoice:fromInvoice, addManual:addManual, del:del,
+    function forWO(woId, invIds){ invIds=invIds||[]; return list.filter(function(x){ return x.woId===woId || (x.invId && invIds.indexOf(x.invId)>=0); }); }
+    function purgeWO(woId, invIds){ var gone=forWO(woId, invIds); if(gone.length){ list=list.filter(function(x){ return gone.indexOf(x)<0; }); save(); render(); } return gone; }
+    return { init:init, render:render, fromInvoice:fromInvoice, addManual:addManual, del:del, forWO:forWO, purgeWO:purgeWO,
       list:function(){ return list; }, get:function(id){ return list.find(function(x){ return x.id===id; })||null; }, saveAll:save };
   })();
   window.EXPENSES = EXPENSES;
@@ -9686,6 +9813,7 @@ window.AI = AI;
     function setHtml(id,v){ var el=g(id); if(el) el.innerHTML=v; }
 
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('dashboard', render)) return;
       if(!g('dash-kpi-open') || typeof CAL==='undefined') return;
       var now=new Date(), ds=ymd(now), month=ds.slice(0,7);
       var all=CAL.getAll(), localDay=function(iso){ var d=new Date(iso||''); return isNaN(d.getTime())?'':ymd(d); }, closedToday=function(w){ return w.status==='closed' && localDay(w.closedAt)===ds; };
@@ -9805,7 +9933,7 @@ window.AI = AI;
         set('parts', pl.length+' part'+(pl.length===1?'':'s')+(lowN?' · '+lowN+' low':''));
         var pos=(typeof PO!=='undefined'&&PO.list)?PO.list():[], onO=pos.filter(function(o){ return o.status==='sent'||o.status==='part'; }).length, dr=pos.filter(function(o){ return o.status==='draft'; }).length;
         set('purchaseorders', onO+' on order'+(dr?' · '+dr+' draft':''));
-        if(typeof QUOTES!=='undefined') QUOTES.render();
+        if(typeof QUOTES!=='undefined' && QUOTES.hubStat) QUOTES.hubStat();
       }catch(e){}
     }
     function crumb(pageId){
@@ -9973,8 +10101,8 @@ window.AI = AI;
       totals(o); save(); closeEditor(); render();
       if(andSend) send(o.id);
     }
-    function delDraft(){ var o=get(editId); if(!o||o.status!=='draft') return; wscAsk('Delete draft '+label(o)+'?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return; orders=orders.filter(function(x){ return x.id!==o.id; }); save(); closeEditor(); render(); }); }
-    function cancel(id){ var o=get(id); if(!o) return; wscAsk('Cancel '+label(o)+'? Let the supplier know too.',{ok:'Cancel order',cancel:'Keep it',danger:true}).then(function(ok){ if(!ok) return; o.status='cancelled'; o.cancelledAt=new Date().toISOString(); save(); render(); }); }
+    function delDraft(){ var o=get(editId); if(!o||o.status!=='draft') return; wscAsk('Delete draft '+label(o)+'?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return; SEC.log('purchase-order-deleted', 'Draft '+label(o)+' deleted.'); orders=orders.filter(function(x){ return x.id!==o.id; }); save(); closeEditor(); render(); }); }
+    function cancel(id){ var o=get(id); if(!o) return; wscAsk('Cancel '+label(o)+'? Let the supplier know too.',{ok:'Cancel order',cancel:'Keep it',danger:true}).then(function(ok){ if(!ok) return; SEC.log('purchase-order-cancelled', label(o)+' cancelled.'); o.status='cancelled'; o.cancelledAt=new Date().toISOString(); save(); render(); }); }
 
     // ── receiving: tops up stock and (optionally) cost prices ──
     function openReceive(id){
@@ -10025,6 +10153,7 @@ window.AI = AI;
 
     // ── list page ──
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('purchaseorders', render)) return;
       var tb=g('po-tbody'); if(!tb) return;
       var ym=today().slice(0,7);
       var open=orders.filter(function(o){ return o.status==='sent'||o.status==='part'; });
@@ -10036,7 +10165,7 @@ window.AI = AI;
       document.querySelectorAll('#po-range .cwo-chip').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-f')===filter); });
       var list=orders.filter(function(o){ return filter==='all'||(filter==='open'?(o.status==='draft'||o.status==='sent'||o.status==='part'):(filter==='received'?(o.status==='received'||o.status==='cancelled'):o.status===filter)); })
         .sort(function(a,b){ return (b.num||0)-(a.num||0); });
-      tb.innerHTML=list.length?list.map(function(o){
+      var __total=list.length; list=list.slice(0, VIS.limit('purchaseorders', render)); tb.innerHTML=list.length?list.map(function(o){
         var acts='<button class="co-btn" data-po-view="'+o.id+'">View</button>';
         if(o.status==='draft') acts+=' <button class="co-btn" data-po-edit="'+o.id+'">Edit</button> <button class="co-btn co-btn-close" data-po-send="'+o.id+'">Send</button>';
         if(o.status==='sent'||o.status==='part') acts+=' <button class="co-btn co-btn-close" data-po-rcv="'+o.id+'">Receive</button> <button class="co-btn" data-po-send="'+o.id+'">Resend</button> <button class="co-btn" data-po-cancel="'+o.id+'">Cancel</button>';
@@ -10045,7 +10174,7 @@ window.AI = AI;
           '<td>'+(o.woNum!=null?'WO-'+escH(o.woNum)+(o.vehicle?' · '+escH(o.vehicle):''):'Stock')+'</td><td class="td-mono">'+items+' item'+(items===1?'':'s')+'</td>'+
           '<td class="td-mono">'+money(o.subtotal)+'</td><td>'+escH(o.required?auDate(o.required):'—')+'</td>'+
           '<td><span class="status-pill '+stCls(o.status)+'">'+stLabel(o.status)+'</span>'+(o.mail?' <span class="xero-chip xero-ok" title="'+escH('Emailed to '+o.mail.to)+'">Emailed</span>':'')+'</td><td class="po-acts">'+acts+'</td></tr>';
-      }).join(''):'<tr><td colspan="9">'+(orders.length?'No purchase orders here.':'No purchase orders yet. Click + New Purchase Order, or Reorder low stock.')+'</td></tr>';
+      }).join(''):'<tr><td colspan="9">'+(orders.length?'No purchase orders here.':'No purchase orders yet. Click + New Purchase Order, or Reorder low stock.')+'</td></tr>'; if(list.length<__total) tb.insertAdjacentHTML('beforeend', VIS.more('purchaseorders', list.length, __total, 9));
     }
 
     // ── Settings → Purchase Orders ──
@@ -10126,15 +10255,18 @@ window.AI = AI;
       var sn=document.querySelector('.sidebar .nav-item[data-page="settings"]'); if(sn) sn.addEventListener('click', renderSettings);
       render(); renderSettings();
     }
-    return { init:init, render:render, renderSettings:renderSettings, list:function(){ return orders; }, get:get, docHtml:docHtml, reorderLow:reorderLow, _fill:fill };
+    function unlinkWO(woId){ var n=0; orders.forEach(function(o){ if(o.woId===woId){ o.woId=null; o.woNum=null; n++; } }); if(n){ save(); render(); } return n; }
+    return { init:init, render:render, renderSettings:renderSettings, unlinkWO:unlinkWO, list:function(){ return orders; }, get:get, docHtml:docHtml, reorderLow:reorderLow, _fill:fill };
   })();
   window.PO = PO;
 
   // ════════════════════════════════════════════════════════════
   // ENQ — website enquiries. The workshop's website keeps form enquiries until WorkShopConnect
   // collects them (about once a minute while open); each becomes a ready-to-book job card here.
-  // WSC makes its own random key; only its fingerprint (the link code) is pasted into the website.
-  // Storage: wsc_enq_cfg_v1 (site + key), wsc_enquiries_v1 (collected enquiries).
+  // Every request is signed by this computer's security key (kept by the desktop app, never by this
+  // page); the website only holds the matching public key, pasted in as the link code. Each request
+  // carries the time and a one-use value, so a copied request can't be replayed. Needs app 1.5.0+.
+  // Storage: wsc_enq_cfg_v1 (site + link state), wsc_enquiries_v1 (collected enquiries).
   // ════════════════════════════════════════════════════════════
   var ENQ = (function(){
     var CKEY='wsc_enq_cfg_v1', KEY='wsc_enquiries_v1', list=[], filter='new', timer=null, busy=false, pending=null;
@@ -10148,13 +10280,19 @@ window.AI = AI;
     function save(){ try{ localStorage.setItem(KEY, JSON.stringify(list)); }catch(e){} }
     function get(id){ return list.find(function(x){ return x.id===id; })||null; }
     function newCount(){ return list.filter(function(x){ return x.state==='new'; }).length; }
-    function b64url(bytes){ var s=''; bytes.forEach(function(b){ s+=String.fromCharCode(b); }); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
-    function sha256Hex(t){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function(buf){ return Array.from(new Uint8Array(buf)).map(function(b){ return ('0'+b.toString(16)).slice(-2); }).join(''); }); }
     function siteUrl(){ var s=String(cfg().site||'').trim().replace(/\/+$/,''); if(s && !/^https?:\/\//i.test(s)) s='https://'+s; return s; }
+    // The link code is this computer's public key. Older versions kept a shared secret here: it is removed.
     function ensureKey(){
-      var c=cfg(); if(c.key && c.linkCode) return Promise.resolve(c);
-      var key=b64url(crypto.getRandomValues(new Uint8Array(32)));
-      return sha256Hex(key).then(function(h){ return setCfg({key:key, linkCode:'WSC-LINK-'+h, linked:false, lastError:null}); });
+      var c=cfg(); if(c.key) c=setCfg({key:null, linkCode:null, linked:false});
+      if(!SEC.available()) return Promise.resolve(c.linkCode?setCfg({linkCode:null, linked:false}):c);
+      return SEC.vault.status().then(function(st){ return st.linkCode!==c.linkCode?setCfg({linkCode:st.linkCode, linked:false, lastError:null}):c; }, function(){ return c; });
+    }
+    function signedFetch(url, opt){
+      opt=opt||{}; var body=opt.body||'';
+      return SEC.vault.signRequest({method:opt.method||'GET', url:url, body:body}).then(function(h){
+        var headers=Object.assign({}, opt.headers||{}, h);
+        return fetch(url, Object.assign({}, opt, {headers:headers, cache:'no-store'}));
+      });
     }
     function ago(t){ var m=Math.round((Date.now()-t)/60000); if(m<1) return 'just now'; if(m<60) return m+' min ago'; var h=Math.round(m/60); if(h<24) return h+'h ago'; var d=Math.round(h/24); return d===1?'yesterday':d+' days ago'; }
     function auDate(ds){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(ds||'')); return m?new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-AU',{weekday:'short', day:'numeric', month:'short'}):''; }
@@ -10163,9 +10301,9 @@ window.AI = AI;
 
     // ── collect from the website ──
     function poll(manual){
-      var site=siteUrl(), c=cfg(); if(!site||!c.key||busy) return Promise.resolve();
+      var site=siteUrl(), c=cfg(); if(!site||!c.linkCode||!SEC.available()||busy) return Promise.resolve();
       busy=true;
-      return fetch(site+'/api/wsc/enquiries',{ headers:{ Authorization:'Bearer '+c.key, Accept:'application/json' }, cache:'no-store' })
+      return signedFetch(site+'/api/wsc/enquiries',{ headers:{ Accept:'application/json' } })
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){
           if(r.status===401){ setCfg({linked:false, lastError:'Not linked yet — paste the link code into your website’s dashboard.', lastCheck:Date.now()}); return null; }
           if(!r.ok) throw new Error(j.error||('The website answered '+r.status));
@@ -10179,14 +10317,14 @@ window.AI = AI;
           save();
           setCfg({linked:true, lastError:null, lastCheck:Date.now()});
           var ids=(j.enquiries||[]).map(function(e){ return e.id; }).filter(function(id){ return !!get(id); });   // only what's safely stored here
-          if(ids.length) fetch(site+'/api/wsc/enquiries/ack',{ method:'POST', headers:{ Authorization:'Bearer '+c.key, 'Content-Type':'application/json' }, body:JSON.stringify({ids:ids}) }).catch(function(){});
+          if(ids.length) signedFetch(site+'/api/wsc/enquiries/ack',{ method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ids:ids}) }).catch(function(){});
           if(fresh.length){ toast(fresh.length===1?'New website enquiry from '+fresh[0].name:fresh.length+' new website enquiries'); }
           if(fresh.length||manual) refreshAll();
         })
         .catch(function(err){ setCfg({lastError:'Couldn’t reach '+site.replace(/^https?:\/\//,'')+': '+err.message, lastCheck:Date.now()}); if(manual) refreshAll(); })
         .then(function(){ busy=false; renderSettings(); });
     }
-    function start(){ clearInterval(timer); if(siteUrl()&&cfg().key){ timer=setInterval(function(){ poll(false); }, 60000); setTimeout(function(){ poll(false); }, 1500); } }
+    function start(){ clearInterval(timer); if(siteUrl()&&cfg().linkCode&&SEC.available()){ timer=setInterval(function(){ poll(false); }, 60000); setTimeout(function(){ poll(false); }, 1500); } }
 
     // ── matching an enquiry to someone already in WSC ──
     function match(e){
@@ -10225,13 +10363,14 @@ window.AI = AI;
 
     // ── page ──
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('enquiries', render)) return;
       var box=g('enq-list'); if(!box) return;
       var counts={new:0, contacted:0, booked:0, archived:0}; list.forEach(function(e){ counts[e.state]=(counts[e.state]||0)+1; });
       document.querySelectorAll('#enq-range .cwo-chip').forEach(function(b){ var f=b.getAttribute('data-f'); b.classList.toggle('active', f===filter); var n=b.querySelector('span'); if(n) n.textContent=f==='all'?list.length:(counts[f]||0); });
       var c=cfg(), sub=g('enq-sub');
       if(sub) sub.textContent=!siteUrl()?'Not connected to a website yet — set it up in Settings → Website enquiries':(c.linked?'From '+siteUrl().replace(/^https?:\/\//,'')+(c.lastCheck?' · checked '+ago(c.lastCheck):''):(c.lastError||'Waiting for the website link'));
       var rows=list.filter(function(e){ return filter==='all'||e.state===filter; }).sort(function(a,b){ return b.receivedAt-a.receivedAt; });
-      box.innerHTML=rows.length?rows.map(function(e){
+      var __total=rows.length; rows=rows.slice(0, VIS.limit('enquiries', render)); box.innerHTML=rows.length?rows.map(function(e){
         var m=match(e), stPill={new:'sp-open', contacted:'sp-wip', booked:'sp-done', archived:'sp-closed'}[e.state]||'sp-open', stTxt={new:'New', contacted:'Contacted', booked:'Booked', archived:'Archived'}[e.state]||e.state;
         var acts=(e.state!=='booked'?'<button class="btn primary" data-enq-book="'+e.id+'">Make job card</button>':(e.woNum!=null?'<button class="btn" data-enq-wo="'+escH(e.woId)+'">Open WO-'+escH(e.woNum)+'</button>':''))+
           (e.state==='new'?'<button class="btn" data-enq-st="contacted" data-id="'+e.id+'">Mark contacted</button>':'')+
@@ -10244,7 +10383,7 @@ window.AI = AI;
           (e.message?'<div class="enq-msg">'+escH(e.message)+'</div>':'')+
           (m?'<div class="enq-match">Seen before: WO-'+escH(m.num)+' · '+escH(m.customer||'')+(m.vehicle?' · '+escH(m.vehicle):'')+'</div>':'')+
           '<div class="enq-acts">'+acts+'</div></div>';
-      }).join(''):'<div class="enq-empty">'+(siteUrl()?(filter==='new'?'No new enquiries. New ones from your website appear here within a minute.':'Nothing here.'):'Connect your website in Settings → Website enquiries and new enquiries will appear here, ready to book.')+'</div>';
+      }).join(''):'<div class="enq-empty">'+(siteUrl()?(filter==='new'?'No new enquiries. New ones from your website appear here within a minute.':'Nothing here.'):'Connect your website in Settings → Website enquiries and new enquiries will appear here, ready to book.')+'</div>'; if(rows.length<__total) box.insertAdjacentHTML('beforeend', VIS.more('enquiries', rows.length, __total, 0));
     }
     function badge(){
       var n=newCount();
@@ -10259,17 +10398,17 @@ window.AI = AI;
     function renderSettings(){
       var box=g('enq-set-body'); if(!box) return;
       var c=cfg(), site=siteUrl();
+      if(!SEC.available()){ box.innerHTML='<div class="settings-row-sub">Enquiries from your website’s contact form arrive in WorkShopConnect ready to turn into a job card.</div><div class="m-row enq-state"><span class="xero-chip xero-bad">Update needed</span> Linking your website needs the latest WorkShopConnect installer (version 1.5.0 or newer).</div>'; return; }
       box.innerHTML='<div class="settings-row-sub">Enquiries from your website’s contact form arrive in WorkShopConnect ready to turn into a job card. Your website keeps each one only until WorkShopConnect collects it.</div>'+
         '<div class="m-row"><label class="m-label" for="enq-site">Website address</label><input class="m-input" id="enq-site" value="'+escH(c.site||'')+'" placeholder="e.g. thomsonautoworks.com"></div>'+
         (site&&c.linkCode?(
         '<div class="m-row"><label class="m-label">Link code for this computer</label><div class="enq-code"><code id="enq-code">'+escH(c.linkCode)+'</code><button class="co-btn" id="enq-copy">Copy</button></div>'+
-        '<div class="settings-row-sub">Paste it into your website’s dashboard ('+escH(site.replace(/^https?:\/\//,''))+'/admin/ → WorkShopConnect → Link computer). It isn’t a password: it only lets the website recognise this computer.</div></div>'+
+        '<div class="settings-row-sub">Paste it into your website’s dashboard ('+escH(site.replace(/^https?:\/\//,''))+'/admin/ → WorkShopConnect → Link computer). It isn’t a password and is safe to share: it lets the website check that each request really comes from this computer, which signs them with a key that never leaves it.</div></div>'+
         '<div class="m-row enq-state">'+(c.linked?'<span class="xero-chip xero-ok">Linked</span> Collecting enquiries'+(c.lastCheck?' · checked '+ago(c.lastCheck):''):(c.lastError?'<span class="xero-chip xero-bad">Not linked</span> '+escH(c.lastError):'<span class="xero-chip">Checking…</span>'))+'</div>'+
-        '<div class="m-row xero-actions"><button class="btn" id="enq-check">Check now</button> <button class="btn" id="enq-reset">New link code</button></div>'):'');
+        '<div class="m-row xero-actions"><button class="btn" id="enq-check">Check now</button></div>'):'');
       var si=g('enq-site'); if(si) si.addEventListener('change', function(){ setCfg({site:si.value.trim(), linked:false, lastError:null}); (si.value.trim()?ensureKey():Promise.resolve()).then(function(){ renderSettings(); start(); render(); }); });
       var cp=g('enq-copy'); if(cp) cp.addEventListener('click', function(){ var t=cfg().linkCode; (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ cp.textContent='Copied'; setTimeout(function(){ cp.textContent='Copy'; },1500); }, function(){ var r=document.createRange(); r.selectNodeContents(g('enq-code')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }); });
       var ck=g('enq-check'); if(ck) ck.addEventListener('click', function(){ ck.disabled=true; poll(true).then(function(){ ck.disabled=false; }); });
-      var rs=g('enq-reset'); if(rs) rs.addEventListener('click', function(){ wscAsk('Make a new link code? The old one stops working, so you’ll need to link this computer on the website again.',{ok:'Make new code'}).then(function(ok){ if(!ok) return; setCfg({key:null, linkCode:null, linked:false}); ensureKey().then(function(){ renderSettings(); start(); }); }); });
     }
 
     function init(){
@@ -10286,11 +10425,129 @@ window.AI = AI;
       });
       if(typeof CAL!=='undefined'&&CAL.onChange) CAL.onChange(onWOChange);
       var sn=document.querySelector('.sidebar .nav-item[data-page="settings"]'); if(sn) sn.addEventListener('click', renderSettings);
-      (siteUrl()?ensureKey():Promise.resolve()).then(function(){ renderSettings(); start(); refreshAll(); });
+      ensureKey().then(function(){ renderSettings(); start(); refreshAll(); });
     }
-    return { init:init, render:render, poll:poll, list:function(){ return list; }, newCount:newCount, refresh:refreshAll, _match:match };
+    function unlinkWO(woId){ var n=0; list.forEach(function(e){ if(e.woId===woId){ e.woId=null; e.woNum=null; if(e.state==='booked') e.state='contacted'; n++; } }); if(n){ save(); refreshAll(); } return n; }
+    return { init:init, render:render, poll:poll, unlinkWO:unlinkWO, list:function(){ return list; }, newCount:newCount, refresh:refreshAll, _match:match };
   })();
   window.ENQ = ENQ;
+
+  // ════════════════════════════════════════════════════════════
+  // SECUI — Settings → Security (Service Manager only): the security record, tamper-seal findings,
+  // protected backups (turn on, save a copy, restore) and the recovery code. All keys stay in the
+  // desktop shell; this only shows results and passes the manager's choices on.
+  // ════════════════════════════════════════════════════════════
+  var SECUI = (function(){
+    var shown=20, restoreTok=null, warned=false;
+    function g(id){ return document.getElementById(id); }
+    function when(t){ var d=new Date(t); return isNaN(d)?'':d.toLocaleDateString('en-AU',{day:'numeric', month:'short', year:'numeric'})+' '+d.toLocaleTimeString('en-AU',{hour:'numeric', minute:'2-digit'}); }
+    function day(t){ var d=new Date(t); return isNaN(d)?'':d.toLocaleDateString('en-AU',{day:'numeric', month:'short', year:'numeric'}); }
+    function list(a){ return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]; }
+    function isMgr(){ return typeof ROLE!=='undefined' && ROLE.isManager && ROLE.isManager(); }
+    function b64ToBytes(b){ var s=atob(b), u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+    function fileToB64(f){ return new Promise(function(res, rej){ var r=new FileReader(); r.onload=function(){ var t=String(r.result||''); res(t.slice(t.indexOf(',')+1)); }; r.onerror=function(){ rej(new Error('That file couldn\u2019t be read.')); }; r.readAsDataURL(f); }); }
+    function say(id, msg, bad){ var el=g(id); if(el){ el.textContent=msg||''; el.style.color=bad?'var(--red, #b8332a)':''; } }
+
+    function render(){
+      var box=g('sec-set-body'); if(!box) return;
+      if(!SEC.available()){ box.innerHTML='<div class="settings-row-sub">The security record, tamper seals and protected backups need the latest WorkShopConnect installer (version 1.5.0 or newer).</div>'; return; }
+      if(!isMgr()){ box.innerHTML='<div class="settings-row-sub">Only the Service Manager can see the security record and manage backups.</div>'; return; }
+      Promise.all([SEC.vault.status(), SEC.vault.record({limit:shown})]).then(function(r){ draw(r[0], r[1]); }, function(err){ box.innerHTML='<div class="settings-row-sub">Security details couldn\u2019t be loaded: '+escH(err.message)+'</div>'; });
+    }
+    function draw(st, rec){
+      var box=g('sec-set-body'); if(!box) return;
+      var b=st.backup||{}, out=st.outside||{changed:[], removed:[]}, h='';
+      h+='<div class="settings-row"><div><div class="settings-row-lbl">Security key</div><div class="settings-row-sub">'+(st.keyLocked?'This computer\u2019s key is locked to this Windows account. It signs the security record, the tamper seals and website requests, and never leaves the computer.':'Windows encryption isn\u2019t available, so this computer\u2019s key is stored without it. Check Windows is up to date and signed in to a normal user account.')+'</div></div><span class="xero-chip '+(st.keyLocked?'xero-ok':'xero-bad')+'">'+(st.keyLocked?'Locked':'Not locked')+'</span></div>';
+      var outside=(out.changed||[]).length||(out.removed||[]).length;
+      h+='<div class="settings-row"><div><div class="settings-row-lbl">Tamper seals</div><div class="settings-row-sub">'+(outside?'<b style="color:var(--red, #b8332a)">When WorkShopConnect started, it found '+[(out.changed||[]).length?'changes to '+escH(list(out.changed)):'', (out.removed||[]).length?escH(list(out.removed))+' deleted':''].filter(Boolean).join(' and ')+' made outside the app.</b> It\u2019s been written into the security record below.':'Every saved item is sealed. If anything is changed outside WorkShopConnect, it\u2019s noticed the next time the app starts.')+'</div></div><span class="xero-chip '+(outside?'xero-bad':'xero-ok')+'">'+(outside?'Changes found':'Sealed')+'</span></div>';
+      // backups
+      h+='<div class="settings-row"><div><div class="settings-row-lbl">Protected backups</div><div class="settings-row-sub">';
+      if(b.tampered) h+='<b style="color:var(--red, #b8332a)">The backup key was changed outside WorkShopConnect, so protected backups are paused.</b> Make a new recovery code to start them again.';
+      else if(b.protected) h+='On since '+escH(day(b.since))+' \u00b7 recovery key ending <b>'+escH(b.fingerprint)+'</b> \u00b7 '+(b.count||0)+' protected backup'+(b.count===1?'':'s')+(b.last?' (latest '+escH(day(b.last+'T12:00:00'))+')':'')+'. Even this computer can\u2019t open them without the recovery code.'+(b.plain?'<br><b>'+b.plain+' older unprotected backup'+(b.plain===1?' is':'s are')+' still on this computer.</b>':'');
+      else h+='Off. A backup is made on this computer each day but it isn\u2019t encrypted. Turn on protection to encrypt backups so they can only be opened with your recovery code, including copies saved to a USB drive or the cloud.';
+      h+='</div></div><span class="xero-chip '+(b.protected?'xero-ok':'')+'">'+(b.protected?'On':'Off')+'</span></div>';
+      h+='<div class="m-row xero-actions">'+(b.protected?'<button class="btn" id="sec-export">Save a protected copy\u2026</button> <button class="btn" id="sec-restore-open">Restore from a backup\u2026</button> <button class="btn" id="sec-newcode">Make a new recovery code</button>'+(b.plain?' <button class="btn" id="sec-rmplain">Remove unprotected backups</button>':''):'<button class="btn primary" id="sec-protect">'+(b.tampered?'Make a new recovery code':'Turn on backup protection')+'</button> <button class="btn" id="sec-restore-open">Restore from a backup\u2026</button>')+'</div>';
+      h+='<div id="sec-restore" hidden><div class="m-row"><label class="m-label" for="sec-file">Backup file</label><input class="m-input" id="sec-file" type="file" accept=".wscbackup"></div>'+
+        '<div class="m-row"><label class="m-label" for="sec-code">Recovery code</label><input class="m-input" id="sec-code" autocomplete="off" spellcheck="false" placeholder="WSC-XXXXX-XXXXX-\u2026"></div>'+
+        '<div class="m-row xero-actions"><button class="btn primary" id="sec-restore-check">Open backup</button> <button class="btn" id="sec-restore-cancel">Cancel</button></div><div class="settings-row-sub" id="sec-restore-msg" aria-live="polite"></div></div>';
+      h+='<div class="settings-row-sub" id="sec-msg" aria-live="polite"></div>';
+      // record
+      h+='<div class="settings-row" style="margin-top:10px"><div><div class="settings-row-lbl">Security record</div><div class="settings-row-sub">Clocked-time adjustments, invoice status changes, deletions, resets, restores and role switches, signed so they can\u2019t be quietly edited. Newest first.</div></div><span class="xero-chip '+(rec.ok?'xero-ok':'xero-bad')+'">'+(rec.ok?'Checked \u00b7 nothing altered':'Altered')+'</span></div>';
+      if(!rec.ok) h+='<div class="settings-row-sub" style="color:var(--red, #b8332a)"><b>'+rec.problems.map(escH).join(' ')+'</b></div>';
+      h+='<div class="sec-rec">'+(rec.entries.length?rec.entries.map(function(e){ return '<div class="sec-rec-row'+(e.ok?'':' sec-rec-bad')+'"><div class="sec-rec-when">'+escH(when(e.t))+'</div><div class="sec-rec-who">'+escH(e.who||'')+'</div><div class="sec-rec-what">'+escH(e.detail)+(e.ok?'':' <b>(altered)</b>')+'</div></div>'; }).join(''):'<div class="settings-row-sub">Nothing recorded yet.</div>')+'</div>';
+      if(rec.total>rec.entries.length) h+='<div class="m-row"><button class="btn" id="sec-more">Show 100 more ('+(rec.total-rec.entries.length)+' older)</button></div>';
+      box.innerHTML=h;
+      bind(st);
+    }
+    function bind(st){
+      var b=st.backup||{};
+      var on=function(id, fn){ var el=g(id); if(el) el.addEventListener('click', fn); };
+      on('sec-more', function(){ shown+=100; render(); });
+      on('sec-protect', function(){ protect(false, b.plain); });
+      on('sec-newcode', function(){ protect(true, 0); });
+      on('sec-rmplain', function(){ removePlain(b.plain); });
+      on('sec-export', function(){ var bt=g('sec-export'); bt.disabled=true; say('sec-msg','Making a protected copy\u2026');
+        SEC.vault.exportBackup(SEC.who()).then(function(b64){
+          var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([b64ToBytes(b64)],{type:'application/octet-stream'})); a.download='WorkShopConnect backup '+localYmd()+'.wscbackup'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
+          say('sec-msg','Protected copy ready. Keep it anywhere \u2014 it can only be opened with the recovery code.'); }, function(err){ say('sec-msg', err.message, true); }).then(function(){ bt.disabled=false; render(); }); });
+      on('sec-restore-open', function(){ var p=g('sec-restore'); if(p){ p.hidden=false; restoreTok=null; var f=g('sec-file'); if(f) f.focus(); } });
+      on('sec-restore-cancel', function(){ var p=g('sec-restore'); if(p) p.hidden=true; restoreTok=null; });
+      on('sec-restore-check', function(){ openBackup(); });
+    }
+    function protect(isNew, plain){
+      wscAsk(isNew?'Make a new recovery code?\n\nNew backups will use the new code. Backups made before now still need the old code to open them.':'Turn on backup protection?\n\nWorkShopConnect will make a recovery code. From then on backups are encrypted, and the recovery code is the only way to open them \u2014 not even this computer can read them without it. If the code is ever lost, the backups can\u2019t be opened (your everyday data isn\u2019t affected).',{ok:isNew?'Make new code':'Make recovery code'}).then(function(ok){ if(!ok) return;
+        SEC.vault.protectBackups(SEC.who()).then(function(r){
+          var last=r.code.split('-').pop();
+          return wscAsk('Your recovery code:\n\n'+r.code+'\n\nWrite it down or save it in a password manager now, and keep it away from this computer. It won\u2019t be shown again.\n\nTo confirm you\u2019ve saved it, type the last group of the code ('+last.length+' characters).',{ok:'I\u2019ve saved it', cancel:'Back', typeToConfirm:last}).then(function(done){
+            if(!done) return wscDialog.notice('Backups are now protected with that code. If you didn\u2019t save it, choose \u201cMake a new recovery code\u201d in Settings \u2192 Security.');
+            if(plain) return removePlain(plain);
+          });
+        }, function(err){ say('sec-msg', err.message, true); }).then(render);
+      });
+    }
+    function removePlain(n){
+      return wscAsk('Remove the '+n+' older unprotected backup'+(n===1?'':'s')+' from this computer?\n\nThey aren\u2019t encrypted, so anyone using this computer could read them. A protected backup of today\u2019s data has already been made.',{ok:'Remove them', danger:true}).then(function(ok){ if(!ok) return;
+        return SEC.vault.removePlainBackups(SEC.who()).then(function(){ render(); }, function(err){ say('sec-msg', err.message, true); }); });
+    }
+    function openBackup(){
+      var f=g('sec-file'), c=g('sec-code'), bt=g('sec-restore-check');
+      if(!f||!f.files||!f.files[0]){ say('sec-restore-msg','Choose the backup file first.', true); return; }
+      if(!c||!c.value.trim()){ say('sec-restore-msg','Type the recovery code.', true); if(c) c.focus(); return; }
+      bt.disabled=true; say('sec-restore-msg','Opening\u2026');
+      fileToB64(f.files[0]).then(function(b64){ return SEC.vault.restoreOpen(b64, c.value); }).then(function(r){
+        restoreTok=r.token; c.value='';
+        var n=r.counts||{}, parts=[];
+        if(n.workOrders!=null) parts.push(n.workOrders+' work order'+(n.workOrders===1?'':'s'));
+        if(n.invoices!=null) parts.push(n.invoices+' invoice'+(n.invoices===1?'':'s'));
+        if(n.quotes!=null) parts.push(n.quotes+' quote'+(n.quotes===1?'':'s'));
+        if(n.expenses!=null) parts.push(n.expenses+' expense'+(n.expenses===1?'':'s'));
+        if(n.clockSessions!=null) parts.push(n.clockSessions+' clocked session'+(n.clockSessions===1?'':'s'));
+        var msg='This backup was made '+when(r.created)+(r.fromThisComputer?' on this computer':' on another computer')+(r.signedOk?'':' \u2014 warning: it isn\u2019t signed by a WorkShopConnect computer, so it may not be genuine')+'. It holds '+(parts.length?list(parts):'no work orders')+'.\n\nRestoring replaces ALL data on this computer with the backup. Today\u2019s data is backed up first.\n\nTo confirm, type RESTORE in capitals.';
+        return wscAsk(msg,{ok:'Restore', danger:true, typeToConfirm:'RESTORE'}).then(function(ok){
+          if(!ok){ restoreTok=null; say('sec-restore-msg','Restore cancelled. Nothing was changed.'); return; }
+          say('sec-restore-msg','Restoring\u2026 WorkShopConnect will restart its page when done.');
+          if(window.__wscHoldSaves) window.__wscHoldSaves(true);
+          return SEC.vault.restoreApply(restoreTok, SEC.who()).then(null, function(err){ if(window.__wscHoldSaves) window.__wscHoldSaves(false); say('sec-restore-msg', err.message, true); });
+        });
+      }, function(err){ say('sec-restore-msg', err.message, true); }).then(function(){ bt.disabled=false; });
+    }
+    // Once per start: tell the manager if data or the record was changed outside the app.
+    function startupCheck(){
+      if(warned || !SEC.available() || !isMgr()) return;
+      SEC.vault.status().then(function(st){
+        var o=st.outside||{}, bad=(o.changed||[]).length||(o.removed||[]).length||(st.recordProblemsAtStart||[]).length;
+        warned=true;
+        if(bad && window.__wscSaveBanner) window.__wscSaveBanner('warn','WorkShopConnect noticed changes made outside the app since it was last open. See Settings \u2192 Security for details.', true);
+      }, function(){});
+    }
+    function init(){
+      var sn=document.querySelector('.sidebar .nav-item[data-page="settings"]'); if(sn) sn.addEventListener('click', function(){ shown=20; render(); });
+      document.addEventListener('wsc-role', function(){ render(); startupCheck(); });
+      render(); startupCheck();
+    }
+    return { init:init, render:render };
+  })();
+  window.SECUI = SECUI;
 
   // ════════════════════════════════════════════════════════════
   // QUOTES — quotes for customers (Accounting → Quotes). Same jobs + parts structure as a work
@@ -10450,10 +10707,11 @@ window.AI = AI;
       save(); closeEditor(); render();
       if(andSend) send(q.id);
     }
-    function delQuote(){ var q=get(editId); if(!q) return; wscAsk('Delete quote Q-'+q.num+'?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return; quotes=quotes.filter(function(x){ return x.id!==q.id; }); save(); closeEditor(); render(); }); }
+    function delQuote(){ var q=get(editId); if(!q) return; wscAsk('Delete quote Q-'+q.num+'?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return; SEC.log('quote-deleted', 'Quote Q-'+q.num+(q.customer?' ('+q.customer+')':'')+' deleted.'); quotes=quotes.filter(function(x){ return x.id!==q.id; }); save(); closeEditor(); render(); }); }
 
     // ── list page ──
     function render(){
+      if(typeof VIS!=='undefined' && !VIS.ready('quotes', render)) return;
       var tb=g('q-tbody'); if(!tb) return;
       var ym=today().slice(0,7), set=function(id,v){ var el=g(id); if(el) el.textContent=v; };
       var open=quotes.filter(function(q){ var s=state(q); return s==='draft'||s==='sent'||s==='accepted'; });
@@ -10465,7 +10723,7 @@ window.AI = AI;
       document.querySelectorAll('#q-range .cwo-chip').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-f')===filter); });
       var list=quotes.filter(function(q){ var s=state(q); return filter==='all'||(filter==='open'?(s==='draft'||s==='sent'||s==='accepted'):(filter==='closed'?(s==='converted'||s==='declined'||s==='expired'):s===filter)); })
         .sort(function(a,b){ return (b.num||0)-(a.num||0); });
-      tb.innerHTML=list.length?list.map(function(q){
+      var __total=list.length; list=list.slice(0, VIS.limit('quotes', render)); tb.innerHTML=list.length?list.map(function(q){
         var s=state(q), t=calc(q);
         var a='<button class="co-btn" data-q-view="'+q.id+'">View</button>';
         if(s!=='converted') a+=' <button class="co-btn" data-q-edit="'+q.id+'">Edit</button>';
@@ -10475,7 +10733,7 @@ window.AI = AI;
         return '<tr><td class="td-mono">Q-'+q.num+'</td><td>'+escH(auDate(q.date))+'</td><td class="td-primary">'+escH(q.customer||'')+'</td><td>'+escH((q.vehicle||'')+(q.rego?' · '+q.rego:''))+'</td>'+
           '<td class="td-mono">'+t.hours+'h</td><td class="td-mono">'+money(t.total)+'</td><td>'+escH(auDate(q.validUntil))+'</td>'+
           '<td><span class="status-pill '+(PILL[s]||'sp-open')+'">'+(LBL[s]||s)+'</span>'+(q.mail?' <span class="xero-chip xero-ok" title="'+escH('Emailed to '+q.mail.to)+'">Emailed</span>':'')+'</td><td class="po-acts">'+a+'</td></tr>';
-      }).join(''):'<tr><td colspan="9">'+(quotes.length?'No quotes here.':'No quotes yet. Click + New Quote.')+'</td></tr>';
+      }).join(''):'<tr><td colspan="9">'+(quotes.length?'No quotes here.':'No quotes yet. Click + New Quote.')+'</td></tr>'; if(list.length<__total) tb.insertAdjacentHTML('beforeend', VIS.more('quotes', list.length, __total, 9));
       var hs=g('hubst-quotes'); if(hs) hs.textContent=open.length?open.length+' open · '+money(open.reduce(function(a,q){ return a+calc(q).total; },0)):'No open quotes';
     }
     function init(){
@@ -10508,7 +10766,9 @@ window.AI = AI;
     function readJobsAll(){
       var out=[]; g('q-jobs').querySelectorAll('.q-job').forEach(function(el, i){ out.push({ title:el.querySelector('.q-title').value, hours:el.querySelector('.q-hours').value, subtitle:el.querySelector('.q-sub').value, parts:eds[i]?eds[i].get():[] }); }); return out;
     }
-    return { init:init, render:render, list:function(){ return quotes; }, get:get, docHtml:docHtml, toWorkOrder:toWorkOrder, _calc:calc };
+    function hubStat(){ var open=quotes.filter(function(q){ var s=state(q); return s==='draft'||s==='sent'||s==='accepted'; }); var hs=g('hubst-quotes'); if(hs) hs.textContent=open.length?open.length+' open \u00b7 '+money(open.reduce(function(a,q){ return a+calc(q).total; },0)):'No open quotes'; }
+    function unlinkWO(woId){ var n=0; quotes.forEach(function(q){ if(q.woId===woId){ q.woId=null; q.woNum=null; if(q.status==='converted') q.status='accepted'; n++; } }); if(n){ save(); render(); } return n; }
+    return { init:init, render:render, hubStat:hubStat, unlinkWO:unlinkWO, list:function(){ return quotes; }, get:get, docHtml:docHtml, toWorkOrder:toWorkOrder, _calc:calc };
   })();
   window.QUOTES = QUOTES;
 
@@ -10886,7 +11146,7 @@ window.AI = AI;
         var cur=CAL.getWO(curId); if(!cur) return; var i=parseInt(b.getAttribute('data-del-job'),10), j=(cur.jobs||[])[i]; if(!j) return;
         var np=(j.parts||[]).length;
         wscAsk('Remove Job '+(i+1)+': '+(j.title||'')+(np?' and its '+np+' part'+(np===1?'':'s'):'')+'?\n\nIts '+(parseFloat(j.hours)||0)+'h comes off the booked hours.',{ok:'Remove job',danger:true}).then(function(ok){ if(!ok) return;
-        var now=CAL.getWO(curId); if(!now) return; setJobs(now, (now.jobs||[]).filter(function(x,k){ return k!==i; }), 'Job removed \u2713'); });
+        var now=CAL.getWO(curId); if(!now) return; SEC.log('job-removed', 'Removed job \u201c'+(j.title||'untitled')+'\u201d ('+(parseFloat(j.hours)||0)+'h'+(np?', '+np+' part'+(np===1?'':'s'):'')+') from '+(now.num?'WO-'+now.num:'a work order')+'.'); setJobs(now, (now.jobs||[]).filter(function(x,k){ return k!==i; }), 'Job removed \u2713'); });
       }); });
       var form=gE('wod-addjob-form'), btn=gE('wod-addjob-btn');
       if(btn) btn.addEventListener('click', function(){ form.hidden=false; btn.hidden=true; gE('wod-nj-title').focus(); });
@@ -11025,8 +11285,46 @@ window.AI = AI;
       backTo = (w.status==='closed') ? 'closedwo' : 'openwo';
       applyReadOnly(w.status==='closed');
       partEds.forEach(function(e){ e.ed.disable(w.status==='closed'); });
-      var ci=gE('wod-clk-msg'); if(ci) ci.textContent=''; closeAdj(); renderClock();
+      var ci=gE('wod-clk-msg'); if(ci) ci.textContent=''; closeAdj(); renderClock(); syncPurge();
       if(typeof window.navTo==='function') window.navTo('wodetail');
+    }
+    // ── Delete permanently (Service Manager only): the work order and everything financial attached to it ──
+    function syncPurge(){ var b=gE('wod-purge'); if(b) b.hidden=!(typeof ROLE!=='undefined' && ROLE.isManager()); }
+    function money2(n){ return '$'+Number(n||0).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function purge(){
+      if(!curId || !(typeof ROLE!=='undefined' && ROLE.isManager())){ syncPurge(); return; }
+      var w=CAL.getWO(curId); if(!w) return;
+      var label=w.num?'WO-'+w.num:'this work order';
+      var invs=(typeof INVOICE!=='undefined'&&INVOICE.forWO)?INVOICE.forWO(curId):[];
+      var exps=(typeof EXPENSES!=='undefined'&&EXPENSES.forWO)?EXPENSES.forWO(curId, invs.map(function(x){ return x.id; })):[];
+      var clk=(typeof CLOCK!=='undefined'&&CLOCK.sessionsFor)?CLOCK.sessionsFor(curId):[];
+      var inXero=invs.filter(function(x){ return x.xero && x.xero.invoiceId; });
+      var lines=['This permanently deletes '+label+' ('+[w.customer, w.vehicle, w.rego].filter(Boolean).join(', ')+') and everything financial attached to it:',''];
+      lines.push('\u2022 '+(invs.length?invs.length+' invoice'+(invs.length===1?'':'s')+': '+invs.map(function(x){ return 'INV-'+x.num+' ('+(x.status||'draft')+', '+money2(x.total)+')'; }).join(', '):'No invoices'));
+      lines.push('\u2022 '+(exps.length?exps.length+' expense'+(exps.length===1?'':'s')+' ('+money2(exps.reduce(function(a,x){ return a+(Number(x.total)||0); },0))+')':'No expenses'));
+      lines.push('\u2022 '+(clk&&clk.length?clk.length+' clocked session'+(clk.length===1?'':'s')+' (including any manual adjustments)':'No clocked time'));
+      lines.push('','Revenue, expenses, performance and clocking figures will no longer include it. Purchase orders, quotes and website enquiries linked to it are kept but unlinked.');
+      if(inXero.length) lines.push('','Note: '+inXero.map(function(x){ return 'INV-'+x.num; }).join(', ')+' '+(inXero.length===1?'was':'were')+' sent to Xero and will stay there \u2014 void '+(inXero.length===1?'it':'them')+' in Xero if needed.');
+      lines.push('','This can\u2019t be undone. To confirm, type DELETE in capitals.');
+      wscAsk(lines.join('\n'),{ok:'Delete permanently', danger:true, typeToConfirm:'DELETE'}).then(function(ok){ if(!ok) return;
+        if(!(typeof ROLE!=='undefined' && ROLE.isManager())) return;
+        var id=curId, gi=(typeof INVOICE!=='undefined'&&INVOICE.purgeWO)?INVOICE.purgeWO(id):[];
+        var ge=(typeof EXPENSES!=='undefined'&&EXPENSES.purgeWO)?EXPENSES.purgeWO(id, gi.map(function(x){ return x.id; })):[];
+        var gc=(typeof CLOCK!=='undefined'&&CLOCK.purgeWO)?CLOCK.purgeWO(id):{sessions:0, hours:0};
+        if(typeof PO!=='undefined'&&PO.unlinkWO) PO.unlinkWO(id);
+        if(typeof QUOTES!=='undefined'&&QUOTES.unlinkWO) QUOTES.unlinkWO(id);
+        if(typeof ENQ!=='undefined'&&ENQ.unlinkWO) ENQ.unlinkWO(id);
+        CAL.removeWO(id);
+        SEC.log('work-order-purged', label+' ('+[w.customer, w.vehicle, w.rego, w.date].filter(Boolean).join(', ')+') permanently deleted with its financials: '+
+          (gi.length?gi.map(function(x){ return 'INV-'+x.num+' '+(x.status||'draft')+' '+money2(x.total); }).join(', '):'no invoices')+'; '+
+          (ge.length?ge.length+' expense'+(ge.length===1?'':'s')+' '+money2(ge.reduce(function(a,x){ return a+(Number(x.total)||0); },0)):'no expenses')+'; '+
+          (gc.sessions?gc.sessions+' clocked session'+(gc.sessions===1?'':'s')+' ('+gc.hours+'h)':'no clocked time')+'.');
+        if(typeof DASH!=='undefined'&&DASH.render) DASH.render();
+        if(typeof FIN!=='undefined'&&FIN.render) FIN.render();
+        curId=null;
+        if(typeof window.navTo==='function') window.navTo(backTo||'openwo');
+        setTimeout(function(){ wscDialog.notice(label+' and its financials have been permanently deleted.'); }, 50);
+      });
     }
     function buildPatch(status){
       return { customer:getV('wod-customer').trim(), phone:getV('wod-phone').trim(), email:getV('wod-email').trim(), rego:getV('wod-rego').trim(),
@@ -11064,6 +11362,8 @@ window.AI = AI;
       var pr=gE('wod-print'); if(pr) pr.addEventListener('click', function(){ if(curId && typeof CAL!=='undefined' && CAL.printJobCard) CAL.printJobCard(curId); });
       var ivb=gE('wod-invoice'); if(ivb) ivb.addEventListener('click', function(){ if(curId && typeof INVOICE!=='undefined' && INVOICE.fromWO) INVOICE.fromWO(curId); });
       var cl=gE('wod-close'); if(cl) cl.addEventListener('click', closeToggle);
+      var pg=gE('wod-purge'); if(pg) pg.addEventListener('click', purge);
+      document.addEventListener('wsc-role', syncPurge);
       var cb=gE('wod-clk-btn'); if(cb) cb.addEventListener('click', clockOnHere);
       var ct=gE('wod-clk-techno'); if(ct) ct.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); clockOnHere(); } });
       var ao=gE('wod-adj-open'); if(ao) ao.addEventListener('click', openAdj);
@@ -11174,6 +11474,7 @@ window.AI = AI;
   PO.init();
   try{ QUOTES.init(); }catch(e){ console.error(e); }
   ENQ.init();
+  SECUI.init();
   HUB.init();
   (function(){   // show the workshop's name in the top bar
     function upd(){ try{ var n=(JSON.parse(localStorage.getItem('wsc_settings_v1')||'{}')['set-name']||'').trim(); var el=document.getElementById('topbar-dealer-name'); if(el) el.textContent=n||'Your Workshop'; }catch(e){} }
