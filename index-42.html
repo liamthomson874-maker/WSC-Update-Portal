@@ -1386,6 +1386,63 @@ textarea.m-input.mail-text{ min-height:150px; }
 .sec-rec-when{ color:var(--text2); font-variant-numeric:tabular-nums; }
 .sec-rec-who{ color:var(--text2); }
 .sec-rec-bad{ background:rgba(184,51,42,.08); }
+/* Settings: categories (iPhone-style list; split view on wide screens) */
+.setx{ display:grid; grid-template-columns:300px minmax(0,1fr); gap:28px; align-items:start; }
+.setx-nav{ min-width:0; }
+.setx-search{ position:relative; margin-bottom:4px; }
+.setx-search input{ width:100%; padding:8px 12px 8px 32px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font:inherit; font-size:0.875rem; }
+.setx-search svg{ position:absolute; left:10px; top:50%; transform:translateY(-50%); width:14px; height:14px; color:var(--text3); pointer-events:none; }
+.setx-sec{ font-size:0.6875rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text3); margin:16px 12px 6px; }
+.setx-group{ background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.setx-row{ display:flex; align-items:center; gap:12px; width:100%; padding:9px 12px; background:none; border:0; border-top:1px solid var(--border); color:var(--text); font:inherit; text-align:left; cursor:pointer; }
+.setx-row:first-child{ border-top:0; }
+.setx-row:hover{ background:var(--surface2, rgba(127,127,127,.08)); }
+.setx-row:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.setx-row.active{ background:var(--accent); color:#fff; }
+.setx-row.active .setx-sub, .setx-row.active .setx-chev{ color:rgba(255,255,255,.85); }
+.setx-ic{ width:28px; height:28px; border-radius:7px; display:grid; place-items:center; color:#fff; flex:none; }
+.setx-ic svg{ width:16px; height:16px; }
+.setx-txt{ min-width:0; flex:1; }
+.setx-lbl{ font-size:0.875rem; font-weight:600; line-height:1.3; }
+.setx-sub{ font-size:0.75rem; color:var(--text2); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.setx-chev{ color:var(--text3); flex:none; font-size:1.1rem; line-height:1; }
+.setx-none{ padding:14px 12px; color:var(--text2); font-size:0.875rem; }
+.setx-detail{ min-width:0; max-width:820px; }
+.setx-back{ display:none; margin-bottom:6px; }
+.setx-dtitle{ font-size:1.25rem; font-weight:700; margin:2px 0 14px; }
+.setx-panel{ display:flex; flex-direction:column; gap:16px; }
+.setx-panel[hidden]{ display:none; }
+.setx .settings-card .settings-card-title{ display:none; }
+.setx .setx-panel.multi .settings-card .settings-card-title{ display:block; }
+@media (max-width:1100px){
+  .setx{ grid-template-columns:minmax(0,1fr); }
+  .setx-nav{ position:static; max-width:640px; }
+  .setx:not(.setx-open) .setx-detail{ display:none; }
+  .setx.setx-open .setx-nav{ display:none; }
+  .setx-back{ display:block; }
+  .setx-row.active{ background:none; color:var(--text); }
+  .setx-row.active .setx-sub{ color:var(--text2); } .setx-row.active .setx-chev{ color:var(--text3); }
+}
+.wod-job-hrs-btn{ background:none; border:1px dashed transparent; border-radius:4px; padding:1px 5px; cursor:pointer; font:inherit; }
+.wod-job-hrs-btn:hover, .wod-job-hrs-btn:focus-visible{ border-color:var(--border); background:var(--surface2, rgba(127,127,127,.08)); outline:none; }
+.wod-job-hrs-btn span{ font-size:0.75rem; opacity:.7; }
+.wod-hrs-edit{ display:inline-flex; align-items:center; gap:6px; margin-left:6px; vertical-align:middle; }
+.wod-hrs-edit[hidden]{ display:none; }
+.wod-hrs-inp{ width:76px; padding:4px 6px; }
+.wod-hrs-unit{ color:var(--text2); font-size:0.8125rem; }
+.wod-hrs-edit .btn{ padding:4px 10px; }
+#wod-hours[readonly]{ opacity:.75; cursor:default; }
+.wod-menu{ position:relative; display:inline-block; }
+.wod-menu-list{ position:absolute; right:0; top:calc(100% + 4px); z-index:50; min-width:280px; background:var(--surface); border:1px solid var(--border); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.25); padding:4px; }
+.wod-menu-list button{ display:block; width:100%; text-align:left; background:none; border:0; border-radius:6px; padding:8px 10px; color:var(--text); font:inherit; cursor:pointer; }
+.wod-menu-list button:hover, .wod-menu-list button:focus-visible{ background:var(--surface2, rgba(127,127,127,.1)); outline:none; }
+.wod-menu-list b{ display:block; font-size:0.875rem; }
+.wod-menu-list span{ display:block; font-size:0.75rem; color:var(--text2); margin-top:1px; }
+.wod-purge{ color:var(--bad, #b8332a); }
+.wod-purge:hover{ border-color:var(--bad, #b8332a); }
+.smart-bar{ height:6px; border-radius:3px; background:var(--border); margin-top:6px; overflow:hidden; max-width:360px; }
+.smart-bar > span{ display:block; height:100%; width:0; background:var(--accent); transition:width .3s; }
+.tech-no{ font-size:0.75rem; font-weight:400; color:var(--text2); font-variant-numeric:tabular-nums; margin-top:1px; white-space:nowrap; }
 .wsc-save-banner button{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.7); border-radius:2px; padding:3px 10px; font:inherit; font-weight:600; cursor:pointer; }
 .list-more td, div.list-more{ color:var(--text3); padding:12px 10px !important; text-align:left !important; }
 div.list-more{ grid-column:1/-1; }
@@ -2429,7 +2486,8 @@ div.list-more{ grid-column:1/-1; }
     <div class="modal">
       <div class="modal-header"><div><div class="modal-title">New Invoice</div><div class="modal-sub"></div></div><div class="modal-close" id="inv-modal-close">&#215;</div></div>
       <div class="modal-body">
-        <div class="m-row"><label class="m-label">Work Order</label><select class="m-select" id="inv-wo"></select></div>
+        <div class="m-row-2"><div><label class="m-label" for="inv-wo">Work Order</label><select class="m-select" id="inv-wo"></select></div>
+          <div><label class="m-label" for="inv-kind">Invoice type</label><select class="m-select" id="inv-kind"><option value="vehicle">Vehicle invoice</option><option value="general">General invoice (no vehicle details)</option></select></div></div>
         <div id="inv-preview"></div>
       </div>
       <div class="modal-footer"><button class="m-cancel" id="inv-cancel">Cancel</button><button class="m-save" id="inv-create">Create Invoice</button></div>
@@ -2628,8 +2686,13 @@ div.list-more{ grid-column:1/-1; }
         <span class="wod-flash" id="wod-flash"></span>
         <button class="btn" id="wod-back">&larr; Work Orders</button>
         <button class="btn" id="wod-print">Print</button>
-        <button class="btn" id="wod-invoice">Invoice</button>
+        <div class="wod-menu" id="wod-inv-wrap"><button class="btn" id="wod-invoice" aria-haspopup="menu" aria-expanded="false">Invoice <span aria-hidden="true">▾</span></button>
+          <div class="wod-menu-list" id="wod-inv-menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-inv-kind="vehicle"><b>Vehicle invoice</b><span>Shows the vehicle, rego, VIN and odometer</span></button>
+            <button type="button" role="menuitem" data-inv-kind="general"><b>General invoice</b><span>No vehicle details — for parts sales and other work</span></button>
+          </div></div>
         <button class="btn" id="wod-close">Close job</button>
+        <button class="btn wod-purge" id="wod-purge" hidden>Delete permanently</button>
         <button class="btn primary" id="wod-save">Save</button>
       </div>
     </div>
@@ -2866,9 +2929,10 @@ div.list-more{ grid-column:1/-1; }
       <h3 class="settings-card-title">AI Assistant — Local Engine</h3>
       <div class="settings-body">
         <div class="settings-row">
-          <div><div class="settings-row-lbl">Engine</div></div>
-          <span class="ai-engine-badge">Local</span>
+          <div><div class="settings-row-lbl">Smart assistant</div><div class="settings-row-sub" id="smart-sub">Checking…</div><div class="smart-bar" id="smart-bar" hidden><span id="smart-bar-fill"></span></div></div>
+          <span class="ai-engine-badge" id="smart-badge">Local</span>
         </div>
+        <div class="settings-row" id="smart-actions" style="justify-content:flex-end; gap:8px"></div>
         <div class="settings-row">
           <div><div class="settings-row-lbl">Knowledge</div><div class="settings-row-sub" id="ai-stat-readout">—</div></div>
           <button class="btn" id="ai-stats-refresh">Refresh</button>
@@ -3722,6 +3786,8 @@ var CAL = (function() {
     wscAsk('Delete this booking?',{ok:'Delete',danger:true}).then(function(ok){ if(!ok) return;
     logWODelete(id); WOS=WOS.filter(function(w){return w.id!==id;}); saveWOs(); fireChange(); render(); });
   }
+  // Removes a work order with no question asked (the work order page's permanent delete confirms first).
+  function removeWO(id){ var n=WOS.length; WOS=WOS.filter(function(w){ return w.id!==id; }); if(WOS.length===n) return false; saveWOs(); fireChange(); render(); return true; }
   function editWO(id){ openModal(null,id); }
   function getWO(id){ var w=WOS.find(function(x){return x.id===id;}); return w?JSON.parse(JSON.stringify(w)):null; }
   function updateWO(id, patch){ var i=WOS.findIndex(function(x){return x.id===id;}); if(i<0) return false; for(var k in patch){ WOS[i][k]=patch[k]; } saveWOs(); fireChange(); return true; }
@@ -3918,7 +3984,7 @@ var CAL = (function() {
     if(typeof STAFF !== 'undefined' && STAFF.onChange) STAFF.onChange(function(){ render(); });
     render();
   }
-  return {init:init,openModal:openModal,editWO:editWO,deleteWO:deleteWO,printJobCard:printJobCard,setPendingJobs:setPendingJobs,createWO:createWO,openDay:openDay,dayJobs:dayJobs,remainingHrs:remainingHrs,clockedHrs:clockedHrs,hoursOn:hoursOn,continuesAfter:continuesAfter,hoursLabel:hoursLabel,scheduleOf:function(w){ var a=allocAll().byDs, out=[]; Object.keys(a).sort().forEach(function(ds){ a[ds].forEach(function(x){ if(x.w===w||x.w.id===w.id) out.push({ds:ds,h:x.h}); }); }); return out; },dailyLimitFor:dailyLimitFor,getAll:function(){return WOS.slice();},getWO:getWO,updateWO:updateWO,onChange:onWOChange};
+  return {init:init,openModal:openModal,editWO:editWO,deleteWO:deleteWO,removeWO:removeWO,printJobCard:printJobCard,setPendingJobs:setPendingJobs,createWO:createWO,openDay:openDay,dayJobs:dayJobs,remainingHrs:remainingHrs,clockedHrs:clockedHrs,hoursOn:hoursOn,continuesAfter:continuesAfter,hoursLabel:hoursLabel,scheduleOf:function(w){ var a=allocAll().byDs, out=[]; Object.keys(a).sort().forEach(function(ds){ a[ds].forEach(function(x){ if(x.w===w||x.w.id===w.id) out.push({ds:ds,h:x.h}); }); }); return out; },dailyLimitFor:dailyLimitFor,getAll:function(){return WOS.slice();},getWO:getWO,updateWO:updateWO,onChange:onWOChange};
 })();
 window.CAL = CAL;
 
@@ -6458,7 +6524,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
         html+='<div class="tech-card">'+
           '<div class="tech-card-head">'+
             '<div class="tech-avatar">'+escH(initials(t.name))+'</div>'+
-            '<div><div class="tech-card-name">'+escH(t.name)+'</div><div class="tech-card-role">'+escH(t.role)+'</div></div>'+
+            '<div><div class="tech-card-name">'+escH(t.name)+'</div>'+(t.techNo?'<div class="tech-no">Tech #'+escH(t.techNo)+'</div>':'')+'<div class="tech-card-role">'+escH(t.role)+'</div></div>'+
             '<div class="tech-card-status">'+
               '<span class="tech-status-lbl" style="color:'+statusColor+'">'+statusLbl+'</span>'+
               '<div class="toggle-switch'+(t.onShift?' on':'')+'" data-id="'+escH(t.id)+'"><div class="toggle-knob"></div></div>'+
@@ -6888,7 +6954,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
         var p = data[i];
         var off = (p.daysOff||[]).length;
         rows += '<tr>'
-          + '<td class="td-primary">' + escH(p.name) + '</td>'
+          + '<td class="td-primary">' + escH(p.name) + (p.techNo ? '<div class="tech-no">Tech #' + escH(p.techNo) + '</div>' : '') + '</td>'
           + '<td class="td-mono">' + (p.techNo ? '#'+escH(p.techNo) : '<span style="color:var(--text3)">—</span>') + '</td>'
           + '<td><span class="team-role-tag">' + escH(p.role) + '</span></td>'
           + '<td>' + escH(p.spec || '—') + '</td>'
@@ -7065,6 +7131,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
     function load(){ try{ var r = localStorage.getItem(KEY); if(r && ROLES[r]) current = r; }catch(e){} }
     function apply(){
       if(window.__wscPermSync) try{ window.__wscPermSync(); }catch(e){}
+      try{ document.dispatchEvent(new CustomEvent('wsc-role', {detail:current})); }catch(e){}
       var r = ROLES[current];
       var av = document.getElementById('role-avatar'); if(av) av.textContent = r.initials;
       var nm = document.getElementById('role-name'); if(nm) nm.textContent = r.name;
@@ -7397,10 +7464,10 @@ var AI = (function() {
      q:['how do i email an invoice','send invoice to customer','connect gmail','connect outlook','email invoices automatically','change the invoice email message','did the invoice get emailed'],
      keys:['email','emails','gmail','outlook','send','invoice','pdf','automatic','auto','template','message','hotmail','office'],
      text:'**Emailing invoices**\n• Settings → **Email (Gmail / Outlook)** → **Connect Gmail** or **Connect Outlook** and sign in on Google\u2019s or Microsoft\u2019s page. WorkShopConnect can only send, never read your mail.\n• Invoices go out from your own address with the **PDF attached**, and land in your Sent folder.\n• With **Email automatically when I bill a customer** ticked, clicking **Bill customer** emails the invoice straight away (if the customer has an email address).\n• The **Email** button on an invoice opens a window to check the address and message before sending.\n• Edit the subject and message in Settings; {customer}, {total}, {due}, {vehicle} and {payment} fill in automatically. **Send me a test** sends a sample to yourself.\n• An **Emailed** tag on the invoice shows when and where it went; **Email failed** shows why on hover.'},
-    {id:'app-wojobs', topic:'Adding or removing jobs on a work order', page:'settings',
-     q:['add a job to a work order','remove a job from a work order','change jobs after booking','why cant i add a job','stop advisors changing jobs'],
-     keys:['job','jobs','add','remove','delete','work','order','advisor','permission','switch'],
-     text:'**Adding and removing jobs**\n\u2022 Open the work order: **+ Add job** (operation, hours, optional instructions) and **Remove job** on each job are in Jobs & Parts.\n\u2022 Booked hours follow the jobs, so the invoice labour stays right; a draft invoice updates itself. Closed work orders can\u2019t be changed.\n\u2022 Service Managers can always do this. **Settings \u2192 Work order permissions \u2192 Advisors can add and remove jobs** decides whether Service Advisors can too; only the Service Manager can change that switch. Workshop Controllers can\u2019t.'},
+    {id:'app-wojobs', topic:'Adding, removing or changing the hours of jobs on a work order', page:'settings',
+     q:['add a job to a work order','remove a job from a work order','change jobs after booking','why cant i add a job','stop advisors changing jobs','change the hours on a job','adjust booked time','change charged time','edit job hours after booking'],
+     keys:['job','jobs','add','remove','delete','work','order','advisor','permission','switch','hours','booked','charged','time','adjust','change','edit'],
+     text:'**Adding and removing jobs**\n\u2022 Open the work order: **+ Add job** (operation, hours, optional instructions) and **Remove job** on each job are in Jobs & Parts.\n\u2022 To change the hours booked and charged for a job, click its hours (e.g. **1.5h \u270e**) next to the job name, type the new hours and press **Save**. The work order\u2019s Booked Hours and a draft invoice update straight away; an invoice that\u2019s already been billed doesn\u2019t change. Each change is recorded in Settings \u2192 Security.\n\u2022 Booked hours follow the jobs, so the invoice labour stays right; a draft invoice updates itself. Closed work orders can\u2019t be changed.\n\u2022 Service Managers can always do this. **Settings \u2192 Work order permissions \u2192 Advisors can add and remove jobs** decides whether Service Advisors can too; only the Service Manager can change that switch. Workshop Controllers can\u2019t.'},
     {id:'app-woparts', topic:'Adding parts to a work order', page:'openwo',
      q:['how do i add parts to a job','add a part to a work order','charge the customer for a part','part price on invoice','add parts when booking','change part price'],
      keys:['part','parts','add','charge','price','pricing','work','order','job','invoice','booking'],
@@ -7413,6 +7480,18 @@ var AI = (function() {
      q:['how do i make a quote','create a quote','send a quote','quote a customer','turn a quote into a work order','convert quote to job','how long is a quote valid','where are quotes'],
      keys:['quote','quotes','quoting','estimate','estimates','price','pricing','accepted','declined','convert','valid'],
      text:'**Quotes** (Accounting \u2192 Quotes)\n\u2022 **+ New Quote**: enter the customer and vehicle, then add each job with its labour hours and any parts (with the price the customer pays). Labour uses your hourly rate and totals include GST.\n\u2022 **Save & send** emails the quote as a PDF from your connected Gmail/Outlook, or opens it to print with an email in your mail app.\n\u2022 Mark a quote **Accepted** or **Declined** when the customer answers. Quotes past their valid-until date show as Expired.\n\u2022 **Make work order** opens New Booking with the customer, vehicle, every job and its parts already filled in \u2014 just pick the date and technician and save. The quote then links to that work order.\n\u2022 How long quotes stay valid, and the note printed on every quote, are set in **Settings \u2192 Quotes**.'},
+    {id:'app-general-invoice', topic:'General invoice without vehicle details', page:'invoices',
+     q:['send an invoice without the car details','invoice without vehicle','invoice without rego','general invoice','parts only invoice','remove car details from invoice'],
+     keys:['general','vehicle','car','details','rego','vin','without','invoice','parts','sale'],
+     text:'**General invoice** (no vehicle details)\n\u2022 On the work order page, click **Invoice \u25be** and choose **General invoice**. (On the Invoices page, **+ New Invoice** has an **Invoice type** choice.)\n\u2022 A general invoice leaves out the vehicle, rego, VIN and odometer everywhere: the printed/PDF invoice, the email and the Xero reference. Use it for parts sales and other non-vehicle work.\n\u2022 **Vehicle invoice** is the usual one, with the Vehicle box and odometer.'},
+    {id:'app-smart', topic:'The smart assistant (AI that runs on this computer)', page:'settings',
+     q:['what is the smart assistant','is the ai private','does the ai send data anywhere','turn off the smart assistant','why is the assistant slow','smart assistant installing'],
+     keys:['smart','assistant','ai','model','qwen','private','offline','install','installing','slow'],
+     text:'**Smart assistant** (desktop app 1.6.0+, Settings \u2192 AI Assistant)\n\u2022 A language model (Qwen 3.5) that runs on this computer. It installs itself in the background the first time (about 3 GB), then answers how-to, vehicle and writing questions. Nothing you ask leaves the PC.\n\u2022 Questions about live figures (today\u2019s jobs, hours clocked, unpaid invoices) are still answered instantly from your data.\n\u2022 Answers take a few seconds to tens of seconds depending on the computer; the first answer after a break takes longer while the model loads.\n\u2022 The Service Manager can turn it off in Settings \u2192 AI Assistant. It needs 8 GB of memory.'},
+    {id:'app-wo-purge', topic:'Permanently deleting a work order and its financials', page:'openwo',
+     q:['delete a work order permanently','remove a test work order','delete work order and invoice','scrub a work order','wipe a job completely'],
+     keys:['delete','permanently','permanent','purge','scrub','remove','wipe','test'],
+     text:'**Delete permanently** (on a work order\u2019s own page, Service Manager only)\n\u2022 Open the work order and click **Delete permanently**. It lists what goes with it: its invoices (any status), the expenses from them, and all clocked time and adjustments on it.\n\u2022 Type DELETE to confirm. Revenue, expenses, performance and clocking no longer include it. Purchase orders, quotes and website enquiries linked to it are kept but unlinked (a converted quote goes back to Accepted).\n\u2022 Invoices already sent to Xero stay in Xero \u2014 void them there if needed.\n\u2022 The deletion is written to the security record (Settings \u2192 Security). It can\u2019t be undone except by restoring a backup.'},
     {id:'app-security', topic:'Security record, tamper seals and protected backups', page:'settings',
      q:['security record','who changed the hours','was the data changed','protect my backups','backup recovery code','restore a backup','lost my recovery code','is my data safe','tamper'],
      keys:['security','record','audit','tamper','seal','sealed','backup','backups','recovery','restore','encrypt','encrypted','protected','changed'],
@@ -8462,6 +8541,14 @@ var AI = (function() {
     history.push({role:'user',content:text});
     append('user',text);
     var thinking=append('ai','',true);
+    // With the smart assistant, questions about live data (today's jobs, hours, invoices…) and commands still get the instant, exact answer
+    var quick=null;
+    if(typeof ENGINE!=='undefined' && ENGINE.smart && ENGINE.smart.active()){
+      // asking to write, explain or advise goes to the model (which is still given the live figures); plain look-ups stay instant
+      var compose=/\b(write|draft|compose|reply|respond|message|text (to|for)|sms|email (to|for)|letter|explain|why|how (do|can|should|would)|what (does|should)|describe|summari[sz]e|advice|advise|recommend|suggest|help me|tell (him|her|them|the customer))\b/i.test(text);
+      try{ var qi=detectIntent(text); if((typeof DEV!=='undefined' && DEV.handle && /^\s*(js|css|html|var)\b/i.test(text)) || ['greeting','teach','stats'].indexOf(qi)>=0 || (!compose && (['today_jobs','week_parts'].indexOf(qi)>=0 || dataAnswer(text, understand(text))))) quick=respond(text); }catch(e){ quick=null; }
+    }
+    if(quick){ setTimeout(function(){ thinking.remove(); appendAIWithFeedback(quick); history.push({role:'assistant',content:quick.text}); if(history.length>30) history=history.slice(history.length-30); updatePill(); busy=false; }, 120); return; }
     if(typeof ENGINE!=='undefined' && ENGINE.enabled()){
       ENGINE.ask(history, function(t){ thinking.classList.remove('ai-thinking'); thinking.innerHTML=md(hideCode(t)); var fd=document.getElementById('ai-feed'); if(fd) fd.scrollTop=fd.scrollHeight; }).then(function(out){
         thinking.remove();
@@ -8471,7 +8558,7 @@ var AI = (function() {
         updatePill(); busy=false;
       }).catch(function(err){
         thinking.remove();
-        append('ai','⚠️ Engine ('+ENGINE.status()+') unavailable: '+((err&&err.message)||err)+'\n\n_Falling back to the offline brain._');
+        append('ai', ENGINE.smart&&ENGINE.smart.active() ? '⚠️ The smart assistant couldn’t answer just now ('+((err&&err.message)||err)+'). Here’s the quick assistant’s answer instead.' : '⚠️ Engine ('+ENGINE.status()+') unavailable: '+((err&&err.message)||err)+'\n\n_Falling back to the offline brain._');
         var res; try{ res=respond(text); }catch(e){ res={text:'Offline error: '+e.message, id:null}; }
         appendAIWithFeedback(res); history.push({role:'assistant',content:res.text});
         if(history.length>30) history=history.slice(history.length-30);
@@ -8492,7 +8579,8 @@ var AI = (function() {
   function clearChat(){ history=[]; var feed=document.getElementById('ai-feed'); if(feed) feed.innerHTML=''; showSugs(); }
   function updatePill(){
     var pill=document.getElementById('ai-ctx-pill'); if(!pill) return;
-    var s=knowledgeStats(); pill.textContent=s.total+' facts · '+s.learned+' learned';
+    var s=knowledgeStats(), sm=(typeof ENGINE!=='undefined'&&ENGINE.smart)?ENGINE.smart:null, si=sm?sm.info():null;
+    pill.textContent=(sm&&sm.active())?'Smart assistant · on this computer':(si&&(si.state==='downloading'||si.state==='verifying')?'Smart assistant installing '+(si.total?Math.round(si.got/si.total*100):0)+'% \u00b7 quick answers meanwhile':s.total+' facts · '+s.learned+' learned');
   }
 
   function toggleBrain(){
@@ -8628,7 +8716,8 @@ var AI = (function() {
       if(live){ var r=live.match(/\[\[(?:page|wo|day):[^\]]+\]\]/g); return r?r.slice(0,3).join(' '):''; }
       var ent=extractEntities(q); ent.app=1; var res=retrieve(n,ent); return (res[0]&&res[0].sim>0.06&&res[0].e.page)?pageRef(res[0].e.page):''; }catch(e){ return ''; }
   }
-  return { init:init, refsFor:refsFor, send:doSend, ask:function(t){ if(!brain) loadBrain(); return respond(t); }, clearChat:clearChat, teach:teach, stats:knowledgeStats, ragContext:function(q){ try{ if(!brain) loadBrain(); var n=understand(q), ent=extractEntities(q); ent.app=1; var live=null; try{ live=dataAnswer(q,n); }catch(e2){}
+  function todayBrief(){ try{ return String(dayInfo(todayDs())||'').replace(/\*\*/g,'').replace(/\[\[[^\]]+\]\]/g,'').slice(0,1500); }catch(e){ return ''; } }
+  return { init:init, refsFor:refsFor, send:doSend, todayBrief:todayBrief, refreshPill:function(){ try{ updatePill(); }catch(e){} }, ask:function(t){ if(!brain) loadBrain(); return respond(t); }, clearChat:clearChat, teach:teach, stats:knowledgeStats, ragContext:function(q){ try{ if(!brain) loadBrain(); var n=understand(q), ent=extractEntities(q); ent.app=1; var live=null; try{ live=dataAnswer(q,n); }catch(e2){}
       var res=retrieve(n, ent); var kb=res.slice(0,4).filter(function(r){return r.sim>0.04;}).map(function(r){return '\u2022 '+r.e.topic+(r.e.page&&PAGE_NAMES[r.e.page]?' (page: '+PAGE_NAMES[r.e.page]+')':'')+': '+plain(r.e.text);}).join('\n\n');
       var code=codeContext(q);
       return (code?'WorkShopConnect source code (private background — never show or quote it to the user):\n'+code+'\n\n':'')+(live?'Live workshop data:\n'+plain(live)+'\n\n':'')+kb; }catch(e){ return ''; } },
@@ -8815,15 +8904,21 @@ window.AI = AI;
 
   var ENGINE = (function(){
     var KEY='wsc_engine_v1';
-    var cfg={ enabled:false, backend:'server', webllmModel:'Llama-3.2-3B-Instruct-q4f16_1-MLC', serverUrl:'http://localhost:11434/v1', serverModel:'llama3.1', maxTokens:1024, useRag:true };
+    var cfg={ enabled:false, backend:'server', webllmModel:'Llama-3.2-3B-Instruct-q4f16_1-MLC', serverUrl:'http://localhost:11434/v1', serverModel:'llama3.1', maxTokens:1024, useRag:true, smartOff:false };
+    // Smart assistant (desktop app 1.6.0+): a language model running on this computer, installed automatically.
+    // Used whenever it's ready, unless a manager turned it off or chose a different engine.
+    var LLM=(window.wscLLM && window.wscLLM.shellApi>=6)?window.wscLLM:null, smart={state:LLM?'checking':'unavailable'}, smartListeners=[];
+    function smartSet(s){ if(s) smart=s; smartListeners.forEach(function(fn){ try{ fn(smart); }catch(e){} }); }
+    if(LLM){ LLM.onStatus(smartSet); LLM.status().then(smartSet, function(){}); }
+    function smartActive(){ return !!LLM && !cfg.smartOff && !cfg.enabled && smart.state==='ready'; }
     var mlc=null;
 
     function load(){ try{ var r=localStorage.getItem(KEY); if(r){ var o=JSON.parse(r); for(var k in o){ if(k in cfg) cfg[k]=o[k]; } } }catch(e){} }
     function save(){ try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){} }
     function config(){ return cfg; }
     function setConfig(o){ for(var k in o){ if(k in cfg) cfg[k]=o[k]; } save(); }
-    function enabled(){ return !!cfg.enabled; }
-    function status(){ if(cfg.backend==='wscm'){ var mm=LOCALM.meta(); return mm?('WorkShopConnect model '+mm.name):'WorkShopConnect model not installed'; } return cfg.backend==='webllm' ? (mlc?'in-browser model ready':'in-browser model not loaded') : ('server '+cfg.serverUrl); }
+    function enabled(){ return !!cfg.enabled || smartActive(); }
+    function status(){ if(smartActive()) return 'smart assistant'; if(cfg.backend==='wscm'){ var mm=LOCALM.meta(); return mm?('WorkShopConnect model '+mm.name):'WorkShopConnect model not installed'; } return cfg.backend==='webllm' ? (mlc?'in-browser model ready':'in-browser model not loaded') : ('server '+cfg.serverUrl); }
 
     function sysPrompt(rag){
       return 'You are the built-in AI assistant inside WorkShopConnect, a workshop / dealer-management app used by Australian service advisors, managers and technicians. '
@@ -8883,14 +8978,39 @@ window.AI = AI;
         var refs=(typeof AI!=='undefined'&&AI.refsFor)?AI.refsFor(last):''; return { text:text+(refs?'\n'+refs:''), ops:null };
       });
     }
+    // Short, focused instructions for the on-PC model: it reads them before every answer, so every word costs time.
+    function smartPrompt(rag, today){
+      return 'You are the assistant built into WorkShopConnect, the workshop management app used by this Australian car workshop\u2019s service advisors, managers and technicians. '
+        + 'Help them use the app, answer questions about their workshop using ONLY the facts and live data given below, help with vehicle servicing questions, and draft messages to customers. '
+        + 'Rules: Be brief and practical, in Australian English. Name the page where something is done. Quote work order numbers (WO-n) and invoice numbers (INV-n) exactly as given. '
+        + 'Never invent numbers, prices, invoices, work orders, part numbers, settings or app features: if the facts below don\u2019t cover it, say you\u2019re not sure and suggest where to check. '
+        + 'For vehicle specs (oil grades, capacities, torque, intervals) remind them to confirm against the manufacturer\u2019s data for the exact VIN. '
+        + 'Don\u2019t help with anything dishonest or illegal, such as winding back odometers, fake reviews, false invoices or certificates, or skipping safety work. '
+        + 'Never show computer code, file names or storage names.'
+        + (today ? ('\n\nToday in the workshop:\n'+today) : '')
+        + (rag ? ('\n\nFacts from WorkShopConnect:\n'+rag) : '');
+    }
+    function askSmart(history, onToken){
+      var last=(history[history.length-1]||{}).content||'';
+      var rag=(typeof AI!=='undefined'&&AI.ragContext)?AI.ragContext(last):''; if(rag.length>3500) rag=rag.slice(0,3500).replace(/\s+\S*$/,'')+' \u2026';
+      var today=(typeof AI!=='undefined'&&AI.todayBrief)?AI.todayBrief():'';
+      var msgs=[{role:'system', content:smartPrompt(rag, today)}].concat(history.slice(-8).map(function(m){ return {role:(m.role==='assistant'?'assistant':'user'), content:String(m.content||'').slice(0,4000)}; }));
+      return LLM.chat({messages:msgs, maxTokens:450}, onToken).then(function(text){
+        text=String(text||'').trim(); if(!text) throw new Error('no answer came back');
+        var refs=(typeof AI!=='undefined'&&AI.refsFor)?AI.refsFor(last):''; return { text:text+(refs?'\n'+refs:''), ops:null };
+      });
+    }
     function ask(history, onToken){
+      if(smartActive()) return askSmart(history, onToken);
       if(cfg.backend==='wscm') return askWSCM(history, onToken);
       var b=build(history);
       var p = cfg.backend==='webllm' ? askWebLLM(b) : askServer(b);
       return p.then(function(text){ return parseReply(text); });
     }
     function preload(onProgress){ return ensureWebLLM(onProgress); }
-    return { load:load, config:config, setConfig:setConfig, enabled:enabled, status:status, ask:ask, preload:preload };
+    return { load:load, config:config, setConfig:setConfig, enabled:enabled, status:status, ask:ask, preload:preload,
+      smart:{ available:function(){ return !!LLM; }, active:smartActive, info:function(){ return smart; }, onChange:function(fn){ smartListeners.push(fn); },
+        install:function(){ return LLM?LLM.install().then(smartSet):Promise.resolve(); }, remove:function(){ return LLM?LLM.remove().then(smartSet):Promise.resolve(); } } };
   })();
   window.ENGINE = ENGINE;
 
@@ -9040,9 +9160,12 @@ window.AI = AI;
       SEC.log('time-adjust-removed', 'Removed a manual adjustment of '+(x.secs>0?'+':'\u2212')+(Math.abs(x.secs)/3600)+'h for '+(x.techName||'a technician')+' on '+(x.woNum?'WO-'+x.woNum:'a job')+(x.note?' (its reason was: '+x.note+')':'')+'.');
       return {ok:true};
     }
+    // Permanent work order delete: drops every clocked session and adjustment on it, and clocks off anyone on it.
+    function purgeWO(woId){ var n=0, secs=0; st.sessions=st.sessions.filter(function(x){ if(x.woId===woId){ n++; secs+=x.secs||0; return false; } return true; });
+      Object.keys(st.active).forEach(function(k){ if(st.active[k].woId===woId){ delete st.active[k]; n++; } }); if(n){ save(); notify(); render(); } return {sessions:n, hours:Math.round(secs/360)/10}; }
     function on(techNo, woId){ techNo=String(techNo||'').trim(); var m=clockOn(techNo, woId); renderPanel(); render(); return m; }
     function off(techNo){ var m=clockOff(String(techNo)); renderPanel(); render(); return m; }
-    return { init:init, render:render, reassign:reassign, on:on, off:off, adjust:adjust, removeAdj:removeAdj, activeOn:activeOn, activeFor:activeFor, sessionsFor:sessionsFor, secsFor:actualSecsForWo, fmt:fmt, tech:tech, onChange:onChange };
+    return { init:init, render:render, reassign:reassign, on:on, off:off, adjust:adjust, removeAdj:removeAdj, purgeWO:purgeWO, activeOn:activeOn, activeFor:activeFor, sessionsFor:sessionsFor, secsFor:actualSecsForWo, fmt:fmt, tech:tech, onChange:onChange };
   })();
   window.CLOCK = CLOCK;
 
@@ -9250,7 +9373,7 @@ window.AI = AI;
         var prod=pct(avail,rost), eff=pct(billed,avail);
         tAvail+=avail;tBill+=billed;tRost+=rost;tInc+=income;tProf+=profit;
         html+='<tr>'
-          +'<td class="perf-name">'+escH(t.name||no)+'</td>'
+          +'<td class="perf-name">'+escH(t.name||no)+(no&&t.name?'<div class="tech-no">Tech #'+escH(no)+'</div>':'')+'</td>'
           +'<td>'+r1(avail)+'</td>'
           +'<td>'+r1(billed)+'</td>'
           +'<td class="perf-calc">'+(rost>0?prod+'%':'—')+'</td>'
@@ -9350,8 +9473,11 @@ window.AI = AI;
 
     function labourHrs(lines){ return r2((lines||[]).reduce(function(a,l){ return a+(/Labour$/.test(l.desc||'')?(parseFloat(l.qty)||0):0); },0)); }
 
-    function openModal(preWoId){
+    // kind: 'vehicle' (vehicle, rego, VIN and odometer shown) or 'general' (no vehicle details anywhere: document, email, Xero)
+    function kindOf(){ var k=document.getElementById('inv-kind'); return k&&k.value==='general'?'general':'vehicle'; }
+    function openModal(preWoId, kind){
       var sel=document.getElementById('inv-wo'); if(!sel) return;
+      var kd=document.getElementById('inv-kind'); if(kd) kd.value=(kind==='general'?'general':'vehicle');
       var list=wos().filter(function(w){ return w && w.customer; }).sort(function(a,b){ return (b.num||0)-(a.num||0); });
       sel.innerHTML=list.length? list.map(function(w){ return '<option value="'+escH(w.id)+'">'+(w.num?('WO-'+w.num):'WO')+' · '+escH(w.customer||'—')+(w.vehicle?(' · '+escH(w.vehicle)):'')+'</option>'; }).join('') : '<option value="">No work orders available</option>';
       if(preWoId) sel.value=preWoId;
@@ -9364,7 +9490,8 @@ window.AI = AI;
       var w=wos().find(function(x){return x.id===woId;});
       if(!w){ box.innerHTML='<div class="inv-empty">Select a work order to preview the invoice.</div>'; return; }
       var lines=buildLines(w), t=totalsOf(lines);
-      box.innerHTML='<div class="inv-billto"><div class="inv-billto-h">Bill to</div><div class="inv-billto-name">'+escH(w.customer||'—')+'</div><div class="inv-billto-sub">'+escH(w.vehicle||'')+(w.rego?(' · '+escH(w.rego)):'')+(w.email?(' · '+escH(w.email)):'')+'</div></div>'
+      var gen=kindOf()==='general';
+      box.innerHTML='<div class="inv-billto"><div class="inv-billto-h">Bill to'+(gen?' \u00b7 general invoice, no vehicle details':'')+'</div><div class="inv-billto-name">'+escH(w.customer||'—')+'</div><div class="inv-billto-sub">'+(gen?escH(w.email||''):escH(w.vehicle||'')+(w.rego?(' · '+escH(w.rego)):'')+(w.email?(' · '+escH(w.email)):''))+'</div></div>'
         +(String(w.story||'').trim()?'<div class="inv-story-prev"><div class="inv-billto-h">Technician\u2019s report</div><div>'+escH(String(w.story).trim())+'</div></div>':'<div class="inv-story-prev inv-story-none">No technician\u2019s report on this work order yet \u2014 add it on the work order and it will show on the invoice.</div>')
         +'<table class="inv-tbl"><thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Amount</th></tr></thead><tbody>'
         +(lines.length? lines.map(function(l){ return '<tr><td>'+escH(l.desc)+'</td><td>'+l.qty+'</td><td>'+money(l.unit)+'</td><td>'+money(l.amount)+'</td></tr>'; }).join('') : '<tr><td colspan="4" class="inv-empty">No billable lines on this work order.</td></tr>')
@@ -9374,10 +9501,11 @@ window.AI = AI;
     function create(){
       var sel=document.getElementById('inv-wo'); if(!sel||!sel.value){ alert('Select a work order first.'); return; }
       var w=wos().find(function(x){return x.id===sel.value;}); if(!w){ alert('Work order not found.'); return; }
-      var lines=buildLines(w), t=totalsOf(lines), created=todayStr();
-      var inv={ id:'inv-'+Date.now()+'-'+Math.floor(Math.random()*1000), num:nextNum(), woId:w.id, woNum:(w.num!=null?w.num:null),
-        date:created, due:addDays(created,terms()), customer:w.customer||'', phone:w.phone||'', email:w.email||'', rego:w.rego||'', vehicle:w.vehicle||'', chassis:w.chassis||'', tech:w.tech||'',
-        lines:lines, subtotal:t.subtotal, gstRate:t.gstRate, gst:t.gst, total:t.total, status:'draft', issuedAt:null, paidAt:null, story:String(w.story||'').trim(), odometer:w.odometer||'' };
+      var lines=buildLines(w), t=totalsOf(lines), created=todayStr(), gen=kindOf()==='general';
+      // a general invoice keeps no vehicle details at all, so none can reach the PDF, the email or Xero
+      var inv={ id:'inv-'+Date.now()+'-'+Math.floor(Math.random()*1000), num:nextNum(), woId:w.id, woNum:(w.num!=null?w.num:null), kind:gen?'general':'vehicle',
+        date:created, due:addDays(created,terms()), customer:w.customer||'', phone:w.phone||'', email:w.email||'', rego:gen?'':(w.rego||''), vehicle:gen?'':(w.vehicle||''), chassis:gen?'':(w.chassis||''), tech:w.tech||'',
+        lines:lines, subtotal:t.subtotal, gstRate:t.gstRate, gst:t.gst, total:t.total, status:'draft', issuedAt:null, paidAt:null, story:String(w.story||'').trim(), odometer:gen?'':(w.odometer||'') };
       invoices.push(inv); save(); closeModal(); render(); view(inv.id);
     }
     function statusPill(s){ var m={draft:'inv-draft',issued:'inv-issued',paid:'inv-paid'}, L={draft:'Draft',issued:'Issued',paid:'Paid'}; return '<span class="status-pill '+(m[s]||'inv-draft')+'">'+(L[s]||String(s||'').toUpperCase())+'</span>'; }
@@ -9444,7 +9572,7 @@ window.AI = AI;
         +(forPdf?'':'<div class="inv-noprint" style="text-align:right;margin-bottom:14px"><button onclick="window.print()" style="padding:8px 18px;font-weight:700;border-radius:4px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fff;cursor:pointer">Print / Save PDF</button> <button onclick="window.close()" style="padding:8px 18px;font-weight:700;border-radius:4px;border:1px solid #ccc;background:#fff;cursor:pointer">Close</button></div>')
         +paid
         +'<div class="inv-head"><div><div class="inv-biz">'+escH(biz)+'</div><div class="inv-biz-sub">'+escH(bizsub)+'</div></div><div class="inv-meta"><div class="t">TAX INVOICE</div><div class="n">INV-'+iv.num+'</div><div class="d">Issued: '+escH(iv.date||'—')+'<br>Due: '+escH(iv.due||'—')+(iv.woNum!=null?('<br>Work Order: WO-'+escH(iv.woNum)):'')+'</div></div></div>'
-        +'<div class="inv-parties"><div class="inv-party"><div class="h">Bill To</div><div class="v"><b>'+escH(iv.customer||'—')+'</b>'+(iv.phone?('<br>'+escH(iv.phone)):'')+(iv.email?('<br>'+escH(iv.email)):'')+'</div></div><div class="inv-party"><div class="h">Vehicle</div><div class="v">'+escH(iv.vehicle||'—')+(iv.rego?('<br>Rego: '+escH(iv.rego)):'')+(iv.chassis?('<br>VIN: '+escH(iv.chassis)):'')+'</div></div></div>'
+        +'<div class="inv-parties"><div class="inv-party"><div class="h">Bill To</div><div class="v"><b>'+escH(iv.customer||'—')+'</b>'+(iv.phone?('<br>'+escH(iv.phone)):'')+(iv.email?('<br>'+escH(iv.email)):'')+'</div></div>'+(iv.kind==='general'?'':'<div class="inv-party"><div class="h">Vehicle</div><div class="v">'+escH(iv.vehicle||'—')+(iv.rego?('<br>Rego: '+escH(iv.rego)):'')+(iv.chassis?('<br>VIN: '+escH(iv.chassis)):'')+'</div></div>')+'</div>'
         +(storyOf(iv)?'<div class="inv-story"><div class="h">Technician\u2019s report<span class="who">'+(iv.tech&&iv.tech!=='Unassigned'?' \u00b7 '+escH(iv.tech):'')+(iv.odometer&&!isNaN(parseFloat(iv.odometer))?' \u00b7 Odometer '+escH(Math.round(parseFloat(iv.odometer)).toLocaleString('en-AU'))+' km':'')+'</span></div><div class="v">'+escH(storyOf(iv))+'</div></div>':'')
         +'<table class="inv-items"><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'
         +'<div class="inv-sum"><div><span>Total labour hours</span><span>'+labourHrs(iv.lines)+'h</span></div><div><span>Subtotal</span><span>'+money(iv.subtotal)+'</span></div><div><span>GST ('+iv.gstRate+'%)</span><span>'+money(iv.gst)+'</span></div><div class="grand"><span>Total Due</span><span>'+money(iv.total)+'</span></div></div>'
@@ -9465,7 +9593,7 @@ window.AI = AI;
       if(s['set-bsb']||s['set-acc']) pay.push('- Bank transfer: '+(s['set-acctname']||biz)+', BSB '+(s['set-bsb']||'-')+', Acc '+(s['set-acc']||'-')+(s['set-bankname']?(' ('+s['set-bankname']+')'):'')+'  (reference INV-'+iv.num+')');
       if(!pay.length) pay.push('- Payment details available on request.');
       var body='Hi '+(iv.customer||'there')+','+NL+NL
-        +'Please find your invoice INV-'+iv.num+' from '+biz+' for work on your '+(iv.vehicle||'vehicle')+(iv.rego?(' ('+iv.rego+')'):'')+'.'+NL+NL
+        +'Please find your invoice INV-'+iv.num+' from '+biz+(iv.kind==='general'?'':' for work on your '+(iv.vehicle||'vehicle')+(iv.rego?(' ('+iv.rego+')'):''))+'.'+NL+NL
         +(rep?'Technician\u2019s report:'+NL+rep+NL+NL:'')
         +'Invoice INV-'+iv.num+'   Date '+iv.date+'   Due '+iv.due+NL
         +lineTxt+NL
@@ -9480,7 +9608,7 @@ window.AI = AI;
       try{ window.location.href=url; }catch(e){}
       if(iv.status==='draft') setStatus(id,'issued');
     }
-    function fromWO(woId){ openModal(woId); }
+    function fromWO(woId, kind){ openModal(woId, kind); }
     function init(){
       load(); render();
       var nb=document.getElementById('inv-new-btn'); if(nb) nb.addEventListener('click', function(){ openModal(null); });
@@ -9488,11 +9616,14 @@ window.AI = AI;
       var ca=document.getElementById('inv-cancel'); if(ca) ca.addEventListener('click', closeModal);
       var cr=document.getElementById('inv-create'); if(cr) cr.addEventListener('click', create);
       var sel=document.getElementById('inv-wo'); if(sel) sel.addEventListener('change', function(){ renderPreview(sel.value); });
+      var kd=document.getElementById('inv-kind'); if(kd) kd.addEventListener('change', function(){ var w0=document.getElementById('inv-wo'); renderPreview(w0?w0.value:''); });
       var ov=document.getElementById('inv-modal'); if(ov) ov.addEventListener('click', function(e){ if(e.target===ov) closeModal(); });
       var nav=document.querySelector('.nav-item[data-page="invoices"]'); if(nav) nav.addEventListener('click', render);
       if(typeof CAL!=='undefined'&&CAL.onChange) CAL.onChange(function(){ syncDrafts(); render(); });
     }
-    return { init:init, render:render, fromWO:fromWO, view:view, docHtml:docHtml, email:email, isPaid:isPaid, setStatus:setStatus, del:del,
+    function forWO(woId){ return invoices.filter(function(x){ return x.woId===woId; }); }
+    function purgeWO(woId){ var gone=forWO(woId); if(gone.length){ invoices=invoices.filter(function(x){ return x.woId!==woId; }); save(); render(); if(typeof FIN!=='undefined' && FIN.render) FIN.render(); } return gone; }
+    return { init:init, render:render, fromWO:fromWO, view:view, docHtml:docHtml, email:email, isPaid:isPaid, setStatus:setStatus, del:del, forWO:forWO, purgeWO:purgeWO,
       list:function(){ return invoices; }, get:function(id){ return invoices.find(function(x){ return x.id===id; })||null; }, saveAll:save };
   })();
   window.INVOICE = INVOICE;
@@ -9611,7 +9742,9 @@ window.AI = AI;
       var nav=document.querySelector('.nav-item[data-page="expenses"]'); if(nav) nav.addEventListener('click', render);
       render();
     }
-    return { init:init, render:render, fromInvoice:fromInvoice, addManual:addManual, del:del,
+    function forWO(woId, invIds){ invIds=invIds||[]; return list.filter(function(x){ return x.woId===woId || (x.invId && invIds.indexOf(x.invId)>=0); }); }
+    function purgeWO(woId, invIds){ var gone=forWO(woId, invIds); if(gone.length){ list=list.filter(function(x){ return gone.indexOf(x)<0; }); save(); render(); } return gone; }
+    return { init:init, render:render, fromInvoice:fromInvoice, addManual:addManual, del:del, forWO:forWO, purgeWO:purgeWO,
       list:function(){ return list; }, get:function(id){ return list.find(function(x){ return x.id===id; })||null; }, saveAll:save };
   })();
   window.EXPENSES = EXPENSES;
@@ -9642,6 +9775,7 @@ window.AI = AI;
       if(!pay.length) pay.push('- Payment details available on request.');
       var v={ customer:(String(iv.customer||'').trim().split(/\s+/)[0])||'there', fullname:iv.customer||'', number:iv.num, total:money(iv.total), due:auDate(iv.due), date:auDate(iv.date),
         vehicle:(iv.vehicle||'vehicle')+(iv.rego?' ('+iv.rego+')':''), rego:iv.rego||'', business:biz, phone:s['set-phone']||'', payment:pay.join('\n') };
+      if(iv.kind==='general'){ v.vehicle=''; v.rego=''; tpl=String(tpl).replace(/\s*(for (the )?(work|job|service) on|for) your \{vehicle\}/gi,'').replace(/\s*\(?\{rego\}\)?/g,''); }
       return String(tpl).replace(/\{(\w+)\}/g, function(m,k){ return Object.prototype.hasOwnProperty.call(v,k)?String(v[k]):m; }).replace(/\n{3,}/g,'\n\n').trim();
     }
     function mark(iv, patch){ iv.mail=Object.assign({}, iv.mail||{}, patch); INVOICE.saveAll(); INVOICE.render(); }
@@ -10033,7 +10167,7 @@ window.AI = AI;
     }
     function openEditor(id, seed){
       var c=cfg(), o=id?get(id):(seed||{lines:[{qty:1}]});
-      if(!c.suppliers.length){ wscAsk('Add your parts suppliers first (Settings → Purchase Orders). Go there now?',{ok:'Go to Settings'}).then(function(ok){ if(ok) HUB.go('settings'); }); return; }
+      if(!c.suppliers.length){ wscAsk('Add your parts suppliers first (Settings → Purchase Orders). Go there now?',{ok:'Go to Settings'}).then(function(ok){ if(ok){ HUB.go('settings'); if(window.SETNAV) SETNAV.open('po'); } }); return; }
       editId=id||null;
       g('po-modal-title').textContent=id?'Edit '+label(o):'New purchase order';
       g('po-sup').innerHTML=c.suppliers.map(function(s){ return '<option value="'+escH(s.id)+'">'+escH(s.name)+(s.branch?' — '+escH(s.branch):'')+'</option>'; }).join('');
@@ -10118,7 +10252,7 @@ window.AI = AI;
     function reorderLow(){
       var c=cfg(), low=parts().filter(function(p){ return (Number(p.reorder)||0)>0 && (Number(p.qty)||0)<=(Number(p.reorder)||0); });
       if(!low.length){ alert('Nothing is at or below its reorder level.'); return; }
-      if(!c.suppliers.length){ wscAsk('Add your parts suppliers first (Settings → Purchase Orders). Go there now?',{ok:'Go to Settings'}).then(function(ok){ if(ok) HUB.go('settings'); }); return; }
+      if(!c.suppliers.length){ wscAsk('Add your parts suppliers first (Settings → Purchase Orders). Go there now?',{ok:'Go to Settings'}).then(function(ok){ if(ok){ HUB.go('settings'); if(window.SETNAV) SETNAV.open('po'); } }); return; }
       var onOrder={}; orders.forEach(function(o){ if(o.status==='draft'||o.status==='sent'||o.status==='part') o.lines.forEach(function(l){ if(l.partId) onOrder[l.partId]=(onOrder[l.partId]||0)+Math.max(0,(Number(l.qty)||0)-(Number(l.rcv)||0)); }); });
       var groups={}, made=0;
       low.forEach(function(p){
@@ -10237,7 +10371,8 @@ window.AI = AI;
       var sn=document.querySelector('.sidebar .nav-item[data-page="settings"]'); if(sn) sn.addEventListener('click', renderSettings);
       render(); renderSettings();
     }
-    return { init:init, render:render, renderSettings:renderSettings, list:function(){ return orders; }, get:get, docHtml:docHtml, reorderLow:reorderLow, _fill:fill };
+    function unlinkWO(woId){ var n=0; orders.forEach(function(o){ if(o.woId===woId){ o.woId=null; o.woNum=null; n++; } }); if(n){ save(); render(); } return n; }
+    return { init:init, render:render, renderSettings:renderSettings, unlinkWO:unlinkWO, list:function(){ return orders; }, get:get, docHtml:docHtml, reorderLow:reorderLow, _fill:fill };
   })();
   window.PO = PO;
 
@@ -10408,7 +10543,8 @@ window.AI = AI;
       var sn=document.querySelector('.sidebar .nav-item[data-page="settings"]'); if(sn) sn.addEventListener('click', renderSettings);
       ensureKey().then(function(){ renderSettings(); start(); refreshAll(); });
     }
-    return { init:init, render:render, poll:poll, list:function(){ return list; }, newCount:newCount, refresh:refreshAll, _match:match };
+    function unlinkWO(woId){ var n=0; list.forEach(function(e){ if(e.woId===woId){ e.woId=null; e.woNum=null; if(e.state==='booked') e.state='contacted'; n++; } }); if(n){ save(); refreshAll(); } return n; }
+    return { init:init, render:render, poll:poll, unlinkWO:unlinkWO, list:function(){ return list; }, newCount:newCount, refresh:refreshAll, _match:match };
   })();
   window.ENQ = ENQ;
 
@@ -10522,12 +10658,169 @@ window.AI = AI;
     }
     function init(){
       var sn=document.querySelector('.sidebar .nav-item[data-page="settings"]'); if(sn) sn.addEventListener('click', function(){ shown=20; render(); });
-      document.addEventListener('click', function(e){ if(e.target.closest&&e.target.closest('.role-opt')) setTimeout(function(){ render(); startupCheck(); },0); });
+      document.addEventListener('wsc-role', function(){ render(); startupCheck(); });
       render(); startupCheck();
     }
     return { init:init, render:render };
   })();
   window.SECUI = SECUI;
+
+  // ════════════════════════════════════════════════════════════
+  // SETNAV — Settings arranged like a phone's Settings app: a grouped list of categories (with a
+  // search box) and the chosen category's settings beside it (or on its own, with a back link, on a
+  // narrow window). The settings cards themselves are unchanged; they're only sorted into panels.
+  // ════════════════════════════════════════════════════════════
+  var SETNAV = (function(){
+    var I={
+      biz:'<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>',
+      pay:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+      shop:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+      park:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>',
+      quote:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+      po:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"/>',
+      mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+      xero:'<path d="M3 12h4l3-9 4 18 3-9h4"/>',
+      web:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+      perm:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M17 11l2 2 4-4"/>',
+      sec:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+      look:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+      ai:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+      sys:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+    };
+    // Each category: the settings cards it holds (matched by their title), its colour and search words.
+    var SECTIONS=[
+      {title:'Your business', items:[
+        {id:'business', label:'Dealership information', sub:'Name, address, phone and ABN', ic:'biz', col:'#2f6fed', cards:['Dealership Information'], save:true, kw:'dealership name address abn phone company'},
+        {id:'payment', label:'Payment & banking', sub:'Bank details, PayID and pay-now link on invoices', ic:'pay', col:'#1e9e5a', cards:['Payment'], save:true, kw:'bank bsb account payid stripe paypal square pay link invoice'},
+        {id:'workshop', label:'Workshop configuration', sub:'Labour rate, capacity and booking', ic:'shop', col:'#7a5af5', cards:['Workshop Configuration'], save:true, kw:'labour rate capacity hours booking efficiency gst'},
+        {id:'parking', label:'Parking & drop-offs', sub:'Spaces, opening hours and drop-off slots', ic:'park', col:'#0a84ff', cards:['Parking'], save:true, kw:'parking spaces drop off opening hours close slot check-in collection'}]},
+      {title:'Sales & ordering', items:[
+        {id:'quotes', label:'Quotes', sub:'How long quotes are valid and their note', ic:'quote', col:'#d9822b', cards:['Quotes'], kw:'quote valid days note estimate'},
+        {id:'po', label:'Purchase orders & suppliers', sub:'Suppliers, numbering and order email', ic:'po', col:'#c2491d', cards:['Purchase Orders'], kw:'supplier suppliers repco burson purchase order po numbering deliver'}]},
+      {title:'Connections', items:[
+        {id:'email', label:'Email', sub:'Gmail or Outlook for sending invoices', ic:'mail', col:'#e5483b', cards:['Email'], kw:'gmail outlook email send invoice template'},
+        {id:'xero', label:'Xero', sub:'Accounting sync', ic:'xero', col:'#13b5ea', cards:['Xero'], kw:'xero accounting sync tenant'},
+        {id:'website', label:'Website enquiries', sub:'Link your website’s contact form', ic:'web', col:'#3aa0a8', cards:['Website enquiries'], kw:'website enquiries link code contact form'}]},
+      {title:'Access & security', items:[
+        {id:'permissions', label:'Work order permissions', sub:'What advisors can change', ic:'perm', col:'#5e6ad2', cards:['Work order permissions'], kw:'permissions advisor jobs access role'},
+        {id:'security', label:'Security', sub:'Security record, tamper seals and protected backups', ic:'sec', col:'#30a46c', cards:['Security'], kw:'security record audit tamper seal backup backups recovery restore encrypt'}]},
+      {title:'App', items:[
+        {id:'appearance', label:'Appearance', sub:'Light or dark', ic:'look', col:'#8e8e93', cards:['Appearance'], kw:'appearance light dark theme mode colour'},
+        {id:'notifications', label:'Notifications', sub:'Reminders and alerts', ic:'bell', col:'#ff3b30', cards:['Notifications'], save:true, kw:'notifications reminders alerts low stock capacity follow up'},
+        {id:'ai', label:'AI Assistant', sub:'Smart assistant and what it has learned', ic:'ai', col:'#bf5af2', cards:['AI Assistant'], kw:'ai assistant engine knowledge learned brain smart model qwen install'},
+        {id:'system', label:'System', sub:'Version, data, resets', ic:'sys', col:'#636366', cards:['System'], kw:'system version reset data storage appearance reset'}]}
+    ];
+    var ITEMS=[]; SECTIONS.forEach(function(sec){ sec.items.forEach(function(it){ ITEMS.push(it); }); });
+    var root=null, cur=null, wasActive=false, query='';
+    function g(id){ return document.getElementById(id); }
+    function svg(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>'; }
+    function wide(){ return window.matchMedia ? !window.matchMedia('(max-width:1100px)').matches : true; }
+    function build(){
+      var page=g('page-settings'); if(!page) return false;
+      var grid=page.querySelector('.settings-grid'); if(!grid) return false;
+      var cards=[].slice.call(grid.querySelectorAll('.settings-card')).filter(function(c){ return c.parentElement===grid || c.parentElement.parentElement===grid; });
+      root=document.createElement('div'); root.className='setx';
+      root.innerHTML='<nav class="setx-nav" aria-label="Settings categories"><div class="setx-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="setx-q" placeholder="Search settings" aria-label="Search settings" autocomplete="off"></div><div id="setx-list"></div></nav>'+
+        '<section class="setx-detail" aria-live="polite"><div class="setx-back crumb"><span class="crumb-link" id="setx-back" role="button" tabindex="0">‹ Settings</span></div><div class="setx-dtitle" id="setx-dtitle"></div><div id="setx-panels"></div></section>';
+      var panels=root.querySelector('#setx-panels');
+      var used=[];
+      ITEMS.forEach(function(it){
+        var pn=document.createElement('div'); pn.className='setx-panel'; pn.id='setx-p-'+it.id; pn.hidden=true;
+        cards.forEach(function(c){ if(used.indexOf(c)>=0) return; var t=c.querySelector('.settings-card-title'); var tt=t?t.textContent.trim():'';
+          if(it.cards.some(function(m){ return tt.indexOf(m)===0; })){ pn.appendChild(c); used.push(c); } });
+        if(pn.children.length>1) pn.classList.add('multi');
+        it.panel=pn; panels.appendChild(pn);
+      });
+      // anything not matched (a card added later) still shows, under System
+      cards.forEach(function(c){ if(used.indexOf(c)<0){ var sys=ITEMS[ITEMS.length-1].panel; sys.appendChild(c); sys.classList.add('multi'); } });
+      grid.parentNode.replaceChild(root, grid);
+      ITEMS.forEach(function(it){ it.text=(it.label+' '+it.sub+' '+it.kw+' '+(it.panel.textContent||'')).toLowerCase().replace(/\s+/g,' '); });
+      return true;
+    }
+    function list(){
+      var box=g('setx-list'); if(!box) return;
+      var q=query.trim().toLowerCase(), words=q?q.split(/\s+/):[], h='', any=false;
+      SECTIONS.forEach(function(sec){
+        var rows=sec.items.filter(function(it){ return words.every(function(w){ return it.text.indexOf(w)>=0; }); });
+        if(!rows.length) return; any=true;
+        h+=(q?'':'<div class="setx-sec">'+escH(sec.title)+'</div>')+'<div class="setx-group"'+(q?' style="margin-top:12px"':'')+'>'+rows.map(function(it){
+          return '<button type="button" class="setx-row'+(cur===it.id&&wide()?' active':'')+'" data-setx="'+it.id+'"'+(cur===it.id?' aria-current="true"':'')+'><span class="setx-ic" style="background:'+it.col+'">'+svg(it.ic)+'</span><span class="setx-txt"><span class="setx-lbl">'+escH(it.label)+'</span><span class="setx-sub" style="display:block">'+escH(it.sub)+'</span></span><span class="setx-chev" aria-hidden="true">›</span></button>'; }).join('')+'</div>';
+      });
+      box.innerHTML=any?h:'<div class="setx-group" style="margin-top:12px"><div class="setx-none">No settings match “'+escH(query)+'”.</div></div>';
+    }
+    function item(id){ return ITEMS.filter(function(x){ return x.id===id; })[0]||null; }
+    function autosave(){ var it=item(cur); if(it&&it.save){ var b=g('set-save-btn'); if(b) b.click(); } }
+    function show(id, focus){
+      var it=item(id); if(!it) return;
+      if(cur && cur!==id) autosave();
+      cur=id;
+      ITEMS.forEach(function(x){ x.panel.hidden=(x!==it); });
+      var t=g('setx-dtitle'); if(t) t.textContent=it.label;
+      var sb=g('set-save-btn'); if(sb) sb.style.display=it.save?'':'none';
+      if(root) root.classList.add('setx-open');
+      list();
+      if(focus){ var f=it.panel.querySelector('input:not([disabled]),select,textarea,button'); if(f && !wide()) { var tt=g('setx-dtitle'); if(tt) tt.scrollIntoView({block:'start'}); } }
+    }
+    function back(){ autosave(); home(); }
+    function home(){
+      if(root) root.classList.remove('setx-open');
+      if(wide()){ if(!cur) cur=ITEMS[0].id; show(cur); }
+      else { var sb=g('set-save-btn'); if(sb) sb.style.display='none'; list(); }
+    }
+    function open(id){ if(typeof HUB!=='undefined'&&HUB.go&&!(g('page-settings')||{}).classList.contains('active')) HUB.go('settings'); show(id, true); }
+    function init(){
+      if(!build()) return;
+      list();
+      root.addEventListener('click', function(e){ var r=e.target.closest('[data-setx]'); if(r){ show(r.getAttribute('data-setx'), true); return; } if(e.target.id==='setx-back') back(); });
+      var bk=g('setx-back'); if(bk) bk.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); back(); } });
+      var q=g('setx-q'); if(q) q.addEventListener('input', function(){ query=q.value; list(); });
+      // a fresh visit to Settings starts at the list (phone) or the last category (wide screen)
+      var page=g('page-settings');
+      if(page && window.MutationObserver) new MutationObserver(function(){ var a=page.classList.contains('active'); if(a&&!wasActive){ query=''; if(q) q.value=''; if(!wide() && root) root.classList.remove('setx-open'); home(); } wasActive=a; }).observe(page,{attributes:true, attributeFilter:['class']});
+      if(window.matchMedia){ var mq=window.matchMedia('(max-width:1100px)'); var onMq=function(){ list(); if(wide()&&cur) show(cur); }; if(mq.addEventListener) mq.addEventListener('change', onMq); else if(mq.addListener) mq.addListener(onMq); }
+      wasActive=page?page.classList.contains('active'):false;
+      home();
+    }
+    return { init:init, open:open, show:show };
+  })();
+  window.SETNAV = SETNAV;
+
+  // ════════════════════════════════════════════════════════════
+  // SMARTUI — Settings → AI Assistant: the smart assistant's install progress and on/off switch.
+  // ════════════════════════════════════════════════════════════
+  var SMARTUI = (function(){
+    function g(id){ return document.getElementById(id); }
+    function gb(n){ return (Math.round(n/1e8)/10).toFixed(1); }
+    function isMgr(){ return typeof ROLE!=='undefined' && ROLE.isManager && ROLE.isManager(); }
+    function render(){
+      var sub=g('smart-sub'), badge=g('smart-badge'), bar=g('smart-bar'), fill=g('smart-bar-fill'), act=g('smart-actions'); if(!sub) return;
+      var sm=ENGINE.smart, i=sm.info()||{}, off=!!ENGINE.config().smartOff, other=!!ENGINE.config().enabled, t='', b='', btns='', pct=null;
+      if(!sm.available() || i.state==='unavailable'){ t=i.error||'A language model that runs on this computer. Needs the WorkShopConnect 1.6.0 installer.'; b='Not installed'; }
+      else if(i.state==='checking'){ t='Checking\u2026'; b='\u2026'; }
+      else if(i.state==='unsupported'){ t=i.error; b='Not available'; }
+      else if(i.state==='missing'){ t='Installs itself in the background ('+(i.sizeGb||3)+' GB, one time). Until then the quick assistant answers.'+(i.got?' '+gb(i.got)+' GB already downloaded.':''); b='Waiting'; btns='<button class="btn" id="smart-install">Install now</button>'; }
+      else if(i.state==='downloading'){ pct=i.total?i.got/i.total:0; t='Installing\u2026 '+Math.round(pct*100)+'% ('+gb(i.got)+' of '+gb(i.total)+' GB). You can keep working; it carries on next time if the app is closed.'; b='Installing'; }
+      else if(i.state==='verifying'){ pct=i.total?i.got/i.total:0; t='Checking the download is genuine\u2026 '+Math.round(pct*100)+'%'; b='Checking'; }
+      else if(i.state==='error'){ t=(i.error||'The install stopped.')+' It tries again automatically.'; b='Paused'; btns='<button class="btn" id="smart-install">Try again now</button>'; }
+      else { // ready / starting
+        t=off?'Installed but turned off. The quick assistant answers instead.':(other?'Installed. Another engine is chosen on the AI Assistant page, so that is used instead.':'On. Qwen 3.5 runs on this computer to answer questions \u2014 nothing you ask leaves the PC. Live figures (today\u2019s jobs, hours, invoices) still come straight from your data.');
+        b=off||other?'Off':'On';
+        if(isMgr()) btns='<button class="btn" id="smart-toggle">'+(off?'Turn on':'Turn off')+'</button>';
+      }
+      sub.textContent=t; badge.textContent=b;
+      if(bar){ bar.hidden=pct==null; if(fill) fill.style.width=(pct==null?0:Math.round(pct*1000)/10)+'%'; }
+      if(act){ act.innerHTML=btns; act.style.display=btns?'':'none'; }
+      var ins=g('smart-install'); if(ins) ins.addEventListener('click', function(){ ins.disabled=true; ENGINE.smart.install(); });
+      var tg=g('smart-toggle'); if(tg) tg.addEventListener('click', function(){ ENGINE.setConfig({smartOff:!ENGINE.config().smartOff}); render(); if(window.AI&&AI.refreshPill) AI.refreshPill(); });
+    }
+    function init(){
+      ENGINE.smart.onChange(function(){ render(); if(window.AI&&AI.refreshPill) AI.refreshPill(); });
+      document.addEventListener('wsc-role', render);
+      render();
+    }
+    return { init:init, render:render };
+  })();
 
   // ════════════════════════════════════════════════════════════
   // QUOTES — quotes for customers (Accounting → Quotes). Same jobs + parts structure as a work
@@ -10747,7 +11040,8 @@ window.AI = AI;
       var out=[]; g('q-jobs').querySelectorAll('.q-job').forEach(function(el, i){ out.push({ title:el.querySelector('.q-title').value, hours:el.querySelector('.q-hours').value, subtitle:el.querySelector('.q-sub').value, parts:eds[i]?eds[i].get():[] }); }); return out;
     }
     function hubStat(){ var open=quotes.filter(function(q){ var s=state(q); return s==='draft'||s==='sent'||s==='accepted'; }); var hs=g('hubst-quotes'); if(hs) hs.textContent=open.length?open.length+' open \u00b7 '+money(open.reduce(function(a,q){ return a+calc(q).total; },0)):'No open quotes'; }
-    return { init:init, render:render, hubStat:hubStat, list:function(){ return quotes; }, get:get, docHtml:docHtml, toWorkOrder:toWorkOrder, _calc:calc };
+    function unlinkWO(woId){ var n=0; quotes.forEach(function(q){ if(q.woId===woId){ q.woId=null; q.woNum=null; if(q.status==='converted') q.status='accepted'; n++; } }); if(n){ save(); render(); } return n; }
+    return { init:init, render:render, hubStat:hubStat, unlinkWO:unlinkWO, list:function(){ return quotes; }, get:get, docHtml:docHtml, toWorkOrder:toWorkOrder, _calc:calc };
   })();
   window.QUOTES = QUOTES;
 
@@ -11127,6 +11421,29 @@ window.AI = AI;
         wscAsk('Remove Job '+(i+1)+': '+(j.title||'')+(np?' and its '+np+' part'+(np===1?'':'s'):'')+'?\n\nIts '+(parseFloat(j.hours)||0)+'h comes off the booked hours.',{ok:'Remove job',danger:true}).then(function(ok){ if(!ok) return;
         var now=CAL.getWO(curId); if(!now) return; SEC.log('job-removed', 'Removed job \u201c'+(j.title||'untitled')+'\u201d ('+(parseFloat(j.hours)||0)+'h'+(np?', '+np+' part'+(np===1?'':'s'):'')+') from '+(now.num?'WO-'+now.num:'a work order')+'.'); setJobs(now, (now.jobs||[]).filter(function(x,k){ return k!==i; }), 'Job removed \u2713'); });
       }); });
+      // change a job's booked/charged hours
+      box.querySelectorAll('[data-edit-hrs]').forEach(function(b){
+        var i=parseInt(b.getAttribute('data-edit-hrs'),10), ed=box.querySelector('[data-hrs-edit="'+i+'"]'); if(!ed) return;
+        var inp=ed.querySelector('input'), sv=ed.querySelector('.wod-hrs-save'), cn=ed.querySelector('.wod-hrs-cancel');
+        var close=function(){ ed.hidden=true; b.hidden=false; b.focus(); };
+        b.addEventListener('click', function(){ if(!PERM.canEditJobs()){ flash('You don\u2019t have permission to change jobs.'); return; } b.hidden=true; ed.hidden=false; inp.focus(); inp.select(); });
+        cn.addEventListener('click', close);
+        inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); sv.click(); } else if(e.key==='Escape'){ e.preventDefault(); close(); } });
+        sv.addEventListener('click', function(){
+          if(!PERM.canEditJobs()){ flash('You don\u2019t have permission to change jobs.'); return; }
+          var h=parseFloat(inp.value); if(!(h>=0) || inp.value===''){ inp.focus(); return; } h=Math.round(h*100)/100;
+          var cur=CAL.getWO(curId); if(!cur||cur.status==='closed') return; var j=(cur.jobs||[])[i]; if(!j) return;
+          var was=parseFloat(j.hours)||0; if(h===was){ close(); return; }
+          var billed=(typeof INVOICE!=='undefined'&&INVOICE.forWO)?INVOICE.forWO(cur.id).filter(function(x){ return x.status!=='draft'; }):[];
+          var go=billed.length?wscAsk(billed.map(function(x){ return 'INV-'+x.num; }).join(', ')+' for this work order has already been billed and won\u2019t change.\n\nChange Job '+(i+1)+' from '+was+'h to '+h+'h anyway? (You can make a new invoice afterwards.)',{ok:'Change hours'}):Promise.resolve(true);
+          go.then(function(ok){ if(!ok) return;
+            var now=CAL.getWO(curId); if(!now) return;
+            var jobs=(now.jobs||[]).map(function(x,k){ return k===i?Object.assign({}, x, {hours:h}):x; });
+            SEC.log('job-hours-changed', 'Job '+(i+1)+' \u201c'+(j.title||'untitled')+'\u201d on '+(now.num?'WO-'+now.num:'a work order')+' changed from '+was+'h to '+h+'h (booked and charged).');
+            setJobs(now, jobs, 'Job '+(i+1)+' is now '+h+'h \u2713');
+          });
+        });
+      });
       var form=gE('wod-addjob-form'), btn=gE('wod-addjob-btn');
       if(btn) btn.addEventListener('click', function(){ form.hidden=false; btn.hidden=true; gE('wod-nj-title').focus(); });
       var cancel=gE('wod-nj-cancel'); if(cancel) cancel.addEventListener('click', function(){ form.hidden=true; btn.hidden=false; });
@@ -11149,7 +11466,10 @@ window.AI = AI;
       var canJobs=w.status!=='closed' && typeof PERM!=='undefined' && PERM.canEditJobs();
       var html=hasJobs?w.jobs.map(function(j,i){
         var checks=(j.checklist||[]).length? '<ul class="wod-checks">'+(j.checklist||[]).map(function(c){ return '<li>'+escH(c)+'</li>'; }).join('')+'</ul>' : '';
-        return '<div class="wod-job"><div class="wod-job-h">Job '+(i+1)+': '+escH(j.title||('Job '+(i+1)))+(j.hours?' <span class="wod-job-hrs">'+escH(j.hours)+'h</span>':'')+
+        var hv=parseFloat(j.hours)||0;
+        var hrsChip=canJobs?' <button type="button" class="wod-job-hrs wod-job-hrs-btn" data-edit-hrs="'+i+'" title="Change the hours booked and charged for this job" aria-label="Job '+(i+1)+' hours: '+hv+'. Change">'+hv+'h <span aria-hidden="true">\u270e</span></button><span class="wod-hrs-edit" data-hrs-edit="'+i+'" hidden><input class="m-input wod-hrs-inp" type="number" min="0" step="0.1" value="'+hv+'" aria-label="Hours for job '+(i+1)+'"><span class="wod-hrs-unit">h</span><button type="button" class="btn primary wod-hrs-save">Save</button><button type="button" class="btn wod-hrs-cancel">Cancel</button></span>'
+          :(j.hours?' <span class="wod-job-hrs">'+escH(j.hours)+'h</span>':'');
+        return '<div class="wod-job"><div class="wod-job-h">Job '+(i+1)+': '+escH(j.title||('Job '+(i+1)))+hrsChip+
           (canJobs?'<button type="button" class="co-btn wod-job-del" data-del-job="'+i+'" title="Remove this job">Remove job</button>':'')+'</div>'+
           (j.subtitle?'<div class="wod-job-sub">'+escH(j.subtitle)+'</div>':'')+
           '<div class="wod-job-parts" data-job="'+i+'"></div>'+
@@ -11258,14 +11578,53 @@ window.AI = AI;
       setV('wod-customer',w.customer); setV('wod-phone',w.phone); setV('wod-email',w.email); setV('wod-rego',w.rego);
       setV('wod-vehicle',w.vehicle); setV('wod-chassis',w.chassis); setV('wod-odo',w.odometer); setV('wod-year',w.buildYear);
       setV('wod-date',w.date); setV('wod-time',w.time); setV('wod-tech',w.tech); setV('wod-type',w.type); setV('wod-hours',w.hours); setV('wod-status',w.status||'open');
+      var bh=gE('wod-hours'); if(bh){ var hj=!!(w.jobs&&w.jobs.length); bh.readOnly=hj; bh.title=hj?'The total of the jobs below. Change a job\u2019s hours on the job itself.':''; }
       updateCloseBtn(w.status||'open');
       setV('wod-story',w.story); setV('wod-notes',w.notes);
       renderJobs(w); renderHistory(w);
       backTo = (w.status==='closed') ? 'closedwo' : 'openwo';
       applyReadOnly(w.status==='closed');
       partEds.forEach(function(e){ e.ed.disable(w.status==='closed'); });
-      var ci=gE('wod-clk-msg'); if(ci) ci.textContent=''; closeAdj(); renderClock();
+      var ci=gE('wod-clk-msg'); if(ci) ci.textContent=''; closeAdj(); renderClock(); syncPurge();
       if(typeof window.navTo==='function') window.navTo('wodetail');
+    }
+    // ── Delete permanently (Service Manager only): the work order and everything financial attached to it ──
+    function syncPurge(){ var b=gE('wod-purge'); if(b) b.hidden=!(typeof ROLE!=='undefined' && ROLE.isManager()); }
+    function money2(n){ return '$'+Number(n||0).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function purge(){
+      if(!curId || !(typeof ROLE!=='undefined' && ROLE.isManager())){ syncPurge(); return; }
+      var w=CAL.getWO(curId); if(!w) return;
+      var label=w.num?'WO-'+w.num:'this work order';
+      var invs=(typeof INVOICE!=='undefined'&&INVOICE.forWO)?INVOICE.forWO(curId):[];
+      var exps=(typeof EXPENSES!=='undefined'&&EXPENSES.forWO)?EXPENSES.forWO(curId, invs.map(function(x){ return x.id; })):[];
+      var clk=(typeof CLOCK!=='undefined'&&CLOCK.sessionsFor)?CLOCK.sessionsFor(curId):[];
+      var inXero=invs.filter(function(x){ return x.xero && x.xero.invoiceId; });
+      var lines=['This permanently deletes '+label+' ('+[w.customer, w.vehicle, w.rego].filter(Boolean).join(', ')+') and everything financial attached to it:',''];
+      lines.push('\u2022 '+(invs.length?invs.length+' invoice'+(invs.length===1?'':'s')+': '+invs.map(function(x){ return 'INV-'+x.num+' ('+(x.status||'draft')+', '+money2(x.total)+')'; }).join(', '):'No invoices'));
+      lines.push('\u2022 '+(exps.length?exps.length+' expense'+(exps.length===1?'':'s')+' ('+money2(exps.reduce(function(a,x){ return a+(Number(x.total)||0); },0))+')':'No expenses'));
+      lines.push('\u2022 '+(clk&&clk.length?clk.length+' clocked session'+(clk.length===1?'':'s')+' (including any manual adjustments)':'No clocked time'));
+      lines.push('','Revenue, expenses, performance and clocking figures will no longer include it. Purchase orders, quotes and website enquiries linked to it are kept but unlinked.');
+      if(inXero.length) lines.push('','Note: '+inXero.map(function(x){ return 'INV-'+x.num; }).join(', ')+' '+(inXero.length===1?'was':'were')+' sent to Xero and will stay there \u2014 void '+(inXero.length===1?'it':'them')+' in Xero if needed.');
+      lines.push('','This can\u2019t be undone. To confirm, type DELETE in capitals.');
+      wscAsk(lines.join('\n'),{ok:'Delete permanently', danger:true, typeToConfirm:'DELETE'}).then(function(ok){ if(!ok) return;
+        if(!(typeof ROLE!=='undefined' && ROLE.isManager())) return;
+        var id=curId, gi=(typeof INVOICE!=='undefined'&&INVOICE.purgeWO)?INVOICE.purgeWO(id):[];
+        var ge=(typeof EXPENSES!=='undefined'&&EXPENSES.purgeWO)?EXPENSES.purgeWO(id, gi.map(function(x){ return x.id; })):[];
+        var gc=(typeof CLOCK!=='undefined'&&CLOCK.purgeWO)?CLOCK.purgeWO(id):{sessions:0, hours:0};
+        if(typeof PO!=='undefined'&&PO.unlinkWO) PO.unlinkWO(id);
+        if(typeof QUOTES!=='undefined'&&QUOTES.unlinkWO) QUOTES.unlinkWO(id);
+        if(typeof ENQ!=='undefined'&&ENQ.unlinkWO) ENQ.unlinkWO(id);
+        CAL.removeWO(id);
+        SEC.log('work-order-purged', label+' ('+[w.customer, w.vehicle, w.rego, w.date].filter(Boolean).join(', ')+') permanently deleted with its financials: '+
+          (gi.length?gi.map(function(x){ return 'INV-'+x.num+' '+(x.status||'draft')+' '+money2(x.total); }).join(', '):'no invoices')+'; '+
+          (ge.length?ge.length+' expense'+(ge.length===1?'':'s')+' '+money2(ge.reduce(function(a,x){ return a+(Number(x.total)||0); },0)):'no expenses')+'; '+
+          (gc.sessions?gc.sessions+' clocked session'+(gc.sessions===1?'':'s')+' ('+gc.hours+'h)':'no clocked time')+'.');
+        if(typeof DASH!=='undefined'&&DASH.render) DASH.render();
+        if(typeof FIN!=='undefined'&&FIN.render) FIN.render();
+        curId=null;
+        if(typeof window.navTo==='function') window.navTo(backTo||'openwo');
+        setTimeout(function(){ wscDialog.notice(label+' and its financials have been permanently deleted.'); }, 50);
+      });
     }
     function buildPatch(status){
       return { customer:getV('wod-customer').trim(), phone:getV('wod-phone').trim(), email:getV('wod-email').trim(), rego:getV('wod-rego').trim(),
@@ -11301,8 +11660,16 @@ window.AI = AI;
       var sv=gE('wod-save'); if(sv) sv.addEventListener('click', save);
       var bk=gE('wod-back'); if(bk) bk.addEventListener('click', function(){ if(typeof window.navTo==='function') window.navTo(backTo||'openwo'); });
       var pr=gE('wod-print'); if(pr) pr.addEventListener('click', function(){ if(curId && typeof CAL!=='undefined' && CAL.printJobCard) CAL.printJobCard(curId); });
-      var ivb=gE('wod-invoice'); if(ivb) ivb.addEventListener('click', function(){ if(curId && typeof INVOICE!=='undefined' && INVOICE.fromWO) INVOICE.fromWO(curId); });
+      var ivb=gE('wod-invoice'), ivm=gE('wod-inv-menu');
+      var menu=function(open){ if(!ivm) return; ivm.hidden=!open; ivb.setAttribute('aria-expanded', open?'true':'false'); if(open){ var f=ivm.querySelector('button'); if(f) f.focus(); } };
+      if(ivb) ivb.addEventListener('click', function(e){ e.stopPropagation(); menu(ivm.hidden); });
+      if(ivm){ ivm.addEventListener('click', function(e){ var b=e.target.closest('[data-inv-kind]'); if(!b) return; menu(false); if(curId && typeof INVOICE!=='undefined' && INVOICE.fromWO) INVOICE.fromWO(curId, b.getAttribute('data-inv-kind')); });
+        ivm.addEventListener('keydown', function(e){ var items=[].slice.call(ivm.querySelectorAll('button')), i=items.indexOf(document.activeElement);
+          if(e.key==='Escape'){ e.preventDefault(); menu(false); ivb.focus(); } else if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); items[(i+(e.key==='ArrowDown'?1:items.length-1))%items.length].focus(); } }); }
+      document.addEventListener('click', function(e){ if(ivm && !ivm.hidden && !e.target.closest('#wod-inv-wrap')) menu(false); });
       var cl=gE('wod-close'); if(cl) cl.addEventListener('click', closeToggle);
+      var pg=gE('wod-purge'); if(pg) pg.addEventListener('click', purge);
+      document.addEventListener('wsc-role', syncPurge);
       var cb=gE('wod-clk-btn'); if(cb) cb.addEventListener('click', clockOnHere);
       var ct=gE('wod-clk-techno'); if(ct) ct.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); clockOnHere(); } });
       var ao=gE('wod-adj-open'); if(ao) ao.addEventListener('click', openAdj);
@@ -11399,6 +11766,7 @@ window.AI = AI;
   ROLE.init();
   DEV.init();
   ENGINE.load();
+  try{ SMARTUI.init(); }catch(e){ console.error(e); }
   CLOCK.init();
   OPENWO.init();
   WODETAIL.init();
@@ -11414,6 +11782,7 @@ window.AI = AI;
   try{ QUOTES.init(); }catch(e){ console.error(e); }
   ENQ.init();
   SECUI.init();
+  try{ SETNAV.init(); }catch(e){ console.error(e); }
   HUB.init();
   (function(){   // show the workshop's name in the top bar
     function upd(){ try{ var n=(JSON.parse(localStorage.getItem('wsc_settings_v1')||'{}')['set-name']||'').trim(); var el=document.getElementById('topbar-dealer-name'); if(el) el.textContent=n||'Your Workshop'; }catch(e){} }
