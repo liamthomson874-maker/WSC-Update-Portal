@@ -1576,8 +1576,8 @@ div.list-more{ grid-column:1/-1; }
 .sp-wip::before{ background:var(--signal) !important; }
 
 /* load as a segmented rev bar: amber near capacity, red over */
-.dash-bar{ height:9px; border-radius:0; background:var(--surface3);
-  -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%); mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%); }
+.dash-bar{ --seg:5%; height:9px; border-radius:0; background:var(--surface3);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(var(--seg) - 3px),transparent calc(var(--seg) - 3px) var(--seg)); mask:repeating-linear-gradient(90deg,#000 0 calc(var(--seg) - 3px),transparent calc(var(--seg) - 3px) var(--seg)); }
 .dash-bar > i{ border-radius:0; }
 .dash-bar > i.warn{ background:var(--signal); }
 
@@ -1592,6 +1592,116 @@ div.list-more{ grid-column:1/-1; }
 .cal-day-num{ font-family:var(--display); font-weight:600; font-size:0.9375rem; font-variant-numeric:tabular-nums; }
 .tech-card-name{ font-family:var(--display); font-weight:700; font-size:1.125rem; letter-spacing:.01em; }
 .wod-clk-active, .clock-active-row .co-name{ color:var(--signal-text); }
+
+/* recurring expenses + dashboard running costs */
+.dash-col{ display:flex; flex-direction:column; gap:16px; min-width:0; }
+.rec-panel{ margin-top:0; }
+.rec-panel .panel-body{ padding-top:0; }
+.rec-form{ padding-top:16px; }
+.rec-blocked{ padding:30px 0; color:var(--text2); }
+.rec-panel .panel-head{ align-items:flex-start; gap:12px; }
+.rec-sum{ font-size:0.8125rem; color:var(--text2); margin-top:3px; }
+.rec-pos{ color:var(--ok); } .rec-neg{ color:var(--bad); }
+.rec-form{ padding:4px 0 14px; border-bottom:1px solid var(--line); margin-bottom:10px; }
+.rec-form-grid{ display:grid; grid-template-columns:2fr 1.4fr 1fr 1fr 1.1fr 1.1fr; gap:10px; }
+.rec-opt{ font-weight:400; color:var(--text3); }
+.rec-hint{ font-size:0.75rem; color:var(--text3); margin-top:6px; }
+.rec-since{ display:block; font-size:0.75rem; color:var(--text3); }
+@media (max-width:1100px){ .rec-form-grid{ grid-template-columns:1fr 1fr; } }
+.rec-err{ color:var(--bad); font-size:0.8125rem; min-height:1.2em; margin-top:6px; }
+.rec-num{ text-align:right; font-variant-numeric:tabular-nums; }
+.rec-act{ text-align:right; white-space:nowrap; }
+.rec-act .co-btn{ margin-left:4px; }
+.rec-off td{ color:var(--text3); }
+.rec-total{ display:flex; gap:14px; align-items:baseline; padding:12px 16px; border-top:1px solid var(--border); font-size:0.875rem; color:var(--text2); }
+.rec-total b{ font-family:var(--display); font-size:1.125rem; color:var(--text); font-variant-numeric:tabular-nums; }
+.rec-cats .bar-fill{ background:var(--accent); }
+.rec-form{ padding-left:16px; padding-right:16px; }
+.rec-cats{ margin-top:16px; padding:0 16px 14px; }
+#dash-costs{ padding:14px 16px 16px; }
+.rec-cats-h, .dc-next-h{ font-size:0.75rem; font-weight:600; color:var(--text3); margin-bottom:6px; }
+.dc-big{ font-family:var(--display); font-weight:700; font-size:1.875rem; line-height:1.05; font-variant-numeric:tabular-nums; }
+.dc-sub{ font-size:0.75rem; color:var(--text3); margin-top:3px; }
+.dc-cover{ margin-top:14px; }
+.dc-cover-top{ display:flex; justify-content:space-between; font-size:0.8125rem; color:var(--text2); margin-bottom:6px; }
+.dc-cover-top b{ font-family:var(--display); font-size:1rem; color:var(--text); }
+.dash-bar > i.ok{ background:var(--ok); }
+.dc-next{ margin-top:14px; }
+.dc-next-row{ display:grid; grid-template-columns:1fr auto auto; gap:10px; font-size:0.8125rem; padding:3px 0; }
+.dc-when{ color:var(--text3); } .dc-amt{ font-variant-numeric:tabular-nums; font-weight:600; min-width:58px; text-align:right; }
+
+/* financials: revenue vs running costs */
+.fin-neg{ color:var(--bad); } .fin-pos{ color:var(--ok); }
+.fin-run-panel, .fin-ar-panel, .fin-gp-panel{ margin-top:16px; }
+.gpt{ display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); }
+.gpt-main{ padding:14px 16px 16px; } .gpt-all{ padding:14px 16px 16px; border-left:1px solid var(--border); }
+.gpt-lbl{ font-size:.75rem; font-weight:600; color:var(--text-muted, var(--muted)); margin-bottom:8px; }
+.gpt-figs{ display:flex; gap:48px; align-items:flex-end; }
+.gpt-big{ font-family:var(--display); font-weight:700; font-size:2.5rem; line-height:1; font-variant-numeric:tabular-nums; }
+.gpt-cap{ font-size:.8125rem; color:var(--text-muted, var(--muted)); margin-top:4px; }
+.gpt-bar{ height:9px; background:var(--surface3); margin-top:14px; overflow:hidden; } .gpt-bar i{ display:block; height:100%; background:var(--ok); }
+.gpt-sum, .gpt-cmp{ font-size:.8125rem; color:var(--text-muted, var(--muted)); margin-top:8px; font-variant-numeric:tabular-nums; } .gpt-cmp{ margin-top:4px; }
+.gpt-row{ display:flex; justify-content:space-between; font-size:.875rem; padding:4px 0; font-variant-numeric:tabular-nums; }
+.gpt-row span{ color:var(--text-muted, var(--muted)); } .gpt-tot{ border-top:1px solid var(--border); margin-top:4px; padding-top:7px; font-weight:600; } .gpt-tot span{ color:var(--text); }
+@media (max-width:1100px){ .gpt{ grid-template-columns:1fr; } .gpt-all{ border-left:0; border-top:1px solid var(--border); } } .fin-ar-panel .panel-body{ padding:4px 0; }
+.fin-ar-row{ display:grid; grid-template-columns:90px minmax(0,1fr) 120px 150px 110px; align-items:center; gap:12px; padding:9px 16px; border-top:1px solid var(--border-subtle, var(--border)); cursor:pointer; font-size:.875rem; }
+.fin-ar-row:first-child{ border-top:0; }
+.fin-ar-note{ padding:8px 16px 10px; color:var(--text-muted, var(--muted)); font-size:.8125rem; } .fin-ar-row:hover{ background:var(--surface2); }
+.fin-ar-row:focus-visible{ outline:2px solid var(--accent-text); outline-offset:-2px; }
+.fin-ar-num{ font-weight:600; } .fin-ar-cust{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fin-ar-date{ color:var(--text-muted, var(--muted)); } .fin-ar-amt{ text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+.fin-ar-late{ color:var(--danger, #e5484d); font-weight:600; } .fin-ar-more{ padding:9px 16px; color:var(--text-muted, var(--muted)); font-size:.8125rem; border-top:1px solid var(--border-subtle, var(--border)); } .fin-run-panel .panel-body{ padding:8px 16px 14px; }
+.fin-cost-fill{ background:var(--signal) !important; }
+.fin-legend{ display:flex; align-items:center; gap:6px; font-size:0.75rem; color:var(--text3); padding:10px 16px 2px; }
+.fin-key{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-left:8px; } .fin-key:first-child{ margin-left:0; }
+.fin-key-rev{ background:var(--accent); } .fin-key-cost{ background:var(--signal); }
+.fin-trow{ display:grid; grid-template-columns:64px 1fr auto; gap:12px; align-items:center; padding:8px 16px; }
+.fin-bars{ display:flex; flex-direction:column; gap:4px; min-width:0; width:100%; }
+.fin-bars .bar-track{ display:block; width:100%; height:7px; flex:none; }
+.fin-bars .bar-fill{ background:var(--accent); }
+.fin-tvals{ display:grid; grid-template-columns:72px 72px 78px; text-align:right; font-size:0.8125rem; font-variant-numeric:tabular-nums; gap:6px; }
+.fin-tcost{ color:var(--text3); }
+
+.kpi-link{ cursor:pointer; }
+.kpi-link:hover{ border-color:var(--border); background:var(--surface2); }
+.kpi-link:focus-visible{ outline:2px solid var(--accent-text); outline-offset:2px; }
+.kpi-grid + .kpi-grid{ margin-top:-8px; }
+.fin-money{ margin-bottom:16px; }
+.dm-sub{ font-size:.8125rem; color:var(--text-muted, var(--muted)); margin-top:2px; }
+.dm-body{ display:grid; grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr); }
+.dm-tbl{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:.875rem; }
+.dm-tbl thead th{ font-size:.75rem; font-weight:600; color:var(--text-muted, var(--muted)); text-align:right; padding:10px 16px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+.dm-tbl thead th:first-child{ text-align:left; }
+.dm-tbl td, .dm-tbl tbody th{ padding:6px 16px; text-align:right; white-space:nowrap; }
+.dm-tbl tbody th{ text-align:left; font-weight:400; }
+.dm-tbl td:nth-child(3){ color:var(--text-muted, var(--muted)); }
+.dm-pct{ font-weight:400; font-size:.75rem; color:var(--text-muted, var(--muted)); margin-left:6px; }
+.dm-tbl .dm-chg{ color:var(--text-muted, var(--muted)); font-size:.8125rem; }
+.dm-tbl .dm-chg.fin-pos{ color:var(--ok); } .dm-tbl .dm-chg.fin-neg{ color:var(--bad); }
+.dm-sec th{ font-size:.6875rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted, var(--muted)); padding:14px 16px 4px !important; }
+.dm-tbl tbody tr:first-child.dm-sec th{ padding-top:10px !important; }
+.dm-item th{ padding-left:28px !important; }
+.dm-sum th, .dm-sum td{ font-weight:600; border-top:1px solid var(--border); }
+.dm-sum td:nth-child(3){ font-weight:500; }
+.dm-total th, .dm-total td{ font-weight:700; border-top:1px solid var(--border); border-bottom:3px double var(--border); padding-top:8px !important; padding-bottom:8px !important; }
+.dm-total td:nth-child(2){ font-family:var(--display); font-size:1.125rem; }
+.dm-sub-row th{ padding-left:28px !important; color:var(--text-muted, var(--muted)); font-size:.8125rem; }
+.dm-sub-row td{ font-size:.8125rem; }
+.dm-tbl tr[data-nav]{ cursor:pointer; } .dm-tbl tr[data-nav]:hover{ background:var(--surface2); }
+.dm-tbl tr[data-nav]:focus-visible{ outline:2px solid var(--accent-text); outline-offset:-2px; }
+.dm-tbl tbody tr:last-child td, .dm-tbl tbody tr:last-child th{ padding-bottom:12px; }
+.dm-side{ border-left:1px solid var(--border); padding:12px 16px; display:flex; flex-direction:column; gap:18px; }
+.dm-bh{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:.8125rem; color:var(--text-muted, var(--muted)); margin-bottom:7px; }
+.dm-bh b{ font-family:var(--display); font-size:1.125rem; color:var(--text); font-variant-numeric:tabular-nums; } .dm-bh b.fin-pos{ color:var(--ok); }
+.dm-stack{ display:flex; height:9px; background:var(--surface3); overflow:hidden; gap:2px; }
+.dm-stack i{ display:block; height:100%; } .dm-stack i.ok{ background:var(--ok); } .dm-stack i.wait{ background:var(--text-muted, #8b8f98); opacity:.55; } .dm-stack i.late{ background:var(--bad); } .dm-stack i.cost{ background:var(--signal); }
+.dm-keys{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:7px; font-size:.75rem; color:var(--text-muted, var(--muted)); }
+.dm-keys i{ display:inline-block; width:8px; height:8px; margin-right:5px; vertical-align:0; } .dm-keys i.ok{ background:var(--ok); } .dm-keys i.wait{ background:var(--text-muted, #8b8f98); opacity:.55; } .dm-keys i.late{ background:var(--bad); }
+.dm-note{ font-size:.75rem; color:var(--text-muted, var(--muted)); margin-top:7px; }
+.dm-next{ display:grid; grid-template-columns:1fr auto auto; gap:10px; font-size:.8125rem; padding:3px 0; } .dm-when{ color:var(--text-muted, var(--muted)); } .dm-next b{ font-variant-numeric:tabular-nums; }
+@media (max-width:1100px){ .dm-body{ grid-template-columns:1fr; } .dm-side{ border-left:0; border-top:1px solid var(--border); } }
+.dash-run-tile .kpi-value{ color:var(--signal-text); }
+.dash-run-tile .kpi-delta{ white-space:normal; overflow:visible; text-overflow:clip; }
 
 /* calmer surfaces and controls */
 /* button weight follows importance: solid = the main action, outlined blue = the usual next step,
@@ -2060,7 +2170,7 @@ div.list-more{ grid-column:1/-1; }
       <div><div class="page-title">Accounting</div><div class="page-sub">Billing, costs and how the month is tracking</div></div>
       <div class="page-actions"></div>
     </div>
-    <div class="page-body"><div class="hub-grid"><button class="hub-tile" data-go="quotes"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></span><span class="hub-txt"><span class="hub-name">Quotes</span><span class="hub-desc">Price up work before it’s booked</span></span><span class="hub-stat" id="hubst-quotes"></span></button><button class="hub-tile" data-go="invoices"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="hub-txt"><span class="hub-name">Invoices</span><span class="hub-desc">Bill customers and track payments</span></span><span class="hub-stat" id="hubst-invoices"></span></button><button class="hub-tile" data-go="expenses"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M3 11h18M7 15h4"/><path d="M7 7V5h10v2"/></svg></span><span class="hub-txt"><span class="hub-name">Expenses</span><span class="hub-desc">Parts costs, sublet and other spend</span></span><span class="hub-stat" id="hubst-expenses"></span></button><button class="hub-tile" data-go="financials"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span class="hub-txt"><span class="hub-name">Financials</span><span class="hub-desc">Revenue, margin and trends</span></span><span class="hub-stat" id="hubst-financials"></span></button><button class="hub-tile" data-go="closedwo"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></span><span class="hub-txt"><span class="hub-name">Closed Work Orders</span><span class="hub-desc">Finished jobs by date</span></span><span class="hub-stat" id="hubst-closedwo"></span></button></div></div>
+    <div class="page-body"><div class="hub-grid"><button class="hub-tile" data-go="quotes"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></span><span class="hub-txt"><span class="hub-name">Quotes</span><span class="hub-desc">Price up work before it’s booked</span></span><span class="hub-stat" id="hubst-quotes"></span></button><button class="hub-tile" data-go="invoices"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="hub-txt"><span class="hub-name">Invoices</span><span class="hub-desc">Bill customers and track payments</span></span><span class="hub-stat" id="hubst-invoices"></span></button><button class="hub-tile" data-go="expenses"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M3 11h18M7 15h4"/><path d="M7 7V5h10v2"/></svg></span><span class="hub-txt"><span class="hub-name">Expenses</span><span class="hub-desc">Parts costs, sublet and other spend</span></span><span class="hub-stat" id="hubst-expenses"></span></button><button class="hub-tile" data-go="recurring"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="hub-txt"><span class="hub-name">Recurring expenses</span><span class="hub-desc">Rent, wages, power bills and subscriptions</span></span><span class="hub-stat" id="hubst-recurring"></span></button><button class="hub-tile" data-go="financials"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span class="hub-txt"><span class="hub-name">Financials</span><span class="hub-desc">Revenue, margin and trends</span></span><span class="hub-stat" id="hubst-financials"></span></button><button class="hub-tile" data-go="closedwo"><span class="hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></span><span class="hub-txt"><span class="hub-name">Closed Work Orders</span><span class="hub-desc">Finished jobs by date</span></span><span class="hub-stat" id="hubst-closedwo"></span></button></div></div>
   </div>
 
   <div class="page" id="page-hub-people">
@@ -2095,8 +2205,13 @@ div.list-more{ grid-column:1/-1; }
       <div class="kpi-grid">
         <div class="kpi-tile blue"><div class="kpi-label">Jobs open today</div><div class="kpi-value" id="dash-kpi-open">0</div><div class="kpi-delta" id="dash-kpi-open-d"></div></div>
         <div class="kpi-tile green"><div class="kpi-label">Workshop load today</div><div class="kpi-value" id="dash-kpi-load">0%</div><div class="kpi-delta" id="dash-kpi-load-d"></div></div>
-        <div class="kpi-tile orange"><div class="kpi-label">Labour invoiced this month</div><div class="kpi-value" id="dash-kpi-rev">$0</div><div class="kpi-delta" id="dash-kpi-rev-d"></div></div>
         <div class="kpi-tile red"><div class="kpi-label">Vehicles on hold</div><div class="kpi-value" id="dash-kpi-hold">0</div><div class="kpi-delta" id="dash-kpi-hold-d"></div></div>
+      </div>
+      <div class="kpi-grid dash-money">
+        <div class="kpi-tile orange"><div class="kpi-label">Labour invoiced this month</div><div class="kpi-value" id="dash-kpi-rev">$0</div><div class="kpi-delta" id="dash-kpi-rev-d"></div></div>
+        <div class="kpi-tile kpi-link" data-nav="invoices" role="link" tabindex="0" title="Open Invoices"><div class="kpi-label">Invoices paid this month</div><div class="kpi-value" id="dash-kpi-paid">$0</div><div class="kpi-delta" id="dash-kpi-paid-d"></div></div>
+        <div class="kpi-tile kpi-link" data-nav="invoices" role="link" tabindex="0" title="Open Invoices"><div class="kpi-label">Receivables</div><div class="kpi-value" id="dash-kpi-ar">$0</div><div class="kpi-delta" id="dash-kpi-ar-d"></div></div>
+        <div class="kpi-tile dash-run-tile kpi-link" id="dash-kpi-run-tile" hidden data-nav="recurring" role="link" tabindex="0" title="Open Recurring expenses"><div class="kpi-label">Running costs this month</div><div class="kpi-value" id="dash-kpi-run">$0</div><div class="kpi-delta" id="dash-kpi-run-d"></div></div>
       </div>
       <div class="dash-grid">
         <div class="panel">
@@ -2107,9 +2222,15 @@ div.list-more{ grid-column:1/-1; }
           <div class="panel-head"><div class="panel-title">Technician load</div><div class="panel-link" data-nav="technicians">Technicians</div></div>
           <div class="panel-body" id="dash-techs"></div>
         </div>
-        <div class="panel">
-          <div class="panel-head"><div class="panel-title">Recent activity</div><div class="panel-link" data-nav="invoices">Invoices</div></div>
-          <div class="panel-body" id="dash-activity"></div>
+        <div class="dash-col">
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title">Recent activity</div><div class="panel-link" data-nav="invoices">Invoices</div></div>
+            <div class="panel-body" id="dash-activity"></div>
+          </div>
+          <div class="panel" id="dash-costs-panel" hidden>
+            <div class="panel-head"><div class="panel-title">Running costs</div><div class="panel-link" data-nav="recurring">Recurring expenses</div></div>
+            <div class="panel-body" id="dash-costs"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -2857,20 +2978,60 @@ div.list-more{ grid-column:1/-1; }
       <div class="page-actions"><button class="btn quiet" id="fin-export">Export CSV</button></div>
     </div>
     <div class="page-body">
-      <div class="kpi-grid">
-        <div class="kpi-tile blue"><div class="kpi-label">Revenue this month (ex GST)</div><div class="kpi-value" id="fin-rev">$0</div><div class="kpi-delta" id="fin-rev-d"></div></div>
-        <div class="kpi-tile green"><div class="kpi-label">Labour</div><div class="kpi-value" id="fin-lab">$0</div><div class="kpi-delta" id="fin-lab-d"></div></div>
-        <div class="kpi-tile orange"><div class="kpi-label">Parts &amp; other</div><div class="kpi-value" id="fin-parts">$0</div><div class="kpi-delta" id="fin-parts-d"></div></div>
-        <div class="kpi-tile red"><div class="kpi-label">Gross margin</div><div class="kpi-value" id="fin-gp">—</div><div class="kpi-delta" id="fin-gp-d"></div></div>
+      <div class="panel fin-money" id="fin-money">
+        <div class="panel-head"><div><div class="panel-title" id="dm-title">This month at a glance</div><div class="dm-sub" id="dm-sub"></div></div></div>
+        <div class="dm-body">
+          <table class="dm-tbl" aria-describedby="dm-sub"><thead><tr><th scope="col"></th><th scope="col" id="dm-h-cur">This month</th><th scope="col" id="dm-h-prev">Last month</th><th scope="col">Change</th></tr></thead><tbody id="dm-rows"></tbody></table>
+          <div class="dm-side" id="dm-side"></div>
+        </div>
       </div>
       <div class="dash-grid" style="grid-template-columns: 1.1fr 1fr;">
         <div class="panel">
-          <div class="panel-head"><div class="panel-title">Revenue — last 6 months</div></div>
+          <div class="panel-head"><div class="panel-title" id="fin-trend-title">Revenue — last 6 months</div></div>
           <div class="panel-body" id="fin-trend-list"></div>
         </div>
         <div class="panel">
           <div class="panel-head"><div class="panel-title">Top services this month</div></div>
           <div class="panel-body" id="fin-svc-list"></div>
+        </div>
+      </div>
+      <div class="panel fin-ar-panel">
+        <div class="panel-head"><div class="panel-title">Receivables — unpaid invoices</div><div class="panel-link" data-go="invoices">Invoices</div></div>
+        <div class="panel-body" id="fin-ar-list"></div>
+      </div>
+      <div class="panel fin-mgr fin-run-panel" hidden>
+        <div class="panel-head"><div class="panel-title">Running costs this month by category</div><div class="panel-link" data-go="recurring">Recurring expenses</div></div>
+        <div class="panel-body" id="fin-run-list"></div>
+      </div>
+      <div class="panel fin-gp-panel">
+        <div class="panel-head"><div class="panel-title">Total gross profit</div></div>
+        <div class="panel-body" id="fin-gp-total"></div>
+      </div>
+    </div>
+  </div>
+  <div class="page" id="page-recurring">
+    <div class="page-header">
+      <div><div class="page-title">Recurring expenses</div><div class="page-sub" id="rec-sum"></div></div>
+      <div class="page-actions"><button class="btn primary" id="rec-add-btn" type="button">+ Add recurring expense</button></div>
+    </div>
+    <div class="page-body">
+      <div class="rec-blocked" id="rec-blocked" hidden>Only the Service Manager can see and change recurring expenses.</div>
+      <div class="panel rec-panel" id="rec-panel">
+        <div class="panel-body">
+          <form class="rec-form" id="rec-form" hidden novalidate>
+            <div class="rec-form-grid">
+              <div><label class="m-label" for="rec-name">Name</label><input class="m-input" id="rec-name" maxlength="80" placeholder="e.g. Workshop rent" autocomplete="off"></div>
+              <div><label class="m-label" for="rec-cat">Category</label><select class="m-select" id="rec-cat"></select></div>
+              <div><label class="m-label" for="rec-amt">Amount charged ($)</label><input class="m-input" id="rec-amt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+              <div><label class="m-label" for="rec-freq">How often</label><select class="m-select" id="rec-freq"><option value="weekly">Weekly</option><option value="fortnightly">Fortnightly</option><option value="monthly" selected>Monthly</option><option value="quarterly">Quarterly</option><option value="yearly">Yearly</option></select></div>
+              <div><label class="m-label" for="rec-start">Next charge date</label><input class="m-input" id="rec-start" type="date"></div>
+              <div><label class="m-label" for="rec-since">Date started <span class="rec-opt">(optional)</span></label><input class="m-input" id="rec-since" type="date" aria-describedby="rec-since-hint"></div>
+            </div>
+            <div class="rec-hint" id="rec-since-hint">If this bill started before now, enter when it started and earlier months\u2019 financials will include it.</div>
+            <div class="rec-err" id="rec-err" role="alert"></div>
+            <div class="m-row xero-actions"><button class="btn primary" type="submit" id="rec-save">Save</button> <button class="btn" type="button" id="rec-cancel">Cancel</button></div>
+          </form>
+          <div id="rec-list"></div>
         </div>
       </div>
     </div>
@@ -3688,11 +3849,12 @@ var CAL = (function() {
     var parts=aggregatePartsForDay(wos);
     // Each technician's hours on this day (what the old Today page was used for)
     var techList=(typeof STAFF!=='undefined'&&STAFF.technicians)?STAFF.technicians().filter(function(t){ return t&&t.name&&t.onShift; }):[];
+    var hrScaleD=Math.max(8, techList.reduce(function(m,t){ return Math.max(m, parseFloat(t.hours)||0); },0));
     var techHtml=techList.map(function(t){
       var off=(t.daysOff||[]).indexOf(ds)>=0, capT=off?0:(parseFloat(t.hours)||0), mine=wos.filter(function(w){ return w.tech===t.name; });
       var b=mine.reduce(function(a,w){ return a+hoursOn(w,ds); },0), done=mine.filter(function(w){ return w.status==='done'||w.status==='closed'; }).length, pct=capT>0?Math.round(b/capT*100):0;
       return '<div class="day-tech"><div class="day-tech-top"><span>'+escH(t.name)+'</span><span>'+(off?'Day off':(Math.round(b*10)/10)+' / '+capT+'h')+'</span></div>'+
-        (off?'':'<div class="dash-bar"><i class="'+(pct>110?'bad':pct>90?'warn':'')+'" style="width:'+Math.min(100,pct)+'%"></i></div>')+
+        (off?'':'<div class="dash-bar" style="--seg:'+(capT>0?(100/capT).toFixed(3):5)+'%;width:'+(capT/hrScaleD*100).toFixed(2)+'%" role="img" aria-label="'+(Math.round(b*10)/10)+' of '+capT+' hours booked"><i class="'+(pct>110?'bad':pct>90?'warn':'')+'" style="width:'+Math.min(100,capT>0?b/capT*100:0).toFixed(2)+'%"></i></div>')+
         (mine.length?'<div class="day-tech-sub">'+mine.length+' car'+(mine.length===1?'':'s')+(done?' \u00b7 '+done+' done':'')+'</div>':'')+'</div>';
     }).join('');
     var unassigned=wos.filter(function(w){ return !w.tech||w.tech==='Unassigned'; });
@@ -6816,6 +6978,117 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
   // ════════════════════════════════════════════════════════════
   // FIN — Financials dashboard
   // ════════════════════════════════════════════════════════════
+  // ════════════════════════════════════════════════════════════
+  // RECUR — recurring expenses (rent, wages, power, subscriptions…), Financials → Recurring expenses.
+  // Shown on the dashboard as "Running costs this month". Service Manager only. Storage: wsc_recurring_v1
+  // [{id, name, cat, amount (as charged), freq, start (next/first charge date), active}]
+  // ════════════════════════════════════════════════════════════
+  var RECUR = (function(){
+    var KEY='wsc_recurring_v1', list=[], editing=null, listeners=[];
+    var CATS=[['rent','Rent'],['wages','Wages & super'],['power','Power & utilities'],['subs','Subscriptions & software'],['insurance','Insurance'],['phone','Phone & internet'],['finance','Loans & finance'],['equipment','Equipment & leases'],['vehicles','Vehicles & fuel'],['other','Other']];
+    var FREQ={weekly:{lbl:'Weekly', days:7, perMonth:52/12}, fortnightly:{lbl:'Fortnightly', days:14, perMonth:26/12}, monthly:{lbl:'Monthly', months:1, perMonth:1}, quarterly:{lbl:'Quarterly', months:3, perMonth:1/3}, yearly:{lbl:'Yearly', months:12, perMonth:1/12}};
+    function g(id){ return document.getElementById(id); }
+    function catName(c){ for(var i=0;i<CATS.length;i++) if(CATS[i][0]===c) return CATS[i][1]; return 'Other'; }
+    function money(n, cents){ n=Number(n)||0; return '$'+n.toLocaleString('en-AU',{minimumFractionDigits:cents?2:0, maximumFractionDigits:cents?2:0}); }
+    function load(){ try{ var v=JSON.parse(localStorage.getItem(KEY)||'[]'); list=Array.isArray(v)?v.filter(function(x){ return x&&x.id; }):[]; }catch(e){ list=[]; } }
+    function save(){ try{ localStorage.setItem(KEY, JSON.stringify(list)); }catch(e){} if(typeof FIN!=='undefined'&&FIN.render) try{ FIN.render(); }catch(e){} listeners.forEach(function(fn){ try{ fn(); }catch(e){} }); }
+    function canSee(){ return typeof ROLE!=='undefined' && ROLE.isManager && ROLE.isManager(); }
+    function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+    function parse(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||'')); return m?new Date(+m[1], +m[2]-1, +m[3]):null; }
+    function addMonths(d, n){ var day=d.getDate(), x=new Date(d.getFullYear(), d.getMonth()+n, 1); var last=new Date(x.getFullYear(), x.getMonth()+1, 0).getDate(); x.setDate(Math.min(day, last)); return x; }
+    // every charge date of one item between two dates (inclusive)
+    // Every charge date of one item between two dates (inclusive). The schedule is anchored on the item's
+    // charge date (start) and runs both ways: back as far as the date it started (since), and on from there.
+    function charges(it, from, to){
+      var out=[], f=FREQ[it.freq]||FREQ.monthly, s0=parse(it.start); if(!s0 || it.active===false) return out;
+      var since=parse(it.since); var lo=(since && since<s0)?since:s0; if(from<lo) from=lo; if(from>to) return out;
+      if(f.days){ var p=f.days, k=Math.ceil(Math.round((from-s0)/864e5)/p);
+        for(var guard=0; guard<400; guard++, k++){ var d=new Date(s0.getFullYear(), s0.getMonth(), s0.getDate()+k*p); if(d>to) break; if(d>=from) out.push(d); } }
+      else { var m0=(from.getFullYear()-s0.getFullYear())*12+(from.getMonth()-s0.getMonth()), k2=Math.floor(m0/f.months)*f.months-f.months;
+        for(var gd=0; gd<60; gd++, k2+=f.months){ var d2=addMonths(s0, k2); if(d2>to) break; if(d2>=from) out.push(d2); } }
+      return out;
+    }
+    // Totals for one calendar month (any month, past or future): all charges that fall in it.
+    function monthTotal(y, mIdx){
+      var a=new Date(y, mIdx, 1), b=new Date(y, mIdx+1, 0), total=0, byCat={};
+      list.forEach(function(it){ var n=charges(it, a, b).length; if(n){ var v=n*(Number(it.amount)||0); total+=v; byCat[it.cat]=(byCat[it.cat]||0)+v; } });
+      return {total:total, byCat:byCat};
+    }
+    function perMonth(it){ return it.active===false?0:(Number(it.amount)||0)*((FREQ[it.freq]||FREQ.monthly).perMonth); }
+    function nextCharge(it, today){ var c=charges(it, today, new Date(today.getFullYear()+2, today.getMonth(), today.getDate())); return c[0]||null; }
+    // this calendar month: total of actual charges, what's been charged so far, and what's coming up
+    function month(today){
+      today=today||new Date(); today=new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      var a=new Date(today.getFullYear(), today.getMonth(), 1), b=new Date(today.getFullYear(), today.getMonth()+1, 0), total=0, sofar=0, upcoming=[];
+      list.forEach(function(it){ charges(it, a, b).forEach(function(d){ var amt=Number(it.amount)||0; total+=amt; if(d<=today) sofar+=amt; else upcoming.push({it:it, d:d, amt:amt}); }); });
+      upcoming.sort(function(x,y){ return x.d-y.d; });
+      return {total:total, sofar:sofar, upcoming:upcoming, perMonth:list.reduce(function(s2,it){ return s2+perMonth(it); },0)};
+    }
+    function render(){
+      var panel=g('rec-panel'); if(!panel) return; var ok=canSee(); panel.hidden=!ok; var bl=g('rec-blocked'); if(bl) bl.hidden=ok; var ab=g('rec-add-btn'); if(ab && !ok) ab.hidden=true; if(!ok){ var sm=g('rec-sum'); if(sm) sm.textContent=''; return; }
+      if(ab && g('rec-form').hidden) ab.hidden=false;
+      var today=new Date(); today.setHours(0,0,0,0);
+      var pm=list.reduce(function(s2,it){ return s2+perMonth(it); },0), m=month(today);
+      var billed=(typeof FIN!=='undefined'&&FIN.monthStats)?FIN.monthStats(today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')).rev:0;
+      g('rec-sum').innerHTML=list.length?('About <b>'+money(pm)+'</b> a month \u00b7 '+money(pm*12/52)+' a week \u00b7 this month: billed '+money(billed)+' (ex GST) \u2212 running costs '+money(m.total)+' = <b class="'+(billed-m.total>=0?'rec-pos':'rec-neg')+'">'+(billed-m.total<0?'\u2212':'')+money(Math.abs(billed-m.total))+'</b>'):'Rent, wages, power, subscriptions and other regular costs.';
+      var box=g('rec-list');
+      if(!list.length){ box.innerHTML='<div class="empty-state" style="padding:26px 16px;text-align:center">No recurring expenses yet. Add rent, wages, power bills and subscriptions to see your monthly running costs here and on the dashboard.</div>'; return; }
+      var rows=list.slice().sort(function(x,y){ return (x.active===false)-(y.active===false) || perMonth(y)-perMonth(x); }).map(function(it){
+        var f=FREQ[it.freq]||FREQ.monthly, nx=nextCharge(it, today), off=it.active===false;
+        return '<tr class="'+(off?'rec-off':'')+'"><td class="td-primary">'+escH(it.name)+'</td><td>'+escH(catName(it.cat))+'</td><td class="rec-num">'+money(it.amount,true)+'</td><td>'+f.lbl+'</td><td class="rec-num">'+(off?'\u2014':money(perMonth(it)))+'</td>'+
+          '<td>'+(off?'Paused':(nx?nx.toLocaleDateString('en-AU',{weekday:'short', day:'numeric', month:'short'}):'\u2014'))+(it.since&&parse(it.since)?'<span class="rec-since">Since '+parse(it.since).toLocaleDateString('en-AU',{day:'numeric', month:'short', year:'numeric'})+'</span>':'')+'</td>'+
+          '<td class="rec-act"><button class="co-btn" data-rec-edit="'+escH(it.id)+'">Edit</button><button class="co-btn" data-rec-pause="'+escH(it.id)+'">'+(off?'Resume':'Pause')+'</button><button class="co-btn co-btn-danger" data-rec-del="'+escH(it.id)+'">Delete</button></td></tr>';
+      }).join('');
+      var byCat={}; list.forEach(function(it){ var v=perMonth(it); if(v>0) byCat[it.cat]=(byCat[it.cat]||0)+v; });
+      var cats=Object.keys(byCat).sort(function(x,y){ return byCat[y]-byCat[x]; }), max=Math.max.apply(null, cats.map(function(c){ return byCat[c]; }).concat([1]));
+      box.innerHTML='<table class="data-table rec-table"><thead><tr><th>Name</th><th>Category</th><th class="rec-num">Amount</th><th>How often</th><th class="rec-num">Per month</th><th>Next charge</th><th></th></tr></thead><tbody>'+rows+'</tbody>'+
+        '</table><div class="rec-total"><span>Total</span><b>'+money(pm)+' a month</b><span>'+money(pm*12/52)+' a week \u00b7 '+money(pm*12)+' a year</span></div>'+
+        (cats.length?'<div class="rec-cats"><div class="rec-cats-h">Per month by category</div>'+cats.map(function(c){ return '<div class="trend-row"><span class="trend-lbl" style="width:170px">'+escH(catName(c))+'</span><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(byCat[c]/max*100)+'%"></span></span><span class="trend-val">'+money(byCat[c])+'</span></div>'; }).join('')+'</div>':'');
+    }
+    function openForm(it){
+      if(!canSee()) return;
+      editing=it?it.id:null; var f=g('rec-form'); f.hidden=false; g('rec-add-btn').hidden=true; g('rec-err').textContent='';
+      g('rec-name').value=it?it.name:''; g('rec-cat').value=it?it.cat:'rent'; g('rec-amt').value=it?it.amount:''; g('rec-freq').value=it?it.freq:'monthly';
+      var t=new Date(); g('rec-start').value=it?(it.start||ymd(t)):ymd(t); g('rec-since').value=it&&it.since?it.since:''; g('rec-save').textContent=it?'Save changes':'Add expense'; g('rec-name').focus();
+    }
+    function closeForm(){ var f=g('rec-form'); if(f) f.hidden=true; var b=g('rec-add-btn'); if(b){ b.hidden=false; } editing=null; }
+    function submit(e){
+      if(e) e.preventDefault(); if(!canSee()) return;
+      var name=g('rec-name').value.trim(), amt=parseFloat(g('rec-amt').value), start=g('rec-start').value, err=g('rec-err');
+      if(!name){ err.textContent='Give it a name, e.g. Workshop rent.'; g('rec-name').focus(); return; }
+      if(!(amt>0)){ err.textContent='Enter the amount that\u2019s charged each time.'; g('rec-amt').focus(); return; }
+      if(!parse(start)){ err.textContent='Choose the date it\u2019s next charged.'; g('rec-start').focus(); return; }
+      var since=g('rec-since').value;
+      if(since && !parse(since)){ err.textContent='That start date isn\u2019t a valid date.'; g('rec-since').focus(); return; }
+      if(since && since>start){ err.textContent='The date it started can\u2019t be after the next charge date.'; g('rec-since').focus(); return; }
+      var rec={name:name.slice(0,80), cat:g('rec-cat').value, amount:Math.round(amt*100)/100, freq:g('rec-freq').value, start:start, since:since||''};
+      if(editing){ var it=list.filter(function(x){ return x.id===editing; })[0]; if(it) Object.assign(it, rec); }
+      else list.push(Object.assign({id:'rec-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), active:true}, rec));
+      save(); closeForm(); render();
+    }
+    function init(){
+      load();
+      var cat=g('rec-cat'); if(cat) cat.innerHTML=CATS.map(function(c){ return '<option value="'+c[0]+'">'+escH(c[1])+'</option>'; }).join('');
+      var add=g('rec-add-btn'); if(add) add.addEventListener('click', function(){ openForm(null); });
+      var form=g('rec-form'); if(form) form.addEventListener('submit', submit);
+      var cn=g('rec-cancel'); if(cn) cn.addEventListener('click', function(){ closeForm(); if(add) add.focus(); });
+      if(form) form.addEventListener('keydown', function(e){ if(e.key==='Escape'){ e.preventDefault(); closeForm(); if(add) add.focus(); } });
+      var box=g('rec-list'); if(box) box.addEventListener('click', function(e){
+        var b=e.target.closest('button'); if(!b||!canSee()) return;
+        var id=b.getAttribute('data-rec-edit')||b.getAttribute('data-rec-pause')||b.getAttribute('data-rec-del'), it=list.filter(function(x){ return x.id===id; })[0]; if(!it) return;
+        if(b.hasAttribute('data-rec-edit')) openForm(it);
+        else if(b.hasAttribute('data-rec-pause')){ it.active=(it.active===false); save(); render(); }
+        else wscAsk('Delete the recurring expense \u201c'+it.name+'\u201d?',{ok:'Delete', danger:true}).then(function(ok){ if(!ok) return; list=list.filter(function(x){ return x!==it; }); save(); render(); });
+      });
+      document.addEventListener('wsc-role', function(){ closeForm(); render(); });
+      var pg=g('page-recurring'), was=false;
+      if(pg && window.MutationObserver) new MutationObserver(function(){ var a=pg.classList.contains('active'); if(a&&!was) render(); was=a; }).observe(pg,{attributes:true, attributeFilter:['class']});
+      render();
+    }
+    return { init:init, render:render, month:month, monthTotal:monthTotal, catName:catName, list:function(){ return list.slice(); }, canSee:canSee, onChange:function(fn){ listeners.push(fn); }, categories:function(){ return CATS.slice(); }, _charges:charges };
+  })();
+  window.RECUR = RECUR;
+
   var FIN = (function(){
     // Monthly figures from billed invoices (ex GST) and recorded parts costs.
     function g(id){ return document.getElementById(id); }
@@ -6831,17 +7104,115 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
     }
     function delta(cur, prev){ if(!(prev>0)) return ''; var d=Math.round((cur-prev)/prev*1000)/10; return '<span class="'+(d>=0?'up':'dn')+'">'+(d>=0?'+':'')+d+'%</span> vs last month'; }
     function set(id,h){ var el=g(id); if(el) el.innerHTML=h; }
+    // The month's money as one statement: earned (ex GST) -> less running costs -> net; then cash (inc GST).
+    function renderMoney(now){
+      var box=g('dm-rows'); if(!box || typeof INVOICE==='undefined') return; var setHtml=set, setT=function(id,v){ var el=g(id); if(el) el.textContent=v; };
+      var M=function(n){ n=Math.round(Number(n)||0); return (n<0?'\u2212':'')+'$'+Math.abs(n).toLocaleString('en-AU'); };
+      var y=now.getFullYear(), mi=now.getMonth(), pd=new Date(y, mi-1, 1), key=function(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); };
+      var lastDayPrev=new Date(y, mi, 0), dim=new Date(y, mi+1, 0).getDate();
+      var a=monthStats(key(now)), b=monthStats(key(pd));
+      var mgr=typeof RECUR!=='undefined' && RECUR.canSee() && RECUR.list().length>0;
+      var rc=mgr?RECUR.monthTotal(y, mi).total:0, rcP=mgr?RECUR.monthTotal(pd.getFullYear(), pd.getMonth()).total:0;
+      var pi=INVOICE.paidIn(y, mi), piP=INVOICE.paidIn(pd.getFullYear(), pd.getMonth());
+      var ow=INVOICE.owedAt(now), owP=INVOICE.owedAt(lastDayPrev);
+      var mName=now.toLocaleDateString('en-AU',{month:'long'}), pName=pd.toLocaleDateString('en-AU',{month:'long'});
+      setT('dm-title', mName+' at a glance'); setT('dm-sub', 'Month to date, day '+now.getDate()+' of '+dim+' \u00b7 '+pName+' in full');
+      setT('dm-h-cur', mName+' so far'); setT('dm-h-prev', pName);
+      // good: +1 means up is good, -1 means up is bad, 0 neutral
+      var chg=function(c,p,good){ var d=Math.round(c)-Math.round(p); if(!d) return '<td class="dm-chg">\u2014</td>'; var cls=good===0?'':((d>0)===(good>0)?'fin-pos':'fin-neg'); return '<td class="dm-chg '+cls+'">'+(d>0?'+':'\u2212')+'$'+Math.abs(d).toLocaleString('en-AU')+'</td>'; };
+      var row=function(lbl,c,p,o){ o=o||{}; return '<tr class="'+(o.cls||'')+'"'+(o.title?' title="'+o.title+'"':'')+(o.nav?' data-go="'+o.nav+'" tabindex="0" role="link"':'')+'><th scope="row">'+lbl+'</th><td class="'+(o.valCls||'')+'">'+(o.minus&&c?'\u2212'+M(c):M(c))+'</td><td>'+(o.minus&&p?'\u2212'+M(p):M(p))+'</td>'+(o.minus?chg(-c,-p,1):chg(c,p,o.good==null?1:o.good))+'</tr>'; };
+      var sec=function(t){ return '<tr class="dm-sec"><th colspan="4" scope="colgroup">'+t+'</th></tr>'; };
+      var hasExp=a.cost>0||b.cost>0, gp=a.rev-a.cost, gpP=b.rev-b.cost, net=gp-rc, netP=gpP-rcP;
+      var mg=function(r,c){ return r>0?' <span class="dm-pct">'+Math.round((r-c)/r*100)+'% margin</span>':''; };
+      var h=sec('Earned \u00b7 ex GST')
+        +row('Labour invoiced', a.lab, b.lab, {cls:'dm-item'})
+        +row('Parts &amp; other invoiced', a.parts, b.parts, {cls:'dm-item'})
+        +row('Revenue billed', a.rev, b.rev, {cls:'dm-sum'});
+      if(hasExp) h+=row('Expenses recorded', a.cost, b.cost, {cls:'dm-item', minus:true, nav:'expenses', title:'Parts costs, sublet and other spend from Expenses'})
+        +row('Gross profit'+mg(a.rev,a.cost), gp, gpP, {cls:'dm-sum'});
+      if(mgr) h+=row('Running costs', rc, rcP, {cls:'dm-item', minus:true, nav:'recurring'})
+        +row(hasExp?'Net after all costs':'Net after running costs', net, netP, {cls:'dm-total', valCls:net<0?'fin-neg':'fin-pos'});
+      h+=sec('Cash \u00b7 inc GST')
+        +row('Payments received', pi.total, piP.total, {cls:'dm-item', nav:'invoices'})
+        +row('Still owed (receivables)', ow.total, owP.total, {cls:'dm-sum', good:-1, nav:'invoices'})
+        +row('of which overdue', ow.overdue, owP.overdue, {cls:'dm-sub-row', good:-1, valCls:ow.overdue>0?'fin-neg':''})
+        +row('carried from earlier months', ow.carried, owP.carried, {cls:'dm-sub-row', good:-1});
+      box.innerHTML=h;
+      // side: how this month's invoices stand, and (manager) costs cover + what's coming
+      var today=localYmd(now), paidAmt=0, waitAmt=0, lateAmt=0;
+      INVOICE.list().forEach(function(iv){ if(iv.status==='draft' || String(iv.date||'').slice(0,7)!==key(now)) return; var t=Number(iv.total)||0; if(iv.status==='paid') paidAmt+=t; else if(ow.list.some(function(r){ return r.id===iv.id && r.late; })) lateAmt+=t; else waitAmt+=t; });
+      var billedInc=paidAmt+waitAmt+lateAmt, pc=function(v){ return billedInc>0?(v/billedInc*100):0; };
+      var side='<div class="dm-block"><div class="dm-bh"><span>'+mName+'\u2019s invoices</span><b>'+M(billedInc)+'</b></div>'
+        +(billedInc>0?'<div class="dm-stack" role="img" aria-label="'+M(paidAmt)+' paid, '+M(waitAmt)+' awaiting payment, '+M(lateAmt)+' overdue"><i class="ok" style="width:'+pc(paidAmt)+'%"></i><i class="wait" style="width:'+pc(waitAmt)+'%"></i><i class="late" style="width:'+pc(lateAmt)+'%"></i></div>'
+          +'<div class="dm-keys"><span><i class="ok"></i>Paid '+M(paidAmt)+'</span><span><i class="wait"></i>Awaiting '+M(waitAmt)+'</span>'+(lateAmt?'<span><i class="late"></i>Overdue '+M(lateAmt)+'</span>':'')+'</div>'
+          :'<div class="dm-note">Nothing invoiced yet this month.</div>')+'</div>';
+      if(mgr){
+        var cover=rc>0?Math.round(a.rev/rc*100):0, m=RECUR.month(now), soon=m.upcoming.slice(0,3);
+        side+='<div class="dm-block"><div class="dm-bh"><span>Revenue covers running costs</span><b class="'+(cover>=100?'fin-pos':'')+'">'+cover+'%</b></div>'
+          +'<div class="dm-stack" role="img" aria-label="Revenue billed '+M(a.rev)+' of '+M(rc)+' running costs"><i class="'+(cover>=100?'ok':'cost')+'" style="width:'+Math.min(100,cover)+'%"></i></div>'
+          +'<div class="dm-note">'+(cover>=100?M(a.rev-rc)+' ahead of this month\u2019s running costs':M(rc-a.rev)+' more to bill to cover this month\u2019s running costs')+'</div></div>'
+          +(soon.length?'<div class="dm-block"><div class="dm-bh"><span>Running costs still to come</span><b>'+M(m.total-m.sofar)+'</b></div>'+soon.map(function(u){ return '<div class="dm-next"><span>'+escH(u.it.name)+'</span><span class="dm-when">'+u.d.toLocaleDateString('en-AU',{weekday:'short', day:'numeric', month:'short'})+'</span><b>'+M(u.amt)+'</b></div>'; }).join('')+'</div>':'');
+      }
+      setHtml('dm-side', side);
+    }
+    // Revenue billed (ex GST) less expenses recorded, between two dates inclusive (yyyy-mm-dd; null = no limit).
+    function gpBetween(from, to){
+      var inR=function(d){ d=String(d||'').slice(0,10); return !!d && (!from||d>=from) && (!to||d<=to); };
+      var rev=0, cost=0;
+      billed().forEach(function(iv){ if(inR(iv.date)) rev+=Number(iv.subtotal)||0; });
+      ((typeof EXPENSES!=='undefined'&&EXPENSES.list)?EXPENSES.list():[]).forEach(function(e){ if(inR(e.date)) cost+=Number(e.subtotal)||0; });
+      return {rev:rev, cost:cost, gp:rev-cost, margin:rev>0?Math.round((rev-cost)/rev*1000)/10:null};
+    }
+    function renderGpTotal(now){
+      var box=g('fin-gp-total'); if(!box) return;
+      var fyStartY=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1, today=localYmd(now);
+      var fy=gpBetween(fyStartY+'-07-01', today), lfy=gpBetween((fyStartY-1)+'-07-01', (fyStartY-1)+'-'+localYmd(now).slice(5)), all=gpBetween(null, today);
+      var M=function(n){ n=Math.round(Number(n)||0); return (n<0?'\u2212':'')+'$'+Math.abs(n).toLocaleString('en-AU'); };
+      var pct=function(m){ return m==null?'\u2014':m+'%'; };
+      var fyLbl='FY'+String(fyStartY+1).slice(-2)+' to date (1 Jul '+fyStartY+' \u2013 today)';
+      if(!(all.rev>0||all.cost>0)){ box.innerHTML='<div class="empty-state" style="padding:24px;text-align:center">Bill an invoice to see gross profit.</div>'; return; }
+      var cmp=(lfy.rev>0||lfy.cost>0)?'<div class="gpt-cmp">Same point last financial year: '+M(lfy.gp)+' at '+pct(lfy.margin)+' margin</div>':'';
+      box.innerHTML='<div class="gpt">'
+        +'<div class="gpt-main"><div class="gpt-lbl">'+fyLbl+'</div>'
+          +'<div class="gpt-figs"><div><div class="gpt-big '+(fy.gp<0?'fin-neg':'')+'">'+M(fy.gp)+'</div><div class="gpt-cap">Gross profit</div></div>'
+          +'<div><div class="gpt-big">'+pct(fy.margin)+'</div><div class="gpt-cap">Margin</div></div></div>'
+          +'<div class="gpt-bar" role="img" aria-label="Of '+M(fy.rev)+' revenue, '+M(fy.cost)+' went on expenses and '+M(fy.gp)+' is gross profit"><i class="gp" style="width:'+(fy.rev>0?Math.max(0,Math.min(100,fy.gp/fy.rev*100)):0)+'%"></i></div>'
+          +'<div class="gpt-sum">'+M(fy.rev)+' revenue billed (ex GST) \u2212 '+M(fy.cost)+' expenses recorded</div>'+cmp+'</div>'
+        +'<div class="gpt-all"><div class="gpt-lbl">All time</div><div class="gpt-row"><span>Revenue billed</span><b>'+M(all.rev)+'</b></div><div class="gpt-row"><span>Expenses recorded</span><b>\u2212'+M(all.cost)+'</b></div>'
+          +'<div class="gpt-row gpt-tot"><span>Gross profit</span><b class="'+(all.gp<0?'fin-neg':'')+'">'+M(all.gp)+'</b></div><div class="gpt-row"><span>Margin</span><b>'+pct(all.margin)+'</b></div></div>'
+        +'</div>';
+    }
     function render(){
       var now=new Date(), cur=ym(now), pd=new Date(now.getFullYear(), now.getMonth()-1, 1), prev=ym(pd);
       var a=monthStats(cur), b=monthStats(prev);
-      set('fin-rev', fmtMoney(a.rev)); set('fin-rev-d', delta(a.rev,b.rev) || (a.n+' invoice'+(a.n===1?'':'s')+' billed'));
-      set('fin-lab', fmtMoney(a.lab)); set('fin-lab-d', a.rev>0?Math.round(a.lab/a.rev*100)+'% of revenue':'—');
-      set('fin-parts', fmtMoney(a.parts)); set('fin-parts-d', a.rev>0?Math.round(a.parts/a.rev*100)+'% of revenue':'—');
-      var gp=(a.rev>0&&a.cost>0)?Math.round((a.rev-a.cost)/a.rev*1000)/10:null;
-      set('fin-gp', gp==null?'—':gp+'%'); set('fin-gp-d', gp!=null?fmtMoney(a.rev-a.cost)+' after recorded costs':(a.rev>0?'No costs recorded yet (Expenses)':'Bill an invoice to see margin'));
-      var trend=[]; for(var k=5;k>=0;k--){ var d=new Date(now.getFullYear(), now.getMonth()-k, 1); trend.push({lbl:d.toLocaleDateString('en-AU',{month:'short', year:'2-digit'}), val:monthStats(ym(d)).rev}); }
+      renderMoney(now); renderGpTotal(now);
+      // cash in and money owed (inc GST)
+      var ar=INVOICE.receivables(now);
+      var fd=function(d){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||''); if(!m) return '\u2014'; var o={day:'numeric', month:'short'}; if(+m[1]!==now.getFullYear()) o.year='numeric'; return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-AU',o); };
+      set('fin-ar-list', ar.n ? (ar.nCarried?'<div class="fin-ar-note">'+fmtMoney(ar.carried)+' carried over from earlier months ('+ar.nCarried+' invoice'+(ar.nCarried===1?'':'s')+') \u2014 unpaid invoices stay here until they\u2019re marked paid.</div>':'')+ar.list.slice(0,10).map(function(r){ return '<div class="fin-ar-row" data-inv="'+escH(r.id)+'" role="button" tabindex="0" title="Open invoice"><span class="fin-ar-num">INV-'+escH(String(r.num))+'</span><span class="fin-ar-cust">'+escH(r.customer||'\u2014')+'</span><span class="fin-ar-date">Sent '+fd(r.issued)+'</span>'
+          +(r.late?'<span class="fin-ar-late">'+r.daysLate+' day'+(r.daysLate===1?'':'s')+' overdue</span>':'<span class="fin-ar-date">Due '+fd(r.due)+'</span>')+'<span class="fin-ar-amt">'+fmtMoney(r.amount)+'</span></div>'; }).join('')
+          +(ar.n>10?'<div class="fin-ar-more">and '+(ar.n-10)+' more on the Invoices page</div>':'')
+        : '<div class="empty-state" style="padding:24px;text-align:center">No unpaid invoices.</div>');
+      // running costs (recurring expenses) — Service Manager only
+      var mgr=typeof RECUR!=='undefined' && RECUR.canSee(), hasRec=mgr && RECUR.list().length>0;
+      document.querySelectorAll('#page-financials .fin-mgr').forEach(function(el){ el.hidden=!hasRec; });
+      var run=hasRec?RECUR.monthTotal(now.getFullYear(), now.getMonth()):{total:0, byCat:{}};
+      if(hasRec){
+        var cats=Object.keys(run.byCat).sort(function(x,y){ return run.byCat[y]-run.byCat[x]; }), mx=Math.max.apply(null, cats.map(function(c){ return run.byCat[c]; }).concat([1]));
+        set('fin-run-list', cats.length?cats.map(function(c){ return '<div class="trend-row"><span class="trend-lbl" style="width:170px">'+escH(RECUR.catName(c))+'</span><span class="bar-track"><span class="bar-fill fin-cost-fill" style="width:'+Math.round(run.byCat[c]/mx*100)+'%"></span></span><span class="trend-val">'+fmtMoney(run.byCat[c])+'</span></div>'; }).join(''):'<div class="empty-state" style="padding:24px;text-align:center">No running costs charged this month.</div>');
+      }
+      var tt=g('fin-trend-title'); if(tt) tt.textContent=hasRec?'Revenue and costs \u2014 last 6 months':'Revenue \u2014 last 6 months';
+      var trend=[]; for(var k=5;k>=0;k--){ var d=new Date(now.getFullYear(), now.getMonth()-k, 1); var msd=monthStats(ym(d)); trend.push({lbl:d.toLocaleDateString('en-AU',{month:'short', year:'2-digit'}), val:msd.rev, cost:hasRec?RECUR.monthTotal(d.getFullYear(), d.getMonth()).total+msd.cost:0, exp:msd.cost}); }
+      var trendExp=trend.some(function(t){ return t.exp>0; });
+      if(hasRec){
+        var mxT=Math.max.apply(null, trend.map(function(t){ return Math.max(t.val, t.cost); }).concat([1]));
+        set('fin-trend-list', trend.some(function(t){ return t.val>0||t.cost>0; }) ? '<div class="fin-legend"><span class="fin-key fin-key-rev"></span>Revenue (ex GST) <span class="fin-key fin-key-cost"></span>'+(trendExp?'Running costs and expenses':'Running costs')+'</div>'+trend.map(function(t){ var n=t.val-t.cost;
+          return '<div class="fin-trow"><span class="trend-lbl">'+escH(t.lbl)+'</span><span class="fin-bars"><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(t.val/mxT*100)+'%"></span></span><span class="bar-track"><span class="bar-fill fin-cost-fill" style="width:'+Math.round(t.cost/mxT*100)+'%"></span></span></span>'+
+            '<span class="fin-tvals"><span>'+fmtMoney(t.val)+'</span><span class="fin-tcost">\u2212'+fmtMoney(t.cost)+'</span><b class="'+(n<0?'fin-neg':'fin-pos')+'">'+(n<0?'\u2212':'')+fmtMoney(Math.abs(n))+'</b></span></div>'; }).join('')
+          : '<div class="empty-state" style="padding:30px;text-align:center">No billed invoices or running costs yet.</div>');
+      }
       var maxT=Math.max.apply(null, trend.map(function(t){ return t.val; }).concat([1]));
-      set('fin-trend-list', trend.some(function(t){ return t.val>0; }) ? trend.map(function(t){ return '<div class="trend-row"><span class="trend-lbl">'+escH(t.lbl)+'</span><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(t.val/maxT*100)+'%;background:var(--accent)"></span></span><span class="trend-val">'+fmtMoney(t.val)+'</span></div>'; }).join('')
+      if(!hasRec) set('fin-trend-list', trend.some(function(t){ return t.val>0; }) ? trend.map(function(t){ return '<div class="trend-row"><span class="trend-lbl">'+escH(t.lbl)+'</span><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(t.val/maxT*100)+'%;background:var(--accent)"></span></span><span class="trend-val">'+fmtMoney(t.val)+'</span></div>'; }).join('')
         : '<div class="empty-state" style="padding:30px;text-align:center">No billed invoices yet.</div>');
       var svc={}; billed().forEach(function(iv){ if(String(iv.date||'').slice(0,7)!==cur) return; var w=(typeof CAL!=='undefined'&&CAL.getWO&&iv.woId)?CAL.getWO(iv.woId):null; var t=(w&&w.type)||'Other'; svc[t]=(svc[t]||0)+(Number(iv.subtotal)||0); });
       var list=Object.keys(svc).map(function(k){ return {lbl:k, val:svc[k]}; }).sort(function(x,y){ return y.val-x.val; }).slice(0,8), maxS=Math.max.apply(null, list.map(function(t){ return t.val; }).concat([1]));
@@ -6856,11 +7227,15 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
     }
     function init(){
       var b=g('fin-export'); if(b) b.addEventListener('click', exportCsv);
+      var dmr=g('dm-rows'); if(dmr) dmr.addEventListener('keydown', function(e){ var r=e.target.closest('tr[data-go]'); if(r && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); HUB.go(r.getAttribute('data-go')); } });
+      var al=g('fin-ar-list'); if(al){ var openRow=function(e){ var r=e.target.closest('.fin-ar-row'); if(r) INVOICE.view(r.getAttribute('data-inv')); };
+        al.addEventListener('click', openRow); al.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openRow(e); } }); }
+      document.addEventListener('wsc-role', function(){ var pg=g('page-financials'); if(pg && pg.classList.contains('active')) render(); });
       if(typeof CAL!=='undefined' && CAL.onChange) CAL.onChange(function(){ var pg=g('page-financials'); if(pg && pg.classList.contains('active')) render(); });
       var nav=document.querySelector('.nav-item[data-page="financials"]'); if(nav) nav.addEventListener('click', render);
       render();
     }
-    return {init:init, render:render};
+    return {init:init, render:render, monthStats:monthStats};
   })();
 
   // ════════════════════════════════════════════════════════════
@@ -7233,7 +7608,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
       if(activePage){ var pid = activePage.id.replace('page-',''); if(!canAccess(pid) && typeof window.navTo === 'function') window.navTo('dashboard'); }
     }
     function canAccess(pageId){
-      if(pageId==='team') return current==='manager';
+      if(pageId==='team' || pageId==='recurring') return current==='manager';
       if(current==='controller' && ['planner','performance','financials','expenses'].indexOf(pageId)>=0) return false;
       return true;
     }
@@ -7562,6 +7937,10 @@ var AI = (function() {
      q:['how do i make a quote','create a quote','send a quote','quote a customer','turn a quote into a work order','convert quote to job','how long is a quote valid','where are quotes'],
      keys:['quote','quotes','quoting','estimate','estimates','price','pricing','accepted','declined','convert','valid'],
      text:'**Quotes** (Accounting \u2192 Quotes)\n\u2022 **+ New Quote**: enter the customer and vehicle, then add each job with its labour hours and any parts (with the price the customer pays). Labour uses your hourly rate and totals include GST.\n\u2022 **Save & send** emails the quote as a PDF from your connected Gmail/Outlook, or opens it to print with an email in your mail app.\n\u2022 Mark a quote **Accepted** or **Declined** when the customer answers. Quotes past their valid-until date show as Expired.\n\u2022 **Make work order** opens New Booking with the customer, vehicle, every job and its parts already filled in \u2014 just pick the date and technician and save. The quote then links to that work order.\n\u2022 How long quotes stay valid, and the note printed on every quote, are set in **Settings \u2192 Quotes**.'},
+    {id:'app-recurring', topic:'Recurring expenses and running costs', page:'recurring',
+     q:['add rent','track wages','add a subscription','power bill','recurring expenses','running costs','monthly overheads','fixed costs','how much does the workshop cost to run'],
+     keys:['recurring','expense','expenses','rent','wages','power','bill','bills','subscription','subscriptions','overheads','running','costs','monthly','weekly','fixed'],
+     text:'**Recurring expenses** (Accounting \u2192 Recurring expenses, Service Manager only)\n\u2022 Click **+ Add recurring expense**, give it a name, choose a category (Rent, Wages & super, Power & utilities, Subscriptions & software, Insurance, Phone & internet, Loans & finance, Equipment & leases, Vehicles & fuel, Other), the amount charged, how often (weekly, fortnightly, monthly, quarterly or yearly) and the next charge date. If the bill began before now, fill in **Date started** and earlier months include it too.\n\u2022 Financials shows **Running costs this month**, **Net after running costs**, a 6-month comparison of revenue and running costs, and a breakdown by category.\n\u2022 The list shows each one per month, the next charge date, totals per month, week and year, and a breakdown by category. **Pause** stops counting one without deleting it.\n\u2022 The dashboard\u2019s **Running costs this month** shows this month\u2019s total, what\u2019s been charged so far, how much this month\u2019s billed work covers, and what\u2019s coming up.'},
     {id:'app-general-invoice', topic:'General invoice without vehicle details', page:'invoices',
      q:['send an invoice without the car details','invoice without vehicle','invoice without rego','general invoice','parts only invoice','remove car details from invoice'],
      keys:['general','vehicle','car','details','rego','vin','without','invoice','parts','sale'],
@@ -7592,14 +7971,14 @@ var AI = (function() {
      text:'**Performance**, per technician:\n• **Available hrs** — time clocked.\n• **Billed hrs** — booked hours on Complete or Closed jobs.\n• **Productivity** — clocked ÷ rostered (daily hours × days worked).\n• **Efficiency** — billed ÷ clocked.\n• **Labour GP** — labour income relative to the tech’s cost.'},
 
     {id:'app-fin', topic:'Financials', page:'financials',
-     q:['financials page','revenue','top services','monthly revenue','export report'],
-     keys:['financials','revenue','money','income','report','export','services','trend'],
-     text:'**Financials** shows a 6-month revenue trend and the top services by revenue this month. **Export Report** downloads a summary.'},
+     q:['financials page','revenue','top services','monthly revenue','export report','receivables','how much am i owed','invoices paid this month','money coming in'],
+     keys:['financials','revenue','money','income','report','export','services','trend','receivables','owed','paid','payments','overdue','debtors'],
+     text:'**Financials** opens with the month **at a glance**, laid out like a spreadsheet: this month so far next to last month and the change. **Earned (ex GST)** adds labour and parts into revenue billed, takes off expenses recorded to give gross profit and margin, and (Service Manager) takes off running costs to give the net result. **Cash (inc GST)** shows payments received and what customers still owe, with how much is overdue and how much has carried over from earlier months. Beside it: how this month\u2019s invoices stand, how far revenue covers running costs and the bills still to come. Click a line to open the page behind it. Below are the 6-month trend, top services, the list of unpaid invoices (click one to open it) and running costs by category, and **Total gross profit** for the financial year to date (1 July to today) with its margin, compared with the same point last financial year, plus the all-time total. Unpaid invoices carry over month to month until they\u2019re marked paid; an invoice is overdue once it passes your payment terms from the day it was sent. **Export CSV** downloads the billed invoices.'},
 
     {id:'app-dash', topic:'Dashboard', page:'dashboard',
      q:['what is on the dashboard','home page','activity feed'],
      keys:['dashboard','home','activity','feed','overview'],
-     text:'The **Dashboard** shows open work orders, technician efficiency and an activity feed, with **+ New Work Order** and **Export Report** buttons.'},
+     text:'The **Dashboard** shows today\u2019s jobs, workshop load and vehicles on hold along the top, then the money row: **Labour invoiced this month**, **Invoices paid this month**, **Receivables** (what customers still owe, with the overdue amount in red) and, for the Service Manager, **Running costs this month**. Click Invoices paid or Receivables to open Invoices. Below are today\u2019s jobs, technician load and recent activity.'},
 
     {id:'app-parkset', topic:'Setting up parking', page:'settings',
      q:['set up parking','parking settings','how many parking spaces','turn on parking planner','parking bays'],
@@ -7756,7 +8135,7 @@ var AI = (function() {
   }
 
   /* ── references: [[page:id|Label]] and [[wo:id|Label]] become buttons ── */
-  var PAGE_NAMES={quotes:'Quotes',enquiries:'Enquiries',purchaseorders:'Purchase Orders','hub-workshop':'Workshop','hub-accounts':'Accounting','hub-parts':'Parts','hub-people':'People',dashboard:'Home',planner:'Generate Work Order',bookings:'Calendar',openwo:'Work Orders',closedwo:'Closed Work Orders',invoices:'Invoices',expenses:'Expenses',technicians:'Technicians',parts:'Parts',clock:'Clocking',team:'Team Management',performance:'Performance',financials:'Financials',settings:'Settings',ai:'AI Assistant'};
+  var PAGE_NAMES={quotes:'Quotes',recurring:'Recurring expenses',enquiries:'Enquiries',purchaseorders:'Purchase Orders','hub-workshop':'Workshop','hub-accounts':'Accounting','hub-parts':'Parts','hub-people':'People',dashboard:'Home',planner:'Generate Work Order',bookings:'Calendar',openwo:'Work Orders',closedwo:'Closed Work Orders',invoices:'Invoices',expenses:'Expenses',technicians:'Technicians',parts:'Parts',clock:'Clocking',team:'Team Management',performance:'Performance',financials:'Financials',settings:'Settings',ai:'AI Assistant'};
   function pageRef(p){ return PAGE_NAMES[p]?'[[page:'+p+'|Open '+PAGE_NAMES[p]+']]':''; }
   function woRef(w){ return '[[wo:'+w.id+'|Open '+woNo(w)+']]'; }
   function dayRef(ds){ return '[[day:'+ds+'|Open '+fmtD(ds)+']]'; }
@@ -9591,6 +9970,27 @@ window.AI = AI;
       invoices.push(inv); save(); closeModal(); render(); view(inv.id);
     }
     function statusPill(s){ var m={draft:'inv-draft',issued:'inv-issued',paid:'inv-paid'}, L={draft:'Draft',issued:'Issued',paid:'Paid'}; return '<span class="status-pill '+(m[s]||'inv-draft')+'">'+(L[s]||String(s||'').toUpperCase())+'</span>'; }
+    // Money owed: invoices sent (issued) but not yet paid, inc GST. Due = issue date + payment terms.
+    function dueOf(iv){ var base=localYmd(iv.issuedAt||iv.date||''); if(!base) return ''; var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(base); var d=new Date(+m[1], +m[2]-1, +m[3]+terms()); return localYmd(d); }
+    // Owed at the close of a given day: sent on or before it and not paid by then (inc GST).
+    function owedAt(asOf){
+      var day=localYmd(asOf||new Date()), mStart=day.slice(0,7)+'-01', out=[], total=0, overdue=0, nOver=0, carried=0, nCarried=0;
+      invoices.forEach(function(iv){ if(iv.status==='draft') return; var sent=localYmd(iv.issuedAt||iv.date||''); if(!sent || sent>day) return;
+        if(iv.status==='paid' && (!iv.paidAt || localYmd(iv.paidAt)<=day)) return;
+        var amt=Number(iv.total)||0, due=dueOf(iv), late=!!due && due<day;
+        var days=late?Math.round((new Date(day+'T00:00:00')-new Date(due+'T00:00:00'))/864e5):0;
+        out.push({id:iv.id, num:iv.num, customer:iv.customer||'', amount:amt, issued:sent, due:due, late:late, daysLate:days});
+        total+=amt; if(late){ overdue+=amt; nOver++; } if(sent<mStart){ carried+=amt; nCarried++; } });
+      out.sort(function(a,b){ return String(a.due).localeCompare(String(b.due)); });
+      return {list:out, total:total, n:out.length, overdue:overdue, nOverdue:nOver, carried:carried, nCarried:nCarried};
+    }
+    function receivables(now){ return owedAt(now||new Date()); }
+    // Payments received in a calendar month (by the date marked paid), inc GST.
+    function paidIn(y, mIdx){
+      var key=y+'-'+('0'+(mIdx+1)).slice(-2), total=0, n=0;
+      invoices.forEach(function(iv){ if(iv.status!=='paid' || !iv.paidAt || localYmd(iv.paidAt).slice(0,7)!==key) return; total+=Number(iv.total)||0; n++; });
+      return {total:total, n:n};
+    }
     function isPaid(woId){ return invoices.some(function(iv){ return iv.woId===woId && iv.status==='paid'; }); }
     function setStatus(id,s,opts){ var iv=invoices.find(function(x){return x.id===id;}); if(!iv) return; if(iv.status!==s) SEC.log('invoice-status', 'INV-'+iv.num+(iv.customer?' ('+iv.customer+', $'+Number(iv.total||0).toFixed(2)+')':'')+' changed from '+(iv.status||'draft')+' to '+s+'.'); iv.status=s; if(s==='issued'&&!iv.issuedAt) iv.issuedAt=new Date().toISOString(); if(s==='paid'){ if(!iv.issuedAt) iv.issuedAt=new Date().toISOString(); iv.paidAt=new Date().toISOString(); if(iv.woId && typeof CAL!=='undefined' && CAL.getWO && CAL.updateWO){ var w0=CAL.getWO(iv.woId); if(w0 && w0.status!=='closed') CAL.updateWO(iv.woId,{status:'closed', closedAt:new Date().toISOString()}); } } save(); render();
       if(s==='issued' && typeof EXPENSES!=='undefined') EXPENSES.fromInvoice(iv);
@@ -9706,7 +10106,8 @@ window.AI = AI;
     function forWO(woId){ return invoices.filter(function(x){ return x.woId===woId; }); }
     function purgeWO(woId){ var gone=forWO(woId); if(gone.length){ invoices=invoices.filter(function(x){ return x.woId!==woId; }); save(); render(); if(typeof FIN!=='undefined' && FIN.render) FIN.render(); } return gone; }
     return { init:init, render:render, fromWO:fromWO, view:view, docHtml:docHtml, email:email, isPaid:isPaid, setStatus:setStatus, del:del, forWO:forWO, purgeWO:purgeWO,
-      list:function(){ return invoices; }, get:function(id){ return invoices.find(function(x){ return x.id===id; })||null; }, saveAll:save };
+      list:function(){ return invoices; }, get:function(id){ return invoices.find(function(x){ return x.id===id; })||null; }, saveAll:save,
+      receivables:receivables, owedAt:owedAt, paidIn:paidIn };
   })();
   window.INVOICE = INVOICE;
 
@@ -10032,11 +10433,13 @@ window.AI = AI;
       invs.forEach(function(iv){ if(iv.woId && iv.status!=='draft') invByWo[iv.woId]=iv; if(iv.status==='draft'||String(iv.date||'').slice(0,7)!==month) return; billed+=Number(iv.subtotal)||0; labour+=labOf(iv); if(iv.status==='paid') labPaid+=labOf(iv); });
 
       var hold=all.filter(function(w){ return w.status==='hold'; }).length;
-      var owed=invs.filter(function(iv){ return iv.status==='issued'; }).reduce(function(a,iv){ return a+(Number(iv.total)||0); },0);
+      var ar=INVOICE.receivables(now), pIn=INVOICE.paidIn(now.getFullYear(), now.getMonth()), pPrev=INVOICE.paidIn(new Date(now.getFullYear(), now.getMonth()-1, 1).getFullYear(), new Date(now.getFullYear(), now.getMonth()-1, 1).getMonth());
       set('dash-kpi-open', active); set('dash-kpi-open-d', today.length+' booked in today');
       set('dash-kpi-load', load+'%'); set('dash-kpi-load-d', r1(booked)+'h of '+r1(cap)+'h tech time');
       set('dash-kpi-rev', money0(labour)); set('dash-kpi-rev-d', labour>0?money0(labPaid)+' paid · '+money0(labour-labPaid)+' awaiting payment':'From invoices billed this month');
-      set('dash-kpi-hold', hold); set('dash-kpi-hold-d', owed>0?money0(owed)+' waiting on payment':'Nothing waiting on payment');
+      set('dash-kpi-hold', hold); set('dash-kpi-hold-d', hold>0?'On hold in the workshop':'Nothing on hold');
+      set('dash-kpi-paid', money0(pIn.total)); set('dash-kpi-paid-d', pIn.n?(pIn.n+' invoice'+(pIn.n===1?'':'s')+' \u00b7 inc GST'):(pPrev.total>0?money0(pPrev.total)+' last month':'No payments yet this month'));
+      set('dash-kpi-ar', money0(ar.total)); setHtml('dash-kpi-ar-d', ar.n?(ar.n+' unpaid'+(ar.nOverdue?' \u00b7 <span class="fin-neg">'+money0(ar.overdue)+' overdue</span>':' \u00b7 none overdue')):'Nobody owes you anything');
 
       // Today's jobs
       setHtml('dash-jobs', today.length? today.slice(0,9).map(function(w){
@@ -10049,12 +10452,14 @@ window.AI = AI;
 
       // Technician load
       var techs=staff().filter(function(p){ return p && p.techNo && /tech|apprent|mechanic/i.test(p.role||'Technician'); });
+      // every hour is the same size for everyone: an 8-hour day fills the width (longer days shrink all bars together)
+      var hrScale=Math.max(8, techs.reduce(function(m,t){ return Math.max(m, Number(t.hours)||0); },0));
       setHtml('dash-techs', techs.length? techs.map(function(t){
         var off=!t.onShift||(t.daysOff||[]).indexOf(ds)>=0, capT=off?0:(Number(t.hours)||0);
         var b=today.filter(function(w){ return w.tech===t.name; }).reduce(function(a,w){ return a+hrsToday(w); },0);
         var pct=capT>0?Math.round(b/capT*100):0, cls=pct>110?'bad':(pct>90?'warn':'');
         return '<div class="dash-tech"><div class="dash-tech-top"><span class="dash-tech-name">'+escH(t.name)+'</span><span class="dash-tech-hrs">'+(off?'Off today':r1(b)+' / '+r1(capT)+'h · '+pct+'%')+'</span></div>'+
-          '<div class="dash-bar"><i class="'+cls+'" style="width:'+Math.min(100,pct)+'%"></i></div></div>'; }).join('')
+          (off?'':'<div class="dash-bar" style="--seg:'+(capT>0?(100/capT).toFixed(3):5)+'%;width:'+(capT/hrScale*100).toFixed(2)+'%" role="img" aria-label="'+r1(b)+' of '+r1(capT)+' hours booked"><i class="'+cls+'" style="width:'+Math.min(100,capT>0?b/capT*100:0).toFixed(2)+'%"></i></div>')+'</div>'; }).join('')
         : '<div class="empty-state" style="padding:34px 16px;text-align:center">No technicians yet.<br><span class="panel-link" data-nav="technicians" style="cursor:pointer">Add your team</span></div>');
 
       // Recent activity
@@ -10074,6 +10479,23 @@ window.AI = AI;
       setHtml('dash-activity', ev.length? ev.map(function(e){ return '<div class="dash-act"><span class="dash-dot '+e.c+'"></span><div><div class="dash-act-t">'+escH(e.a)+'</div><div class="dash-act-w">'+escH(e.w)+' · '+escH(ago(e.t))+'</div></div></div>'; }).join('')
         : '<div class="empty-state" style="padding:34px 16px;text-align:center">No recent activity.</div>');
       set('dashdate', now.toLocaleDateString('en-AU',{weekday:'long', day:'numeric', month:'long', year:'numeric'}));
+      renderCosts(now);
+    }
+    // Running costs this month (from Financials → Recurring expenses). Service Manager only.
+    function renderCosts(now){
+      var pnl=g('dash-costs-panel'), tile=g('dash-kpi-run-tile'); if(!pnl) return;
+      var show=typeof RECUR!=='undefined' && RECUR.canSee() && RECUR.list().length>0; pnl.hidden=!show; if(tile) tile.hidden=!show; if(!show) return;
+      var m=RECUR.month(now), M=function(n){ return '$'+Math.round(Number(n)||0).toLocaleString('en-AU'); };
+      var billed=(typeof FIN!=='undefined'&&FIN.monthStats)?FIN.monthStats(now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)).rev:0;
+      var net=billed-m.total;
+      set('dash-kpi-run', M(m.total));
+      setHtml('dash-kpi-run-d', M(m.sofar)+' charged so far<br>Net after costs <span class="'+(net<0?'fin-neg':'fin-pos')+'">'+(net<0?'\u2212':'')+M(Math.abs(net))+'</span>');
+      var cover=m.total>0?Math.round(billed/m.total*100):0, soon=m.upcoming.slice(0,3);
+      setHtml('dash-costs', '<div class="dc-top"><div><div class="dc-big">'+M(m.total)+'</div><div class="dc-sub">'+M(m.sofar)+' charged so far \u00b7 '+M(m.total-m.sofar)+' to come</div></div></div>'+
+        '<div class="dc-cover"><div class="dc-cover-top"><span>Billed this month covers</span><b class="'+(cover>=100?'rec-pos':'')+'">'+cover+'%</b></div>'+
+        '<div class="dash-bar dc-bar" style="--seg:100%" role="img" aria-label="Billed '+M(billed)+' of '+M(m.total)+' running costs"><i class="'+(cover>=100?'ok':'')+'" style="width:'+Math.min(100,cover)+'%"></i></div>'+
+        '<div class="dc-sub">'+M(billed)+' billed (ex GST) of '+M(m.total)+'</div></div>'+
+        (soon.length?'<div class="dc-next"><div class="dc-next-h">Coming up</div>'+soon.map(function(u){ return '<div class="dc-next-row"><span>'+escH(u.it.name)+'</span><span class="dc-when">'+u.d.toLocaleDateString('en-AU',{weekday:'short', day:'numeric', month:'short'})+'</span><span class="dc-amt">'+M(u.amt)+'</span></div>'; }).join('')+'</div>':'<div class="dc-sub" style="margin-top:10px">Nothing else due this month.</div>'));
     }
     function init(){
       var page=g('page-dashboard'); if(!page) return;
@@ -10084,6 +10506,9 @@ window.AI = AI;
       });
       var nav=document.querySelector('.nav-item[data-page="dashboard"]'); if(nav) nav.addEventListener('click', render);
       if(CAL.onChange) CAL.onChange(render);
+      if(typeof RECUR!=='undefined') RECUR.onChange(function(){ renderCosts(new Date()); });
+      document.querySelectorAll('#page-dashboard .kpi-link').forEach(function(el){ el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); HUB.go(el.getAttribute('data-nav')); } }); });
+      document.addEventListener('wsc-role', function(){ renderCosts(new Date()); });
       render(); setInterval(function(){ if(page.classList.contains('active')) render(); }, 60000);
     }
     return { init:init, render:render };
@@ -10097,7 +10522,7 @@ window.AI = AI;
   // ════════════════════════════════════════════════════════════
   var HUB = (function(){
     var OF={enquiries:'hub-workshop',planner:'hub-workshop',bookings:'hub-workshop',day:'hub-workshop',openwo:'hub-workshop',closedwo:'hub-accounts',quotes:'hub-accounts',clock:'hub-workshop',wodetail:'hub-workshop',
-      invoices:'hub-accounts',expenses:'hub-accounts',financials:'hub-accounts', parts:'hub-parts',purchaseorders:'hub-parts', technicians:'hub-people',team:'hub-people',performance:'hub-people'};
+      invoices:'hub-accounts',expenses:'hub-accounts',recurring:'hub-accounts',financials:'hub-accounts', parts:'hub-parts',purchaseorders:'hub-parts', technicians:'hub-people',team:'hub-people',performance:'hub-people'};
     var NAME={'hub-workshop':'Workshop','hub-accounts':'Accounting','hub-people':'People','hub-parts':'Parts'};
     function go(pg){ var it=document.querySelector('.sidebar .nav-item[data-page="'+pg+'"]'); if(it) it.click(); else if(typeof navTo==='function') navTo(pg); }
     function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
@@ -10121,6 +10546,7 @@ window.AI = AI;
         var inv=(typeof INVOICE!=='undefined'&&INVOICE.list)?INVOICE.list():[], unpaid=inv.filter(function(iv){ return iv.status==='issued'; });
         set('invoices', unpaid.length?unpaid.length+' unpaid · '+money0(unpaid.reduce(function(a,iv){ return a+(Number(iv.total)||0); },0)):'All paid');
         var ex=(typeof EXPENSES!=='undefined'&&EXPENSES.list)?EXPENSES.list():[]; set('expenses', money0(ex.filter(function(e){ return String(e.date||'').slice(0,7)===ym; }).reduce(function(a,e){ return a+(Number(e.subtotal)||0); },0))+' this month');
+        if(typeof RECUR!=='undefined'){ var rm=RECUR.month(now); set('recurring', RECUR.list().length?money0(rm.total)+' this month':'None yet'); }
         set('financials', money0(inv.filter(function(iv){ return iv.status!=='draft'&&String(iv.date||'').slice(0,7)===ym; }).reduce(function(a,iv){ return a+(Number(iv.subtotal)||0); },0))+' billed this month');
         var st=json('wsc_staff_v1',[]), techs=st.filter(function(x){ return x&&x.techNo; });
         set('technicians', techs.length+' technician'+(techs.length===1?'':'s')+' · '+techs.filter(function(x){ return x.onShift&&(x.daysOff||[]).indexOf(ds)<0; }).length+' in today');
@@ -11843,6 +12269,7 @@ window.AI = AI;
   STAFF.init();
   TECH.init();
   PARTS.init();
+  RECUR.init();
   FIN.init();
   SET.init();
   AI.init();
