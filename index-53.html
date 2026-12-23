@@ -1180,6 +1180,29 @@ body{ background:var(--bg); -webkit-font-smoothing:antialiased; }
 .m-input, .m-select, input.m-input, textarea.m-input{ border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--field); min-height:36px; padding:7px 10px; transition:border-color .12s, box-shadow .12s; }
 .m-input:focus, .m-select:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
 .m-label{ font-size:0.75rem; font-weight:600; color:var(--text2); margin-bottom:5px; }
+.known-cust{ border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface2); padding:10px 12px; margin:-4px 0 14px; }
+.known-cust[hidden]{ display:none; }
+.kc-head{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; font-size:.875rem; }
+.kc-tag{ font-size:.6875rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ok); }
+.kc-sub{ font-size:.8125rem; color:var(--text2); }
+.kc-label{ font-size:.75rem; color:var(--text2); margin:8px 0 6px; }
+.kc-vehs{ display:flex; flex-direction:column; gap:6px; }
+.kc-also{ margin-top:6px; }
+.kc-wrap{ position:relative; }
+.kc-drop{ position:absolute; left:0; right:0; top:calc(100% + 3px); z-index:30; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:3px; max-height:220px; overflow:auto; }
+.kc-drop[hidden]{ display:none; }
+.kc-opt{ display:flex; flex-direction:column; gap:1px; padding:6px 9px; border-radius:4px; cursor:pointer; font-size:.875rem; }
+.kc-opt span{ font-size:.75rem; color:var(--text2); }
+.kc-opt.hi, .kc-opt:hover{ background:var(--surface3); }
+.kc-change{ margin-left:auto; background:none; border:0; color:var(--accent-text); font:inherit; font-size:.75rem; cursor:pointer; padding:0; }
+.kc-change:focus-visible{ outline:2px solid var(--accent-text); outline-offset:2px; }
+.kc-psub{ font-size:.75rem; color:var(--text2); }
+.kc-veh{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; width:100%; text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:7px 10px; color:var(--text); font:inherit; font-size:.8125rem; cursor:pointer; }
+.kc-veh:hover{ border-color:var(--text2); }
+.kc-veh.on{ border-color:var(--accent); outline:1px solid var(--accent); outline-offset:-2px; }
+.kc-veh:focus-visible{ outline:2px solid var(--accent-text); outline-offset:2px; }
+.kc-vname{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .kc-ch, .kc-last, .kc-norego{ color:var(--text2); font-size:.75rem; }
+.kc-new{ grid-template-columns:1fr; color:var(--accent-text); font-weight:600; }
 .m-save, .m-cancel{ height:36px; border-radius:var(--radius-sm); padding:0 16px; }
 
 /* ── stat tiles ── */
@@ -1655,7 +1678,7 @@ div.list-more{ grid-column:1/-1; }
 .fin-legend{ display:flex; align-items:center; gap:6px; font-size:0.75rem; color:var(--text3); padding:10px 16px 2px; }
 .fin-key{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-left:8px; } .fin-key:first-child{ margin-left:0; }
 .fin-key-rev{ background:var(--accent); } .fin-key-cost{ background:var(--signal); }
-.fin-trow{ display:grid; grid-template-columns:64px 1fr auto; gap:12px; align-items:center; padding:8px 16px; }
+.fin-trow{ display:grid; grid-template-columns:136px 1fr auto; gap:12px; align-items:center; padding:8px 16px; }
 .fin-bars{ display:flex; flex-direction:column; gap:4px; min-width:0; width:100%; }
 .fin-bars .bar-track{ display:block; width:100%; height:7px; flex:none; }
 .fin-bars .bar-fill{ background:var(--accent); }
@@ -1675,6 +1698,19 @@ div.list-more{ grid-column:1/-1; }
 .dm-tbl td, .dm-tbl tbody th{ padding:6px 16px; text-align:right; white-space:nowrap; }
 .dm-tbl tbody th{ text-align:left; font-weight:400; }
 .dm-tbl td:nth-child(3){ color:var(--text-muted, var(--muted)); }
+.fin-trend-head{ flex-wrap:wrap; gap:8px 12px; }
+.fin-range{ display:inline-flex; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+.fin-range button{ background:none; border:0; border-left:1px solid var(--border); color:var(--text-muted, var(--muted)); font:inherit; font-size:.75rem; padding:5px 9px; cursor:pointer; white-space:nowrap; }
+.fin-range button:first-child{ border-left:0; } .fin-range button:hover{ color:var(--text); background:var(--surface2); }
+.fin-range button.on{ background:var(--surface3); color:var(--text); font-weight:600; }
+.fin-range button:focus-visible{ outline:2px solid var(--accent-text); outline-offset:-2px; }
+.fin-custom[hidden]{ display:none; }
+.fin-trow .trend-lbl{ width:auto; white-space:nowrap; overflow:visible; }
+.fin-custom{ display:flex; gap:14px; padding:10px 16px 0; font-size:.8125rem; color:var(--text-muted, var(--muted)); }
+.fin-custom select{ margin-left:6px; background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:4px 6px; font:inherit; }
+.fin-range-note{ padding:8px 16px 0; }
+.fin-trow.fin-future .trend-lbl, .fin-trow.fin-future .fin-tvals{ opacity:.6; }
+.fin-ttot{ border-top:1px solid var(--border); margin-top:4px; font-weight:600; } .fin-ttot .trend-lbl{ color:var(--text); font-weight:600; }
 .dm-pct{ font-weight:400; font-size:.75rem; color:var(--text-muted, var(--muted)); margin-left:6px; }
 .dm-tbl .dm-chg{ color:var(--text-muted, var(--muted)); font-size:.8125rem; }
 .dm-tbl .dm-chg.fin-pos{ color:var(--ok); } .dm-tbl .dm-chg.fin-neg{ color:var(--bad); }
@@ -2411,12 +2447,13 @@ div.list-more{ grid-column:1/-1; }
         <div class="m-row-2"><div><label class="m-label" for="f-date">Booking Date</label><input type="date" class="m-input" id="f-date"></div><div><label class="m-label" for="f-time">Time Booked</label><input type="time" class="m-input" id="f-time"></div></div>
         <div class="park-hint" id="f-park-hint"></div>
         <div class="m-row-2">
-          <div><label class="m-label">Customer Name</label><input type="text" class="m-input" id="f-customer" placeholder="e.g. J. Mitchell"></div>
-          <div><label class="m-label">Rego Plate</label><input type="text" class="m-input" id="f-rego" placeholder="e.g. ABC123"></div>
+          <div><label class="m-label" for="f-phone">Phone</label><div class="kc-wrap"><input type="tel" inputmode="tel" autocomplete="off" class="m-input" id="f-phone" placeholder="e.g. 0400 000 000" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="f-known-drop"><div class="kc-drop" id="f-known-drop" role="listbox" aria-label="Returning customers" hidden></div></div></div>
+          <div><label class="m-label" for="f-customer">Customer Name</label><input type="text" class="m-input" id="f-customer" placeholder="e.g. J. Mitchell"></div>
         </div>
+        <div class="known-cust" id="f-known" hidden aria-live="polite"></div>
         <div class="m-row-2">
-          <div><label class="m-label">Phone</label><input type="text" class="m-input" id="f-phone" placeholder="e.g. 0400 000 000"></div>
-          <div><label class="m-label">Email</label><input type="text" class="m-input" id="f-email" placeholder="optional"></div>
+          <div><label class="m-label" for="f-rego">Rego Plate</label><input type="text" class="m-input" id="f-rego" placeholder="e.g. ABC123"></div>
+          <div><label class="m-label" for="f-email">Email</label><input type="text" class="m-input" id="f-email" placeholder="optional"></div>
         </div>
         <div class="m-row-2">
           <div><label class="m-label">Vehicle</label><input type="text" class="m-input" id="f-vehicle" placeholder="e.g. BMW 320i"></div>
@@ -2987,7 +3024,12 @@ div.list-more{ grid-column:1/-1; }
       </div>
       <div class="dash-grid" style="grid-template-columns: 1.1fr 1fr;">
         <div class="panel">
-          <div class="panel-head"><div class="panel-title" id="fin-trend-title">Revenue — last 6 months</div></div>
+          <div class="panel-head fin-trend-head"><div class="panel-title" id="fin-trend-title">Revenue and costs</div>
+            <div class="fin-range" role="group" aria-label="Time range" id="fin-range">
+              <button type="button" data-r="1m">1 month</button><button type="button" data-r="6m">6 months</button><button type="button" data-r="1y">1 year</button><button type="button" data-r="2y">2 years</button><button type="button" data-r="5y">5 years</button><button type="button" data-r="custom">Custom</button>
+            </div></div>
+          <div class="fin-custom" id="fin-custom" hidden><label>From <select id="fin-from"></select></label><label>To <select id="fin-to"></select></label></div>
+          <div class="dm-sub fin-range-note" id="fin-range-note"></div>
           <div class="panel-body" id="fin-trend-list"></div>
         </div>
         <div class="panel">
@@ -3004,7 +3046,8 @@ div.list-more{ grid-column:1/-1; }
         <div class="panel-body" id="fin-run-list"></div>
       </div>
       <div class="panel fin-gp-panel">
-        <div class="panel-head"><div class="panel-title">Total gross profit</div></div>
+        <div class="panel-head fin-trend-head"><div class="panel-title" id="fin-gp-head">Total net profit</div>
+          <div class="fin-range" role="group" aria-label="Period" id="fin-gp-range"><button type="button" data-p="1w">1W</button><button type="button" data-p="mtd">MTD</button><button type="button" data-p="1m">1M</button><button type="button" data-p="ytd">YTD</button><button type="button" data-p="1y">1Y</button></div></div>
         <div class="panel-body" id="fin-gp-total"></div>
       </div>
     </div>
@@ -3911,6 +3954,103 @@ var CAL = (function() {
     sel.value=cur&&(cur==='Unassigned'||names.indexOf(cur)>=0)?cur:(names[0]||'Unassigned');
   }
   var bookingParts=null;   // parts editor in the booking form (PARTSED)
+
+  // ── Returning customers: recognise by phone number from past work orders and quotes ──
+  function phoneKey(p){ var d=String(p||'').replace(/\D/g,''); if(d.indexOf('0061')===0) d='0'+d.slice(4); else if(d.indexOf('61')===0 && d.length===11) d='0'+d.slice(2); return d.length>=8?d:''; }
+  function regoKey(r){ return String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+  // Every past record with this phone: work orders (open and closed), invoices, quotes and website enquiries.
+  function knownCustomer(phone, skipId){
+    var k=phoneKey(phone); if(!k) return null;
+    var recs=[], today=localYmd(new Date()), day=function(x){ return String(x||'').slice(0,10); };
+    WOS.forEach(function(w){ if(w.id!==skipId && phoneKey(w.phone)===k) recs.push({kind:'wo', name:w.customer, email:w.email, rego:w.rego, vehicle:w.vehicle, chassis:w.chassis, date:w.date||day(w.createdAt)}); });
+    if(typeof INVOICE!=='undefined' && INVOICE.list) INVOICE.list().forEach(function(iv){ if(phoneKey(iv.phone)===k && !(iv.woId && WOS.some(function(w){ return w.id===iv.woId; }))) recs.push({kind:'inv', name:iv.customer, email:iv.email, rego:iv.rego, vehicle:iv.vehicle, chassis:iv.chassis, date:day(iv.date||iv.issuedAt)}); });
+    if(typeof QUOTES!=='undefined' && QUOTES.list) QUOTES.list().forEach(function(q){ if(phoneKey(q.phone)===k) recs.push({kind:'quote', name:q.customer, email:q.email, rego:q.rego, vehicle:q.vehicle, chassis:q.chassis, date:day(q.date||q.created)}); });
+    if(typeof ENQ!=='undefined' && ENQ.list) ENQ.list().forEach(function(e){ if(phoneKey(e.phone)===k) recs.push({kind:'enq', name:e.name, email:e.email, rego:e.rego, vehicle:e.vehicle, chassis:'', date:e.receivedAt?localYmd(new Date(e.receivedAt)):''}); });
+    if(!recs.length) return null;
+    recs.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+    var people=[], byName={}, vehicles=[], seen={};
+    recs.forEach(function(r){
+      var past=(r.kind==='wo'||r.kind==='inv') && r.date<=today, fut=r.kind==='wo' && r.date>today;
+      var nk=String(r.name||'').trim().toLowerCase().replace(/\s+/g,' ');
+      if(nk){ var pp=byName[nk]; if(!pp){ pp=byName[nk]={name:String(r.name).trim(), email:'', visits:0, last:'', next:''}; people.push(pp); }
+        if(!pp.email && r.email) pp.email=r.email; if(past && r.kind==='wo'){ pp.visits++; if(!pp.last) pp.last=r.date; } if(past && r.kind==='inv' && !pp.last) pp.last=r.date; if(fut) pp.next=r.date; }
+      var key=regoKey(r.rego) || ('v:'+String(r.vehicle||'').trim().toLowerCase()); if(key==='v:') return;
+      var v=seen[key];
+      if(!v){ v=seen[key]={rego:String(r.rego||'').trim().toUpperCase(), vehicle:r.vehicle||'', chassis:r.chassis||'', last:r.date, lastIn:'', next:'', kind:r.kind, names:{}}; vehicles.push(v); }
+      if(nk) v.names[nk]=1;
+      if(!v.vehicle && r.vehicle) v.vehicle=r.vehicle; if(!v.chassis && r.chassis) v.chassis=r.chassis;
+      if(past && !v.lastIn) v.lastIn=r.date; if(fut) v.next=r.date;
+    });
+    var anyEmail=''; recs.some(function(r){ if(r.email){ anyEmail=r.email; return true; } });
+    people.forEach(function(pp){ if(!pp.email) pp.email=anyEmail; });
+    return {people:people, vehicles:vehicles};
+  }
+  var knownPick=null;   // the name chosen from the returning-customer panel
+  function auDay(d){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||''); return m?new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-AU',{day:'numeric', month:'short', year:'numeric'}):''; }
+  function renderKnown(){
+    var box=document.getElementById('f-known'); if(!box) return;
+    var kc=knownCustomer(document.getElementById('f-phone').value, editingId);
+    if(!kc || !(kc.people.length || kc.vehicles.length)){ box.hidden=true; box.innerHTML=''; knownPick=null; knownPeople=[]; var dd=document.getElementById('f-known-drop'); if(dd){ dd.hidden=true; dd.innerHTML=''; } var p0=document.getElementById('f-phone'); if(p0){ p0.setAttribute('aria-expanded','false'); p0.removeAttribute('aria-activedescendant'); } return; }
+    var nmEl=document.getElementById('f-customer');
+    if(knownPick==null && editingId){ var typed=nmEl.value.trim().toLowerCase(); kc.people.forEach(function(pp,i){ if(pp.name.toLowerCase()===typed) knownPick=i; }); }
+    var cur=regoKey(document.getElementById('f-rego').value), hasCur=cur && kc.vehicles.some(function(v){ return regoKey(v.rego)===cur; });
+    var sub=function(pp){ var a=[]; if(pp.visits) a.push(pp.visits+' visit'+(pp.visits===1?'':'s')); if(pp.last) a.push('last in '+auDay(pp.last)); if(pp.next) a.push('booked in '+auDay(pp.next)); if(!a.length) a.push('quote or enquiry on file'); return a.join(' \u00b7 '); };
+    // names: a small dropdown under the phone box until one is picked
+    var drop=document.getElementById('f-known-drop'), ph=document.getElementById('f-phone');
+    if(knownPick==null && kc.people.length){
+      drop.innerHTML=kc.people.map(function(pp,i){ return '<div class="kc-opt'+(i===knownHi?' hi':'')+'" role="option" id="kc-opt-'+i+'" aria-selected="'+(i===knownHi?'true':'false')+'" data-p="'+i+'"><b>'+escH(pp.name)+'</b><span>'+sub(pp)+'</span></div>'; }).join('');
+      drop.hidden=!knownOpen; ph.setAttribute('aria-expanded', knownOpen?'true':'false'); if(knownOpen) ph.setAttribute('aria-activedescendant','kc-opt-'+knownHi); else ph.removeAttribute('aria-activedescendant');
+      box.hidden=true; box.innerHTML='';
+      knownPeople=kc.people; return;
+    }
+    drop.hidden=true; ph.setAttribute('aria-expanded','false'); ph.removeAttribute('aria-activedescendant');
+    var picked=knownPick!=null?kc.people[knownPick]:null;
+    var h='<div class="kc-head"><span class="kc-tag">Returning customer</span>'+(picked?'<b>'+escH(picked.name)+'</b><span class="kc-sub">'+sub(picked)+'</span>'+(kc.people.length>1?'<button type="button" class="kc-change">Change</button>':''):'')+'</div>';
+    if(knownPick!=null || !kc.people.length){
+      var pk=knownPick!=null&&kc.people[knownPick]?kc.people[knownPick].name.toLowerCase().replace(/\s+/g,' '):'';
+      var mine=[], others=[]; kc.vehicles.forEach(function(v,i){ (!pk || v.names[pk] ? mine : others).push(i); });
+      var vbtn=function(i){ var v=kc.vehicles[i], on=hasCur && regoKey(v.rego)===cur;
+            return '<button type="button" class="kc-veh'+(on?' on':'')+'" role="radio" aria-checked="'+(on?'true':'false')+'" data-i="'+i+'">'+(v.rego?plateH(v.rego):'<span class="kc-norego">No rego</span>')+'<span class="kc-vname">'+escH(v.vehicle||'Vehicle not recorded')+(v.chassis?' <span class="kc-ch">'+escH(v.chassis)+'</span>':'')+'</span><span class="kc-last">'+(v.next?'Booked '+auDay(v.next):(v.lastIn?'Last in '+auDay(v.lastIn):(v.last?(v.kind==='enq'?'Enquired ':'Quoted ')+auDay(v.last):'')))+'</span></button>'; };
+      h+='<div class="kc-label">'+(mine.length?'Choose one of their vehicles or add a new one':'No vehicles on record for them yet')+'</div>'
+        +'<div class="kc-vehs" role="radiogroup" aria-label="Customer vehicle">'+mine.map(vbtn).join('')
+        +(others.length?'<div class="kc-label kc-also">Also on this number</div>'+others.map(vbtn).join(''):'')
+        +'<button type="button" class="kc-veh kc-new'+(cur && !hasCur?' on':'')+'" role="radio" aria-checked="'+(cur && !hasCur?'true':'false')+'" data-i="new">+ New vehicle</button></div>';
+    }
+    box.innerHTML=h; box.hidden=false;
+    box.onclick=function(e){
+      if(e.target.closest('.kc-change')){ knownPick=null; knownOpen=true; knownHi=0; renderKnown(); ph.focus(); return; }
+      var b=e.target.closest('.kc-veh'); if(!b) return;
+      box.querySelectorAll('.kc-veh').forEach(function(x){ x.classList.toggle('on', x===b); x.setAttribute('aria-checked', x===b?'true':'false'); });
+      var i=b.getAttribute('data-i'), r=document.getElementById('f-rego'), vh=document.getElementById('f-vehicle'), ch=document.getElementById('f-chassis');
+      if(i==='new'){ r.value=''; vh.value=''; ch.value=''; r.focus(); }
+      else { var v=kc.vehicles[+i]; r.value=v.rego||''; vh.value=v.vehicle||''; ch.value=v.chassis||''; }
+    };
+  }
+  var knownOpen=true, knownHi=0, knownPeople=[], knownAutoRego=null;
+  function pickKnown(i){
+    var pp=knownPeople[i]; if(!pp) return;
+    knownPick=i; knownOpen=false;
+    document.getElementById('f-customer').value=pp.name; if(pp.email) document.getElementById('f-email').value=pp.email;
+    var kc=knownCustomer(document.getElementById('f-phone').value, editingId), r0=document.getElementById('f-rego');
+    if(kc){ var nk0=pp.name.toLowerCase().replace(/\s+/g,' '), own=kc.vehicles.filter(function(v){ return v.names[nk0]; });
+      var wasAuto=knownAutoRego!=null && r0.value===knownAutoRego;
+      if(wasAuto){ r0.value=''; document.getElementById('f-vehicle').value=''; document.getElementById('f-chassis').value=''; knownAutoRego=null; }
+      if(own.length===1 && !r0.value.trim()){ var v1=own[0]; r0.value=v1.rego||''; document.getElementById('f-vehicle').value=v1.vehicle||''; document.getElementById('f-chassis').value=v1.chassis||''; knownAutoRego=r0.value; } }
+    renderKnown();
+  }
+  document.addEventListener('mousedown', function(e){ var o=e.target.closest && e.target.closest('#f-known-drop .kc-opt'); if(o){ e.preventDefault(); pickKnown(+o.getAttribute('data-p')); } });
+  document.addEventListener('keydown', function(e){
+    if(!e.target || e.target.id!=='f-phone') return; var drop=document.getElementById('f-known-drop'); if(!drop || drop.hidden || !knownPeople.length) { if(e.key==='ArrowDown' && knownPick==null && knownPeople.length){ knownOpen=true; renderKnown(); e.preventDefault(); } return; }
+    if(e.key==='ArrowDown'){ knownHi=Math.min(knownPeople.length-1, knownHi+1); renderKnown(); e.preventDefault(); }
+    else if(e.key==='ArrowUp'){ knownHi=Math.max(0, knownHi-1); renderKnown(); e.preventDefault(); }
+    else if(e.key==='Enter'){ pickKnown(knownHi); e.preventDefault(); }
+    else if(e.key==='Escape'){ knownOpen=false; renderKnown(); e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('focusin', function(e){ if(e.target && e.target.id==='f-phone' && knownPick==null && knownPeople.length){ knownOpen=true; renderKnown(); } });
+  document.addEventListener('focusout', function(e){ if(e.target && e.target.id==='f-phone'){ setTimeout(function(){ if(document.activeElement && document.activeElement.id==='f-phone') return; if(knownOpen){ knownOpen=false; renderKnown(); } }, 120); } });
+  var knownT=null;
+  document.addEventListener('input', function(e){ if(e.target && e.target.id==='f-phone'){ knownPick=null; knownOpen=true; knownHi=0; clearTimeout(knownT); knownT=setTimeout(renderKnown, 250); } });
+
   function openModal(ds,woId){
     if(!inited) init();
     editingId=woId||null;
@@ -3970,8 +4110,9 @@ var CAL = (function() {
     document.getElementById('f-date').oninput=chkCap;
     document.getElementById('f-tech').onchange=chkCap;
     chkCap();
+    knownPick=null; knownOpen=!woId; knownHi=0; knownPeople=[]; knownAutoRego=null; renderKnown();
     document.getElementById('wo-modal').classList.add('open');
-    setTimeout(function(){document.getElementById('f-customer').focus();},120);
+    setTimeout(function(){document.getElementById(woId?'f-customer':'f-phone').focus();},120);
   }
 
   function closeModal(){ document.getElementById('wo-modal').classList.remove('open'); editingId=null; pendingJobs=null; }
@@ -7003,12 +7144,13 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
       var out=[], f=FREQ[it.freq]||FREQ.monthly, s0=parse(it.start); if(!s0 || it.active===false) return out;
       var since=parse(it.since); var lo=(since && since<s0)?since:s0; if(from<lo) from=lo; if(from>to) return out;
       if(f.days){ var p=f.days, k=Math.ceil(Math.round((from-s0)/864e5)/p);
-        for(var guard=0; guard<400; guard++, k++){ var d=new Date(s0.getFullYear(), s0.getMonth(), s0.getDate()+k*p); if(d>to) break; if(d>=from) out.push(d); } }
+        for(var guard=0; guard<1000; guard++, k++){ var d=new Date(s0.getFullYear(), s0.getMonth(), s0.getDate()+k*p); if(d>to) break; if(d>=from) out.push(d); } }
       else { var m0=(from.getFullYear()-s0.getFullYear())*12+(from.getMonth()-s0.getMonth()), k2=Math.floor(m0/f.months)*f.months-f.months;
-        for(var gd=0; gd<60; gd++, k2+=f.months){ var d2=addMonths(s0, k2); if(d2>to) break; if(d2>=from) out.push(d2); } }
+        for(var gd=0; gd<200; gd++, k2+=f.months){ var d2=addMonths(s0, k2); if(d2>to) break; if(d2>=from) out.push(d2); } }
       return out;
     }
     // Totals for one calendar month (any month, past or future): all charges that fall in it.
+    function rangeTotal(a, b){ var total=0; list.forEach(function(it){ total+=charges(it, a, b).length*(Number(it.amount)||0); }); return total; }
     function monthTotal(y, mIdx){
       var a=new Date(y, mIdx, 1), b=new Date(y, mIdx+1, 0), total=0, byCat={};
       list.forEach(function(it){ var n=charges(it, a, b).length; if(n){ var v=n*(Number(it.amount)||0); total+=v; byCat[it.cat]=(byCat[it.cat]||0)+v; } });
@@ -7085,7 +7227,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
       if(pg && window.MutationObserver) new MutationObserver(function(){ var a=pg.classList.contains('active'); if(a&&!was) render(); was=a; }).observe(pg,{attributes:true, attributeFilter:['class']});
       render();
     }
-    return { init:init, render:render, month:month, monthTotal:monthTotal, catName:catName, list:function(){ return list.slice(); }, canSee:canSee, onChange:function(fn){ listeners.push(fn); }, categories:function(){ return CATS.slice(); }, _charges:charges };
+    return { init:init, render:render, month:month, monthTotal:monthTotal, rangeTotal:rangeTotal, catName:catName, list:function(){ return list.slice(); }, canSee:canSee, onChange:function(fn){ listeners.push(fn); }, categories:function(){ return CATS.slice(); }, _charges:charges };
   })();
   window.RECUR = RECUR;
 
@@ -7155,31 +7297,107 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
       }
       setHtml('dm-side', side);
     }
-    // Revenue billed (ex GST) less expenses recorded, between two dates inclusive (yyyy-mm-dd; null = no limit).
-    function gpBetween(from, to){
+    // ── Revenue and costs chart: selectable range, up to 5 years back ──
+    var RKEY='wsc_fin_range_v1', MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function getRange(){ try{ var r=JSON.parse(localStorage.getItem(RKEY)||'null'); if(r && r.r) return r; }catch(e){} return {r:'6m'}; }
+    function setRange(r){ try{ localStorage.setItem(RKEY, JSON.stringify(r)); }catch(e){} render(); }
+    function yy(y){ return String(y).slice(-2); }
+    function mIdx(d){ return d.getFullYear()*12+d.getMonth(); }
+    function fromIdx(i){ return new Date(Math.floor(i/12), i%12, 1); }
+    function buckets(now){
+      var r=getRange(), cm=mIdx(now), out=[], end=function(i){ return new Date(Math.floor(i/12), i%12+1, 0); };
+      var monthly=function(a,b){ for(var i=a;i<=b;i++){ var d=fromIdx(i); out.push({lbl:MONTHS[d.getMonth()]+' '+yy(d.getFullYear()), a:d, b:end(i)}); } };
+      var quarterly=function(a,b){ var q=a-(((a%12)+12)%3); for(;q<=b;q+=3){ var s0=Math.max(q,a), e0=Math.min(q+2,b), d=fromIdx(q); out.push({lbl:MONTHS[d.getMonth()]+'\u2013'+MONTHS[(d.getMonth()+2)%12]+' '+yy(fromIdx(q+2).getFullYear()), a:fromIdx(s0), b:end(e0), part:(s0!==q||e0!==q+2)}); } };
+      var fyears=function(a,b){ var y0=fromIdx(a), fy=y0.getMonth()>=6?y0.getFullYear():y0.getFullYear()-1; for(;;fy++){ var q=fy*12+6; if(q>b) break; var s0=Math.max(q,a), e0=Math.min(q+11,b); out.push({lbl:'FY'+yy(fy+1), a:fromIdx(s0), b:end(e0), part:(s0!==q||e0!==q+11)}); } };
+      var span=function(a,b){ var n=b-a+1; if(n<=13) monthly(a,b); else if(n<=36) quarterly(a,b); else fyears(a,b); };
+      var note='';
+      if(r.r==='1m'){ var y=now.getFullYear(), m=now.getMonth(), last=new Date(y,m+1,0).getDate(); for(var d0=1; d0<=last; d0+=7){ var d1=Math.min(d0+6,last); out.push({lbl:d0+'\u2013'+d1+' '+MONTHS[m], a:new Date(y,m,d0), b:new Date(y,m,d1)}); } note=MONTHS[m]+' '+y+' by week'; }
+      else if(r.r==='1y'){ monthly(cm-11, cm); note='Last 12 months'; }
+      else if(r.r==='2y'){ quarterly(cm-23, cm); note='Last 2 years by quarter'; }
+      else if(r.r==='5y'){ var fyS=(now.getMonth()>=6?now.getFullYear():now.getFullYear()-1)-4; fyears(fyS*12+6, cm); note='Last 5 financial years'; }
+      else if(r.r==='custom'){ var lo=cm-59, f=Math.max(lo, Math.min(cm, r.from==null?cm-11:r.from)), t=Math.max(f, Math.min(cm, r.to==null?cm:r.to)); span(f,t); var n=t-f+1; note=MONTHS[fromIdx(f).getMonth()]+' '+fromIdx(f).getFullYear()+' to '+MONTHS[fromIdx(t).getMonth()]+' '+fromIdx(t).getFullYear()+(n>36?' by financial year':(n>13?' by quarter':' by month')); }
+      else { monthly(cm-5, cm); note='Last 6 months'; }
+      return {list:out, note:note, r:r};
+    }
+    function statsBetween(a, b, hasRec, runB){
+      var from=localYmd(a), to=localYmd(b), rev=0, exp=0, inR=function(d){ d=String(d||'').slice(0,10); return d>=from && d<=to; };
+      billed().forEach(function(iv){ if(inR(iv.date)) rev+=Number(iv.subtotal)||0; });
+      ((typeof EXPENSES!=='undefined'&&EXPENSES.list)?EXPENSES.list():[]).forEach(function(e){ if(inR(e.date)) exp+=Number(e.subtotal)||0; });
+      var run=hasRec?RECUR.rangeTotal(a, runB||b):0;
+      return {rev:rev, exp:exp, run:run, cost:run+exp};
+    }
+    function renderTrend(now, hasRec){
+      var bk=buckets(now), r=bk.r, cm=mIdx(now);
+      document.querySelectorAll('#fin-range button').forEach(function(btn){ var on=btn.getAttribute('data-r')===r.r; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on?'true':'false'); });
+      var cu=g('fin-custom'); if(cu){ cu.hidden=r.r!=='custom';
+        var opts=''; for(var i=cm; i>=cm-59; i--){ var d=fromIdx(i); opts+='<option value="'+i+'">'+MONTHS[d.getMonth()]+' '+d.getFullYear()+'</option>'; }
+        ['fin-from','fin-to'].forEach(function(id){ var sel=g(id); if(sel && sel.getAttribute('data-cm')!==String(cm)){ sel.innerHTML=opts; sel.setAttribute('data-cm', cm); } });
+        var f=g('fin-from'), t=g('fin-to'); if(f) f.value=String(Math.max(cm-59, Math.min(cm, r.from==null?cm-11:r.from))); if(t) t.value=String(Math.max(Number(f?f.value:0), Math.min(cm, r.to==null?cm:r.to))); }
+      var rows=bk.list.filter(function(x){ return x.a<=now || r.r==='1m'; }).map(function(x){ var mEnd=new Date(now.getFullYear(), now.getMonth()+1, 0), st=statsBetween(x.a, x.b > now ? now : x.b, hasRec, x.b > mEnd ? mEnd : x.b); st.lbl=x.lbl+(localYmd(x.a)>localYmd(now)?' to come':(localYmd(x.b)>=localYmd(now)?' so far':(x.part?' (part)':''))); return st; });
+      var anyCost=rows.some(function(t){ return t.cost>0; }), anyExp=rows.some(function(t){ return t.exp>0; }), anyRun=hasRec && rows.some(function(t){ return t.run>0; });
+      var tt=g('fin-trend-title'); if(tt) tt.textContent=anyCost?'Revenue and costs':'Revenue';
+      var nt=g('fin-range-note'); if(nt) nt.textContent=bk.note;
+      if(!rows.some(function(t){ return t.rev>0||t.cost>0; })){ set('fin-trend-list', '<div class="empty-state" style="padding:30px;text-align:center">Nothing billed or spent in this period.</div>'); return; }
+      var mx=Math.max.apply(null, rows.map(function(t){ return Math.max(t.rev, t.cost); }).concat([1]));
+      var tot=rows.reduce(function(acc,t){ acc.rev+=t.rev; acc.cost+=t.cost; return acc; }, {rev:0, cost:0}), tn=tot.rev-tot.cost;
+      var costLbl=anyRun&&anyExp?'Running costs and expenses':(anyRun?'Running costs':'Expenses');
+      var neg=function(n){ return (n<0?'\u2212':'')+fmtMoney(Math.abs(n)); };
+      set('fin-trend-list', '<div class="fin-legend"><span class="fin-key fin-key-rev"></span>Revenue (ex GST)'+(anyCost?' <span class="fin-key fin-key-cost"></span>'+costLbl:'')+'</div>'
+        +rows.map(function(t){ var n=t.rev-t.cost;
+          return '<div class="fin-trow'+(/ to come$/.test(t.lbl)?' fin-future':'')+'"><span class="trend-lbl">'+escH(t.lbl)+'</span><span class="fin-bars"><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(t.rev/mx*100)+'%"></span></span>'+(anyCost?'<span class="bar-track"><span class="bar-fill fin-cost-fill" style="width:'+Math.round(t.cost/mx*100)+'%"></span></span>':'')+'</span>'
+            +'<span class="fin-tvals"><span>'+fmtMoney(t.rev)+'</span>'+(anyCost?'<span class="fin-tcost">'+(t.cost?'\u2212':'')+fmtMoney(t.cost)+'</span><b class="'+(n<0?'fin-neg':'fin-pos')+'">'+neg(n)+'</b>':'<span></span><span></span>')+'</span></div>'; }).join('')
+        +(rows.length>1?'<div class="fin-trow fin-ttot"><span class="trend-lbl">Total</span><span></span><span class="fin-tvals"><span>'+fmtMoney(tot.rev)+'</span>'+(anyCost?'<span class="fin-tcost">'+(tot.cost?'\u2212':'')+fmtMoney(tot.cost)+'</span><b class="'+(tn<0?'fin-neg':'fin-pos')+'">'+neg(tn)+'</b>':'<span></span><span></span>')+'</span></div>':''));
+    }
+    // Revenue billed (ex GST) less expenses recorded, less running costs (when shown), between two dates inclusive (yyyy-mm-dd; null = no limit).
+    function gpBetween(from, to, withRun, runTo){
       var inR=function(d){ d=String(d||'').slice(0,10); return !!d && (!from||d>=from) && (!to||d<=to); };
-      var rev=0, cost=0;
+      var rev=0, cost=0, run=0;
       billed().forEach(function(iv){ if(inR(iv.date)) rev+=Number(iv.subtotal)||0; });
       ((typeof EXPENSES!=='undefined'&&EXPENSES.list)?EXPENSES.list():[]).forEach(function(e){ if(inR(e.date)) cost+=Number(e.subtotal)||0; });
-      return {rev:rev, cost:cost, gp:rev-cost, margin:rev>0?Math.round((rev-cost)/rev*1000)/10:null};
+      if(withRun){ var pd=function(x,dflt){ if(!x) return dflt; var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x); return new Date(+m[1], +m[2]-1, +m[3]); }; run=RECUR.rangeTotal(pd(from, new Date(2000,0,1)), runTo||pd(to, new Date())); }
+      var gp=rev-cost-run;
+      return {rev:rev, cost:cost, run:run, gp:gp, margin:rev>0?Math.round(gp/rev*1000)/10:null};
+    }
+    // Periods for the net profit box. Calendar periods (MTD, YTD, 1Y) count this month's bills in full, matching the
+    // statement and chart; rolling periods (1W, 1M) count bills due within their dates up to today.
+    var GKEY='wsc_fin_gp_period_v1';
+    function getGp(){ try{ var v=localStorage.getItem(GKEY); if(['1w','mtd','1m','ytd','1y'].indexOf(v)>=0) return v; }catch(e){} return 'ytd'; }
+    function gpPeriod(now){
+      var p=getGp(), y=now.getFullYear(), m=now.getMonth(), d=now.getDate(), Y=localYmd, D=function(a,b,c){ return new Date(a,b,c); };
+      var short=function(x){ return x.toLocaleDateString('en-AU',{day:'numeric', month:'short'}); };
+      var clampDay=function(yy,mm,dd){ return D(yy, mm, Math.min(dd, D(yy, mm+1, 0).getDate())); };
+      var monthEnd=D(y, m+1, 0), r={p:p};
+      if(p==='1w'){ var f=D(y,m,d-6); r.from=Y(f); r.runTo=now; r.label='Last 7 days ('+short(f)+' \u2013 today)'; r.pFrom=Y(D(y,m,d-13)); r.pTo=Y(D(y,m,d-7)); r.pRunTo=D(y,m,d-7); r.cmp='Previous 7 days'; }
+      else if(p==='mtd'){ r.from=Y(D(y,m,1)); r.runTo=monthEnd; r.fullMonth=true; r.label=now.toLocaleDateString('en-AU',{month:'long', year:'numeric'})+' to date'; var pe=clampDay(y,m-1,d); r.pFrom=Y(D(y,m-1,1)); r.pTo=Y(pe); r.pRunTo=D(y,m,0); r.cmp='Same point last month'; }
+      else if(p==='1m'){ var f1=clampDay(y,m-1,d); f1=D(f1.getFullYear(), f1.getMonth(), f1.getDate()+1); r.from=Y(f1); r.runTo=now; r.label='Last month ('+short(f1)+' \u2013 today)'; var pe2=D(f1.getFullYear(), f1.getMonth(), f1.getDate()-1), pf=clampDay(pe2.getFullYear(), pe2.getMonth()-1, pe2.getDate()); pf=D(pf.getFullYear(), pf.getMonth(), pf.getDate()+1); r.pFrom=Y(pf); r.pTo=Y(pe2); r.pRunTo=pe2; r.cmp='The month before'; }
+      else if(p==='1y'){ var f2=D(y,m-11,1); r.from=Y(f2); r.runTo=monthEnd; r.fullMonth=true; r.label='Last 12 months ('+f2.toLocaleDateString('en-AU',{month:'short', year:'numeric'})+' \u2013 '+now.toLocaleDateString('en-AU',{month:'short', year:'numeric'})+')'; r.pFrom=Y(D(y,m-23,1)); r.pTo=Y(D(y,m-11,0)); r.pRunTo=D(y,m-11,0); r.cmp='Previous 12 months'; }
+      else { var fs=m>=6?y:y-1; r.from=fs+'-07-01'; r.runTo=monthEnd; r.fullMonth=true; r.label='FY'+String(fs+1).slice(-2)+' to date (1 Jul '+fs+' \u2013 today)'; r.pFrom=(fs-1)+'-07-01'; r.pTo=Y(clampDay(y-1,m,d)); r.pRunTo=D(y-1,m+1,0); r.cmp='Same point last financial year'; }
+      return r;
     }
     function renderGpTotal(now){
       var box=g('fin-gp-total'); if(!box) return;
-      var fyStartY=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1, today=localYmd(now);
-      var fy=gpBetween(fyStartY+'-07-01', today), lfy=gpBetween((fyStartY-1)+'-07-01', (fyStartY-1)+'-'+localYmd(now).slice(5)), all=gpBetween(null, today);
+      var withRun=typeof RECUR!=='undefined' && RECUR.canSee() && RECUR.list().length>0;
+      var P=gpPeriod(now), today=localYmd(now);
+      var fy=gpBetween(P.from, today, withRun, P.runTo), lfy=gpBetween(P.pFrom, P.pTo, withRun, P.pRunTo), all=gpBetween(null, today, withRun, new Date(now.getFullYear(), now.getMonth()+1, 0));
+      document.querySelectorAll('#fin-gp-range button').forEach(function(btn){ var on=btn.getAttribute('data-p')===P.p; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on?'true':'false'); });
       var M=function(n){ n=Math.round(Number(n)||0); return (n<0?'\u2212':'')+'$'+Math.abs(n).toLocaleString('en-AU'); };
-      var pct=function(m){ return m==null?'\u2014':m+'%'; };
-      var fyLbl='FY'+String(fyStartY+1).slice(-2)+' to date (1 Jul '+fyStartY+' \u2013 today)';
-      if(!(all.rev>0||all.cost>0)){ box.innerHTML='<div class="empty-state" style="padding:24px;text-align:center">Bill an invoice to see gross profit.</div>'; return; }
-      var cmp=(lfy.rev>0||lfy.cost>0)?'<div class="gpt-cmp">Same point last financial year: '+M(lfy.gp)+' at '+pct(lfy.margin)+' margin</div>':'';
+      var pct=function(m){ return m==null?'\u2014':(m<0?'\u2212':'')+Math.abs(m)+'%'; };
+      var ht=g('fin-gp-head'); if(ht) ht.textContent=withRun?'Total net profit':'Total gross profit';
+      var word=withRun?'Net profit':'Gross profit';
+      var fyLbl=P.label;
+      if(!(all.rev>0||all.cost>0||all.run>0)){ box.innerHTML='<div class="empty-state" style="padding:24px;text-align:center">Bill an invoice to see '+(withRun?'net':'gross')+' profit.</div>'; return; }
+      var cmp=(lfy.rev>0||lfy.cost>0||lfy.run>0)?'<div class="gpt-cmp">'+P.cmp+': '+M(lfy.gp)+(lfy.margin!=null?' at '+pct(lfy.margin)+' margin':'')+'</div>':'';
+      var sum=M(fy.rev)+' revenue billed (ex GST) \u2212 '+M(fy.cost)+' expenses'+(withRun?' \u2212 '+M(fy.run)+' running costs'+(P.fullMonth?' (including all of '+now.toLocaleDateString('en-AU',{month:'long'})+'\u2019s bills)':' (bills due in these dates)'):'');
+      var keep=fy.rev>0?Math.max(0,Math.min(100,fy.gp/fy.rev*100)):0;
       box.innerHTML='<div class="gpt">'
         +'<div class="gpt-main"><div class="gpt-lbl">'+fyLbl+'</div>'
-          +'<div class="gpt-figs"><div><div class="gpt-big '+(fy.gp<0?'fin-neg':'')+'">'+M(fy.gp)+'</div><div class="gpt-cap">Gross profit</div></div>'
-          +'<div><div class="gpt-big">'+pct(fy.margin)+'</div><div class="gpt-cap">Margin</div></div></div>'
-          +'<div class="gpt-bar" role="img" aria-label="Of '+M(fy.rev)+' revenue, '+M(fy.cost)+' went on expenses and '+M(fy.gp)+' is gross profit"><i class="gp" style="width:'+(fy.rev>0?Math.max(0,Math.min(100,fy.gp/fy.rev*100)):0)+'%"></i></div>'
-          +'<div class="gpt-sum">'+M(fy.rev)+' revenue billed (ex GST) \u2212 '+M(fy.cost)+' expenses recorded</div>'+cmp+'</div>'
-        +'<div class="gpt-all"><div class="gpt-lbl">All time</div><div class="gpt-row"><span>Revenue billed</span><b>'+M(all.rev)+'</b></div><div class="gpt-row"><span>Expenses recorded</span><b>\u2212'+M(all.cost)+'</b></div>'
-          +'<div class="gpt-row gpt-tot"><span>Gross profit</span><b class="'+(all.gp<0?'fin-neg':'')+'">'+M(all.gp)+'</b></div><div class="gpt-row"><span>Margin</span><b>'+pct(all.margin)+'</b></div></div>'
+          +'<div class="gpt-figs"><div><div class="gpt-big '+(fy.gp<0?'fin-neg':'')+'">'+M(fy.gp)+'</div><div class="gpt-cap">'+word+'</div></div>'
+          +'<div><div class="gpt-big '+(fy.margin!=null&&fy.margin<0?'fin-neg':'')+'">'+pct(fy.margin)+'</div><div class="gpt-cap">Margin</div></div></div>'
+          +'<div class="gpt-bar" role="img" aria-label="'+sum+' leaves '+M(fy.gp)+'"><i class="gp" style="width:'+keep+'%"></i></div>'
+          +'<div class="gpt-sum">'+sum+'</div>'+cmp+'</div>'
+        +'<div class="gpt-all"><div class="gpt-lbl">All time</div><div class="gpt-row"><span>Revenue billed</span><b>'+M(all.rev)+'</b></div><div class="gpt-row"><span>Expenses recorded</span><b>'+(all.cost?'\u2212':'')+M(all.cost)+'</b></div>'
+          +(withRun?'<div class="gpt-row"><span>Running costs</span><b>'+(all.run?'\u2212':'')+M(all.run)+'</b></div>':'')
+          +'<div class="gpt-row gpt-tot"><span>'+word+'</span><b class="'+(all.gp<0?'fin-neg':'')+'">'+M(all.gp)+'</b></div><div class="gpt-row"><span>Margin</span><b class="'+(all.margin!=null&&all.margin<0?'fin-neg':'')+'">'+pct(all.margin)+'</b></div></div>'
         +'</div>';
     }
     function render(){
@@ -7201,19 +7419,7 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
         var cats=Object.keys(run.byCat).sort(function(x,y){ return run.byCat[y]-run.byCat[x]; }), mx=Math.max.apply(null, cats.map(function(c){ return run.byCat[c]; }).concat([1]));
         set('fin-run-list', cats.length?cats.map(function(c){ return '<div class="trend-row"><span class="trend-lbl" style="width:170px">'+escH(RECUR.catName(c))+'</span><span class="bar-track"><span class="bar-fill fin-cost-fill" style="width:'+Math.round(run.byCat[c]/mx*100)+'%"></span></span><span class="trend-val">'+fmtMoney(run.byCat[c])+'</span></div>'; }).join(''):'<div class="empty-state" style="padding:24px;text-align:center">No running costs charged this month.</div>');
       }
-      var tt=g('fin-trend-title'); if(tt) tt.textContent=hasRec?'Revenue and costs \u2014 last 6 months':'Revenue \u2014 last 6 months';
-      var trend=[]; for(var k=5;k>=0;k--){ var d=new Date(now.getFullYear(), now.getMonth()-k, 1); var msd=monthStats(ym(d)); trend.push({lbl:d.toLocaleDateString('en-AU',{month:'short', year:'2-digit'}), val:msd.rev, cost:hasRec?RECUR.monthTotal(d.getFullYear(), d.getMonth()).total+msd.cost:0, exp:msd.cost}); }
-      var trendExp=trend.some(function(t){ return t.exp>0; });
-      if(hasRec){
-        var mxT=Math.max.apply(null, trend.map(function(t){ return Math.max(t.val, t.cost); }).concat([1]));
-        set('fin-trend-list', trend.some(function(t){ return t.val>0||t.cost>0; }) ? '<div class="fin-legend"><span class="fin-key fin-key-rev"></span>Revenue (ex GST) <span class="fin-key fin-key-cost"></span>'+(trendExp?'Running costs and expenses':'Running costs')+'</div>'+trend.map(function(t){ var n=t.val-t.cost;
-          return '<div class="fin-trow"><span class="trend-lbl">'+escH(t.lbl)+'</span><span class="fin-bars"><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(t.val/mxT*100)+'%"></span></span><span class="bar-track"><span class="bar-fill fin-cost-fill" style="width:'+Math.round(t.cost/mxT*100)+'%"></span></span></span>'+
-            '<span class="fin-tvals"><span>'+fmtMoney(t.val)+'</span><span class="fin-tcost">\u2212'+fmtMoney(t.cost)+'</span><b class="'+(n<0?'fin-neg':'fin-pos')+'">'+(n<0?'\u2212':'')+fmtMoney(Math.abs(n))+'</b></span></div>'; }).join('')
-          : '<div class="empty-state" style="padding:30px;text-align:center">No billed invoices or running costs yet.</div>');
-      }
-      var maxT=Math.max.apply(null, trend.map(function(t){ return t.val; }).concat([1]));
-      if(!hasRec) set('fin-trend-list', trend.some(function(t){ return t.val>0; }) ? trend.map(function(t){ return '<div class="trend-row"><span class="trend-lbl">'+escH(t.lbl)+'</span><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(t.val/maxT*100)+'%;background:var(--accent)"></span></span><span class="trend-val">'+fmtMoney(t.val)+'</span></div>'; }).join('')
-        : '<div class="empty-state" style="padding:30px;text-align:center">No billed invoices yet.</div>');
+      renderTrend(now, hasRec);
       var svc={}; billed().forEach(function(iv){ if(String(iv.date||'').slice(0,7)!==cur) return; var w=(typeof CAL!=='undefined'&&CAL.getWO&&iv.woId)?CAL.getWO(iv.woId):null; var t=(w&&w.type)||'Other'; svc[t]=(svc[t]||0)+(Number(iv.subtotal)||0); });
       var list=Object.keys(svc).map(function(k){ return {lbl:k, val:svc[k]}; }).sort(function(x,y){ return y.val-x.val; }).slice(0,8), maxS=Math.max.apply(null, list.map(function(t){ return t.val; }).concat([1]));
       set('fin-svc-list', list.length ? list.map(function(t){ return '<div class="trend-row"><span class="trend-lbl" style="width:140px">'+escH(t.lbl)+'</span><span class="bar-track"><span class="bar-fill" style="width:'+Math.round(t.val/maxS*100)+'%;background:var(--ok)"></span></span><span class="trend-val">'+fmtMoney(t.val)+'</span></div>'; }).join('')
@@ -7227,6 +7433,9 @@ function getPorscheSchedule(code, buildYear, regYear, odo) {
     }
     function init(){
       var b=g('fin-export'); if(b) b.addEventListener('click', exportCsv);
+      var gr=g('fin-gp-range'); if(gr) gr.addEventListener('click', function(e){ var btn=e.target.closest('button[data-p]'); if(!btn) return; try{ localStorage.setItem(GKEY, btn.getAttribute('data-p')); }catch(x){} renderGpTotal(new Date()); });
+      var rg=g('fin-range'); if(rg) rg.addEventListener('click', function(e){ var btn=e.target.closest('button[data-r]'); if(!btn) return; var cur=getRange(); cur.r=btn.getAttribute('data-r'); setRange(cur); });
+      ['fin-from','fin-to'].forEach(function(id){ var sel=g(id); if(sel) sel.addEventListener('change', function(){ var cur=getRange(), f=Number(g('fin-from').value), t=Number(g('fin-to').value); if(id==='fin-from' && t<f) t=f; if(id==='fin-to' && f>t) f=t; cur.r='custom'; cur.from=f; cur.to=t; setRange(cur); }); });
       var dmr=g('dm-rows'); if(dmr) dmr.addEventListener('keydown', function(e){ var r=e.target.closest('tr[data-go]'); if(r && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); HUB.go(r.getAttribute('data-go')); } });
       var al=g('fin-ar-list'); if(al){ var openRow=function(e){ var r=e.target.closest('.fin-ar-row'); if(r) INVOICE.view(r.getAttribute('data-inv')); };
         al.addEventListener('click', openRow); al.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openRow(e); } }); }
@@ -7761,7 +7970,7 @@ var AI = (function() {
     {id:'app-book', topic:'Booking a car in', page:'bookings',
      q:['put a new job in','add a new job','book someone in for next week','book a job in','where do i put a new booking','how do i book a car in','make a booking','add a booking','new appointment','book a customer in','schedule a service','add a job to the calendar','how to create a booking'],
      keys:['booking','book','appointment','schedule','new','add','customer','calendar','create'],
-     text:'**To book a car in:** go to **Calendar** and click **+ New Booking** (or open a day and add from there).\nFill in date, **time booked** (drop-off), customer, phone, email, rego, vehicle, service type, **technician**, estimated hours and notes, then **Save Booking**.\n• If the day is over capacity you’ll get a warning before it saves.\n• Jobs longer than the tech’s day show how many hours carry onto the next working day.\n• With parking set up, you’ll see a **suggested drop-off time** — click **Use** to take it.'},
+     text:'**To book a car in:** go to **Calendar** and click **+ New Booking** (or open a day and add from there).\nFill in date, **time booked** (drop-off), customer, phone, email, rego, vehicle, service type, **technician**, estimated hours and notes, then **Save Booking**.\n• **Returning customers:** type the phone number first. If it’s on any past work order (open or closed), invoice, quote or website enquiry, the customer’s name drops down under the phone box — click it (or use the arrow keys and Enter) to fill in their name and email, then pick one of their vehicles to fill in the rego, vehicle and chassis, or **+ New vehicle** to add another car. If a number is on file under more than one name, each name is shown so you can pick the right person.\n• If the day is over capacity you’ll get a warning before it saves.\n• Jobs longer than the tech’s day show how many hours carry onto the next working day.\n• With parking set up, you’ll see a **suggested drop-off time** — click **Use** to take it.'},
 
     {id:'app-generate', topic:'Generate Work Order (automatic service plan)', page:'planner',
      q:['how does generate work order work','look up a rego','create work order from rego','what services are due','service planner','generate a service plan','what does generate do','rego lookup'],
@@ -7973,7 +8182,7 @@ var AI = (function() {
     {id:'app-fin', topic:'Financials', page:'financials',
      q:['financials page','revenue','top services','monthly revenue','export report','receivables','how much am i owed','invoices paid this month','money coming in'],
      keys:['financials','revenue','money','income','report','export','services','trend','receivables','owed','paid','payments','overdue','debtors'],
-     text:'**Financials** opens with the month **at a glance**, laid out like a spreadsheet: this month so far next to last month and the change. **Earned (ex GST)** adds labour and parts into revenue billed, takes off expenses recorded to give gross profit and margin, and (Service Manager) takes off running costs to give the net result. **Cash (inc GST)** shows payments received and what customers still owe, with how much is overdue and how much has carried over from earlier months. Beside it: how this month\u2019s invoices stand, how far revenue covers running costs and the bills still to come. Click a line to open the page behind it. Below are the 6-month trend, top services, the list of unpaid invoices (click one to open it) and running costs by category, and **Total gross profit** for the financial year to date (1 July to today) with its margin, compared with the same point last financial year, plus the all-time total. Unpaid invoices carry over month to month until they\u2019re marked paid; an invoice is overdue once it passes your payment terms from the day it was sent. **Export CSV** downloads the billed invoices.'},
+     text:'**Financials** opens with the month **at a glance**, laid out like a spreadsheet: this month so far next to last month and the change. **Earned (ex GST)** adds labour and parts into revenue billed, takes off expenses recorded to give gross profit and margin, and (Service Manager) takes off running costs to give the net result. **Cash (inc GST)** shows payments received and what customers still owe, with how much is overdue and how much has carried over from earlier months. Beside it: how this month\u2019s invoices stand, how far revenue covers running costs and the bills still to come. Click a line to open the page behind it. Below is the **Revenue and costs** chart: pick **1 month** (by week), **6 months**, **1 year**, **2 years** (by quarter), **5 years** (by financial year) or **Custom** to choose any from and to month up to 5 years back; longer ranges group by quarter or financial year, and a Total line sums the period. The chart remembers your choice. Then top services, the list of unpaid invoices (click one to open it) and running costs by category, and **Total net profit** with its margin — choose **1W** (last 7 days), **MTD** (this month to date), **1M** (the last month), **YTD** (financial year to date, from 1 July) or **1Y** (last 12 months), each compared with the period before — revenue billed less expenses and running costs (advisors see **Total gross profit**, before running costs) — compared with the same point last financial year, plus the all-time total. Unpaid invoices carry over month to month until they\u2019re marked paid; an invoice is overdue once it passes your payment terms from the day it was sent. **Export CSV** downloads the billed invoices.'},
 
     {id:'app-dash', topic:'Dashboard', page:'dashboard',
      q:['what is on the dashboard','home page','activity feed'],
